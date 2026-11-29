@@ -49,7 +49,7 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
 | Package | Owner | Work |
 |---|---|---|
 | **WP1-a** masks and evaluation | Ashraya | Seeded mask generator, `masks/c1_masks.json`, `evaluate_conditions`, mean-over-conditions selection hook for `train_model`, per-condition aggregation and figure |
-| **WP1-b** models and runner | tneverlandz7 | Indicator and zeroing logic, modality dropout, ablation flag, `src/run_missing.py`, the `p` search and final runs |
+| **WP1-b** models and runner | Ted | Indicator and zeroing logic, modality dropout, ablation flag, `src/run_missing.py`, the `p` search and final runs |
 
 ## WP2: Environmental impact (owner: Jeson)
 
@@ -62,7 +62,7 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
   - Matplotlib graphs to presentation standard.
   - Reruns (e.g. `A-inf-textcnn-s0-dbg-02`) explained in the report text.
 
-## WP3: Reproducibility (owner: fourth member)
+## WP3: Reproducibility (owner: Eric)
 
 - **One full-run script:** a cross-platform `scripts/reproduce.py` with exact CPU commands for Parts A, B and C.
 - **Pinned versions:** `requirements-lock.txt` and the Python version.
@@ -74,7 +74,7 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
 - **Clean-clone test** on CPU (adds debug rows to the tracker; agree before running).
 - **Submission bundle** without raw images, the cache or checkpoints. Tidy the README at code freeze.
 
-## WP4: Report figures and checks (owner: fourth member)
+## WP4: Report figures and checks (owner: Eric)
 
 - **`src/report_figures.py`:**
   - Part A model comparison (macro-F1 ± std, accuracy against published values)
