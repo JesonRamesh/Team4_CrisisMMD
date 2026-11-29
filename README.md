@@ -2,6 +2,8 @@
 
 Shared environment for the CrisisMMD coursework (Parts A, B and C). It provides data loading, the image-feature cache, a text vocabulary, environmental run logging, and a shared training loop, metrics and text encoders (see [Shared training and evaluation interface](#shared-training-and-evaluation-interface)). Each owner implements their model on their feature branch.
 
+**Remaining work and owners:** see [docs/team_plan.md](docs/team_plan.md) (Part C is C1, missing modalities).
+
 ## Repository layout
 
 ```
