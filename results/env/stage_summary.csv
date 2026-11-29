@@ -1,0 +1,7 @@
+stage,runs,runtime_s,energy_kwh,emissions_kgco2e,share,notes
+Development,9,49.800000000000004,0.00482611353,0.000999247313,0.17026626665181852,9 debug
+Final training,46,377.7,0.01965806991,0.004070203494,0.6935407035806199,11 models
+Evaluation,0,0.0,0.0,0.0,0.0,included in final training rows (each run trains and evaluates in one process)
+Part C extension,0,0.0,0.0,0.0,0.0,not started
+Artefact production,2,289.09999999999997,0.0038603244,0.00079927964,0.13619302976756148,ResNet18 feature cache
+Total,57,716.5999999999999,0.02834450784,0.005868730447,1.0,
