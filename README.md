@@ -276,7 +276,7 @@ These IDs are already used; increase the final suffix for a new run and retain i
 
 > **No code is merged into `main` unless every run behind it (debug, exploratory, final and failed) is logged in `env_tracker.csv` with runtime and energy.** Never delete rows.
 
-`EnvRun` also writes one line per run to `env_tracker_meta.jsonl`: whether energy was measured by CodeCarbon (with CPU/GPU/RAM components and version) or estimated by the fallback (with its assumptions). Commit it with the tracker. Rows logged before this file existed are classified by `env_report` by checking them against the fallback formula.
+`EnvRun` also writes one line per run to `env_tracker_meta.jsonl`: whether energy was measured by CodeCarbon (with CPU/GPU/RAM components and version) or estimated by the fallback (with its assumptions). Commit it with the tracker. Rows logged before this file existed are classified by `env_report` by checking them against the fallback formula. CodeCarbon samples power every second (its 15 s default is longer than most of our runs and produced four implausible readings in Part B).
 
 **Report tables and graphs:** `python -m src.env_report --ci-range 150 300` reads the tracker (no new rows). It writes `results/env/` (energy by stage, energy and F1 per model, 10× and 100× scaling, wasted-compute ratio, outliers) and `figures/env_*.png`. Re-run it after new runs. Runs whose implied power is above 300 W are flagged as measurement outliers and kept in the totals; `summary.json` gives the total with them replaced as a sensitivity range.
 
