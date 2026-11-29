@@ -152,6 +152,7 @@ class EnvRun:
                 self._tracker = OfflineEmissionsTracker(
                     country_iso_code=config.CODECARBON_COUNTRY, save_to_file=False,
                     log_level="error", tracking_mode="process",
+                    measure_power_secs=1,  # default 15 s is longer than most of our runs
                 )
                 self._tracker.start()
             except Exception as e:
@@ -167,7 +168,7 @@ class EnvRun:
                 self._tracker.stop()
                 d = self._tracker.final_emissions_data
                 return float(d.energy_consumed), {
-                    "method": "codecarbon", "codecarbon_version": d.codecarbon_version,
+                    "method": "codecarbon", "codecarbon_version": d.codecarbon_version, "measure_power_secs": 1,
                     "tracking_mode": d.tracking_mode, "tracker_duration_s": round(d.duration, 2),
                     "cpu_energy_kwh": d.cpu_energy, "gpu_energy_kwh": d.gpu_energy, "ram_energy_kwh": d.ram_energy,
                     "cpu_power_w": d.cpu_power, "gpu_power_w": d.gpu_power, "ram_power_w": d.ram_power,

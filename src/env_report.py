@@ -76,7 +76,9 @@ def load_runs(outlier_w: float) -> pd.DataFrame:
     df["stage"] = df.apply(stage, axis=1)
     df["hardware"] = df.device.map(short_device)
     df["method"] = df.apply(energy_method, axis=1, meta=meta)
-    df["implied_power_w"] = df.energy_kwh * 3.6e6 / df.runtime_s.clip(lower=0.1)
+    # CodeCarbon's own measured duration where logged, since its window is longer than our runtime
+    duration = df.experiment_id.map(lambda i: meta.get(i, {}).get("tracker_duration_s")).astype(float)
+    df["implied_power_w"] = df.energy_kwh * 3.6e6 / duration.fillna(df.runtime_s).clip(lower=0.1)
     df["outlier"] = df.implied_power_w > outlier_w
 
     # sensitivity only: outliers replaced by the median power of the same model on the same hardware
