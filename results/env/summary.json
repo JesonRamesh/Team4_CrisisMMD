@@ -1,0 +1,60 @@
+{
+  "runs": 57,
+  "runs_by_type": {
+    "final": 47,
+    "debug": 10
+  },
+  "runs_by_status": {
+    "early_stopped": 53,
+    "completed": 4
+  },
+  "energy_method": {
+    "codecarbon (inferred)": 57
+  },
+  "total_runtime_s": 716.5999999999999,
+  "completed_epochs": 462,
+  "total_energy_kwh": 0.02834450784,
+  "total_emissions_kgco2e": 0.005868730447,
+  "carbon_intensity_gco2e_per_kwh": 207.05,
+  "energy_range_kwh": [
+    0.017429944695060033,
+    0.02834450784
+  ],
+  "outliers": [
+    {
+      "experiment_id": "B-hum-textcnn-w-s0-dbg-01",
+      "runtime_s": 6.6,
+      "energy_kwh": 0.00395923,
+      "implied_power_w": 2159.5800000000004
+    },
+    {
+      "experiment_id": "B-hum-textcnn-s0-final-01",
+      "runtime_s": 5.5,
+      "energy_kwh": 0.0045977,
+      "implied_power_w": 3009.403636363636
+    },
+    {
+      "experiment_id": "B-hum-textcnn-s1-final-01",
+      "runtime_s": 10.9,
+      "energy_kwh": 0.00134999,
+      "implied_power_w": 445.86825688073395
+    },
+    {
+      "experiment_id": "B-hum-fusion-textcnn-s0-final-01",
+      "runtime_s": 9.6,
+      "energy_kwh": 0.00204856,
+      "implied_power_w": 768.21
+    }
+  ],
+  "wasted_compute_ratio": 0.0,
+  "debug_share_of_training": 0.19711147573398513,
+  "fixed_kwh_per_run": 1.48632e-05,
+  "emissions_range_kgco2e": [
+    0.002614491704259005,
+    0.008503352352
+  ],
+  "ci_range_gco2e_per_kwh": [
+    150.0,
+    300.0
+  ]
+}
