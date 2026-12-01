@@ -48,7 +48,7 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
 
 | Package | Owner | Work |
 |---|---|---|
-| **WP1-a** masks and evaluation | Ashraya | Seeded mask generator, `masks/c1_masks.json`, `evaluate_conditions`, mean-over-conditions selection hook for `train_model`, per-condition aggregation and figure |
+| **WP1-a** masks and evaluation | Ashraya | **Done (2026-12-01)**, branch `feature/part-c-masks`: seeded mask generator, `masks/c1_masks.json`, `evaluate_conditions`, mean-over-conditions selection hook for `train_model`, per-condition aggregation and figure. Usage in the README section "Part C1: masks and evaluation harness". |
 | **WP1-b** models and runner | Ted | Indicator and zeroing logic, modality dropout, ablation flag, `src/run_missing.py`, the `p` search and final runs |
 
 ## WP2: Environmental impact (owner: Jeson)
