@@ -149,3 +149,43 @@ Figures: `figures/env_energy_by_stage.png`, `env_energy_by_model.png`, `env_f1_v
 - **Scaling (fixed cost = majority-baseline run, about 0.015 Wh per run, not scaled):** 10× ≈ 276 Wh / 57 gCO₂e; 100× ≈ 2.75 kWh / 570 gCO₂e. This assumes the same epochs and run count; `--epoch-ratio` and `--run-ratio` change these.
 - **Mitigation already taken:** the shared ResNet18 cache (3.9 Wh once, instead of re-encoding 18,082 images in every image run), early stopping with patience 3, debug runs before finals, checkpoint reuse.
 - **Mitigation to propose:** run the tracker for longer measurement windows, or batch short runs, to avoid outliers; use one machine for final runs so energy is comparable.
+
+## Part C1 — missing modalities
+
+The experiment tests whether modality dropout improves TextCNN fusion under missing inputs while retaining its performance on complete inputs. We use the official Part A splits and the same fixed masks across all models and seeds. The baseline trains on complete inputs with availability indicators. The improved model changes training by dropping one modality at random with probability `p`. The ablation uses the improved model's dropout rate and removes the two indicators. All models zero the encoder outputs of missing modalities.
+
+### Validation-only tuning
+
+The two-epoch debug run `C-inf-fusion-moddrop-s0-dbg-01` exercised the training and artifact outputs at `p=0.30`. The following seed-0 exploratory runs used the shared epoch limit and patience. Each score is the mean validation macro-F1 across the five fixed conditions at that run's selected epoch.
+
+| Experiment ID | p | Selected epoch | Complete | Image 25% | Image 50% | Text 25% | Text 50% | Mean |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `C-inf-fusion-moddrop-s0-exp-01` | 0.15 | 1 | 0.8263 | 0.8088 | 0.7848 | 0.8153 | 0.7998 | 0.8070 |
+| `C-inf-fusion-moddrop-s0-exp-02` | 0.30 | 4 | 0.8293 | 0.8152 | 0.7937 | 0.8156 | 0.8081 | 0.8124 |
+| `C-inf-fusion-moddrop-s0-exp-03` | 0.50 | 2 | 0.8428 | 0.8308 | 0.8097 | 0.8302 | 0.8164 | **0.8260** |
+
+Both dropout variants use `p=0.50` in the final comparison. The search used a single seed and three candidate rates, so the result identifies the strongest candidate in this grid under the chosen validation protocol.
+
+### Final comparison
+
+Test macro-F1 is reported as mean ± sample standard deviation across seeds 0, 1 and 2. The last column averages the five conditions within each seed before aggregating across seeds.
+
+| Model | Complete | Image 25% | Image 50% | Text 25% | Text 50% | Mean over conditions |
+|---|---:|---:|---:|---:|---:|---:|
+| Simple fusion | 0.8553 ± 0.0024 | 0.8304 ± 0.0037 | 0.8064 ± 0.0018 | 0.8339 ± 0.0006 | 0.8186 ± 0.0016 | 0.8289 ± 0.0016 |
+| Modality dropout | 0.8531 ± 0.0076 | 0.8333 ± 0.0078 | 0.8165 ± 0.0119 | 0.8288 ± 0.0038 | 0.8148 ± 0.0044 | 0.8293 ± 0.0058 |
+| Dropout without indicators | 0.8537 ± 0.0152 | 0.8377 ± 0.0124 | 0.8177 ± 0.0095 | 0.8299 ± 0.0137 | 0.8172 ± 0.0064 | 0.8313 ± 0.0108 |
+
+Compared with simple fusion, modality dropout with indicators gains 0.0101 macro-F1 at 50% image missing and loses 0.0038 at 50% text missing. The complete-input mean changes by −0.0022. This gives partial support for the hypothesis, with the clearest gain when images are missing. The indicator ablation has a slightly higher average test score and higher variation across seeds. With three seeds and one fixed mask per condition, these differences are descriptive. The ablation does not consistently reduce performance, so the experiment does not establish a benefit from the explicit indicators.
+
+The [per-seed table](../results/C/informative/runs.csv), [summary](../results/C/informative/summary.csv), [robustness figure](../figures/C_informative_macro_f1_by_condition.png) and [five-condition predictions and metrics](../results/C/informative/) support the comparison. The nine final runs used the same RTX 4060 Laptop GPU. The tracker and its metadata record all 13 C1 runs, including the four validation-only runs. CodeCarbon 3.3.2 sampled every second and reported a combined 0.00411339 kWh for these runs. The original A/B tracker rows are preserved.
+
+### Checkpoint handoff
+
+The following files are from the best epoch of each variant's median-validation seed. They are generated under `checkpoints/` and shared separately from the Git results.
+
+| Checkpoint | Seed | Epoch | Mean validation macro-F1 | SHA-256 |
+|---|---:|---:|---:|---|
+| `C-inf-fusion-s0-final-01.pt` | 0 | 3 | 0.8179234036 | `3f81857eb70efef593a98d5d4177aed27e3548da1e903c526c98250804bcb088` |
+| `C-inf-fusion-moddrop-s0-final-01.pt` | 0 | 2 | 0.8259702803 | `569e7849489a7237ec8e2014148a0abd492f59e2d8e03d8043dcd01599a67c38` |
+| `C-inf-fusion-moddrop-noind-s0-final-01.pt` | 0 | 2 | 0.8187385500 | `f79ac47d0f4422c5b163046b9cb04d3301967efee8d54a5ebcb758bbabbfc770` |
