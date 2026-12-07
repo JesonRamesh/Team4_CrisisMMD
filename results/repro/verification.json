@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-07",
+  "baseline_team_commit": "9aa66c90df8f594033fc4399c1730c0e0866cbba",
+  "verification_scope": "fresh Windows CPU environment; saved artifacts and synthetic contracts; not independent retraining",
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu",
+    "numpy": "2.3.1",
+    "pandas": "2.3.1",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.3",
+    "codecarbon": "3.3.2"
+  },
+  "pinned_packages_installed": 73,
+  "dependency_check": "uv pip check: all installed packages compatible",
+  "tests": {
+    "tests.test_c1_models": "passed",
+    "tests.test_c1_harness": "passed",
+    "tests.test_reproducibility": "7 tests passed",
+    "tests.test_checkpoint_reload": "5 tests passed, including 18 synthetic model variants",
+    "environment_stage_evaluation_classification": "passed"
+  },
+  "saved_results_audit": {
+    "passed": true,
+    "runs_checked": 55,
+    "learned_runs": 54,
+    "prediction_files_checked": 182,
+    "summary_and_run_tables_checked": 6,
+    "official_tsv_checks": 182,
+    "ledger_rows": 70,
+    "errors": [],
+    "warnings": []
+  },
+  "preflight_errors": [],
+  "figure_exports": {
+    "figures": 7,
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "captions": "results/report/captions.md",
+    "source_csvs": 7,
+    "hashes_verified": true
+  },
+  "full_retraining_plan": {
+    "commands": 55,
+    "execution": "not run"
+  },
+  "checkpoint_files": {
+    "manifest_variants": 18,
+    "known_hashes": 9,
+    "hashes_from_local_original_files": 6,
+    "default_inspection_only": [
+      "results/repro/checkpoint_inspection_A.json",
+      "results/repro/checkpoint_inspection_B.json"
+    ],
+    "fresh_inference": "not executed; two proposed experiment IDs require user confirmation"
+  },
+  "original_environment_ledger": "70 original rows preserved; no new coursework model run was executed"
+}

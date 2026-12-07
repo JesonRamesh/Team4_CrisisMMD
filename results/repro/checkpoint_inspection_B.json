@@ -1,0 +1,27 @@
+{
+  "mode": "inspection_only",
+  "source_experiment_id": "B-hum-fusion-textcnn-w-s0-final-01",
+  "model": "fusion_textcnn_weighted",
+  "task": "humanitarian",
+  "seed": 0,
+  "selected_epoch": 8,
+  "checkpoint_sha256": "af38930006ccc01a0ebed2da078e428ee06c14ac26a6a0bac3f26f7ec104901a",
+  "labels": [
+    "affected_individuals",
+    "infrastructure_and_utility_damage",
+    "rescue_volunteering_or_donation_effort",
+    "other_relevant_information",
+    "not_humanitarian"
+  ],
+  "labels_embedded_in_checkpoint": false,
+  "legacy_class_order_note": "Legacy checkpoint omits labels; class order is taken from the official task and checked against paired metrics.",
+  "inference_splits": [
+    "dev",
+    "test"
+  ],
+  "conditions": [
+    "complete"
+  ],
+  "device": "cpu",
+  "will_log_environment": false
+}

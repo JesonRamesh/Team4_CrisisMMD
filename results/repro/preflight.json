@@ -1,0 +1,79 @@
+{
+  "data_root": "C:\\Users\\Ted Tang\\.codex\\worktrees\\repro-report-figures\\Team4_CrisisMMD\\data\\CrisisMMD_v2.0",
+  "inputs": {
+    "informative/train": {
+      "rows": 9601,
+      "sha256": "e87dae90a02ec96143e52d035346fc0bf0b960dc3560885983fd01b4a961891d",
+      "label_counts": {
+        "informative": 6345,
+        "not_informative": 3256
+      }
+    },
+    "informative/dev": {
+      "rows": 1573,
+      "sha256": "34f70342ec8d71c9ac39385c05e891cc7fa46f245105bb20263720450987cf77",
+      "label_counts": {
+        "informative": 1056,
+        "not_informative": 517
+      }
+    },
+    "informative/test": {
+      "rows": 1534,
+      "sha256": "5937b90fc5459fbbb63ea3da7877768d14248d00f5d7b2f9d648cbebe5b21faf",
+      "label_counts": {
+        "informative": 1030,
+        "not_informative": 504
+      }
+    },
+    "humanitarian/train": {
+      "rows": 6126,
+      "sha256": "c45357a5d3de16a20255b12922f713bc7c6db10ec162783beaae0f015cb1f4d9",
+      "label_counts": {
+        "not_humanitarian": 3252,
+        "other_relevant_information": 1279,
+        "rescue_volunteering_or_donation_effort": 912,
+        "infrastructure_and_utility_damage": 612,
+        "affected_individuals": 71
+      }
+    },
+    "humanitarian/dev": {
+      "rows": 998,
+      "sha256": "825ac004c5caa8dd1eebd5643f2a3bf4c73b7b4e14887fe3700cf2874f9c9c00",
+      "label_counts": {
+        "not_humanitarian": 521,
+        "other_relevant_information": 239,
+        "rescue_volunteering_or_donation_effort": 149,
+        "infrastructure_and_utility_damage": 80,
+        "affected_individuals": 9
+      }
+    },
+    "humanitarian/test": {
+      "rows": 955,
+      "sha256": "bf2ea367ed48e91e68525daa1ace8fd49535d170bcad116e0214e468b958f6a3",
+      "label_counts": {
+        "not_humanitarian": 504,
+        "other_relevant_information": 235,
+        "rescue_volunteering_or_donation_effort": 126,
+        "infrastructure_and_utility_damage": 81,
+        "affected_individuals": 9
+      }
+    },
+    "informative/training_vocabulary": {
+      "size": 6560,
+      "min_freq": 2,
+      "fit_split": "train",
+      "tokens_sha256": "91159bb535d1ece91e4aa41d9c5785efc85ecaeed78f4edc7a3852a0a88e7406"
+    },
+    "humanitarian/training_vocabulary": {
+      "size": 5266,
+      "min_freq": 2,
+      "fit_split": "train",
+      "tokens_sha256": "dd2f867da702d4b17671c01b30ae26348f6771d8f743cc7b8c4df11f776de058"
+    },
+    "shared_cache": {
+      "sha256": "c8443e3e840cb487bfe121ab3e7ce3f88934eb2c3ad643f4c9705cc000baeb68",
+      "expected_sha256": "c8443e3e840cb487bfe121ab3e7ce3f88934eb2c3ad643f4c9705cc000baeb68"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,36 @@
+model,seed,metric,value,source
+majority,,macro_f1,0.4017160686,coursework test
+majority,,accuracy,0.6714471969,coursework test
+image_only,0,macro_f1,0.8129365542,coursework test
+image_only,1,macro_f1,0.7990291751,coursework test
+image_only,2,macro_f1,0.8088062748,coursework test
+image_only,0,accuracy,0.8363754889,coursework test
+image_only,1,accuracy,0.8220338983,coursework test
+image_only,2,accuracy,0.8298565841,coursework test
+image_only,,accuracy,0.833,Ofli et al. 2020 (brief; different architectures)
+textcnn,0,macro_f1,0.7821724944,coursework test
+textcnn,1,macro_f1,0.7936419475,coursework test
+textcnn,2,macro_f1,0.7939213202,coursework test
+textcnn,0,accuracy,0.816166884,coursework test
+textcnn,1,accuracy,0.8220338983,coursework test
+textcnn,2,accuracy,0.816166884,coursework test
+textcnn,,accuracy,0.808,Ofli et al. 2020 (brief; different architectures)
+bilstm,0,macro_f1,0.7926409742,coursework test
+bilstm,1,macro_f1,0.7849146224,coursework test
+bilstm,2,macro_f1,0.7993161205,coursework test
+bilstm,0,accuracy,0.8200782269,coursework test
+bilstm,1,accuracy,0.8102998696,coursework test
+bilstm,2,accuracy,0.8292046936,coursework test
+fusion_textcnn,0,macro_f1,0.8537910438,coursework test
+fusion_textcnn,1,macro_f1,0.8505727378,coursework test
+fusion_textcnn,2,macro_f1,0.8653759683,coursework test
+fusion_textcnn,0,accuracy,0.8748370274,coursework test
+fusion_textcnn,1,accuracy,0.870273794,coursework test
+fusion_textcnn,2,accuracy,0.8839634941,coursework test
+fusion_textcnn,,accuracy,0.844,Ofli et al. 2020 (brief; different architectures)
+fusion_bilstm,0,macro_f1,0.8537485419,coursework test
+fusion_bilstm,1,macro_f1,0.865059817,coursework test
+fusion_bilstm,2,macro_f1,0.8601630722,coursework test
+fusion_bilstm,0,accuracy,0.8670143416,coursework test
+fusion_bilstm,1,accuracy,0.8826597132,coursework test
+fusion_bilstm,2,accuracy,0.8767926988,coursework test

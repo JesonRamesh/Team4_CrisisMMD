@@ -64,6 +64,8 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
 
 ## WP3: Reproducibility (owner: Eric)
 
+Implemented for review on branch `codex/repro-report-figures`: [guide](reproducibility.md), pinned reference dependencies, input fingerprints, saved-prediction audit, checkpoint restoration/evaluation entry, isolated 55-command full-run plan and code/results packaging. Fresh CPU environment artifact checks are recorded separately from any checkpoint inference or retraining. See [marking evidence](marking_evidence.md) for remaining externally supplied checkpoint hashes and group-report items.
+
 - **One full-run script:** a cross-platform `scripts/reproduce.py` with exact CPU commands for Parts A, B and C.
 - **Pinned versions:** `requirements-lock.txt` and the Python version.
 - **README:**
@@ -75,6 +77,8 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
 - **Submission bundle** without raw images, the cache or checkpoints. Tidy the README at code freeze.
 
 ## WP4: Report figures and checks (owner: Eric)
+
+Report figures are implemented in `src/report_figures.py`: seven PDF/PNG figures with source CSVs, fingerprints and English captions. See the [catalogue](report_figures.md). These use saved results and retain the three-seed statistics and validation-based selection rules.
 
 - **`src/report_figures.py`:**
   - Part A model comparison (macro-F1 ± std, accuracy against published values)

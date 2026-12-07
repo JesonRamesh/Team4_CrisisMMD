@@ -4,6 +4,23 @@ Shared environment for the CrisisMMD coursework (Parts A, B and C). It provides 
 
 **Remaining work and owners:** see [docs/team_plan.md](docs/team_plan.md) (Part C is C1, missing modalities).
 
+## Reproduce the submitted results
+
+Start with the [reproducibility guide](docs/reproducibility.md), [marking evidence map](docs/marking_evidence.md) and [report figure catalogue](docs/report_figures.md). The reference environment is Python 3.13.5 with [pinned dependencies](requirements-lock.txt); this is the environment verified for this revision, not a reconstruction of every teammate's historical training environment.
+
+After environment setup, the shortest path uses only committed results and performs no model execution:
+
+```bash
+python -m src.repro_audit
+python -m src.report_figures
+```
+
+The audit recomputes metrics from 182 saved prediction CSVs and checks 55 final results, three-seed summaries, validation-selected confusion-matrix seeds, C1 masks and the experiment ledger. Download the six official TSVs to additionally verify external split membership. The seven report figures include PDF/PNG exports, source CSVs, captions and hashes in `figures/report/` and `results/report/`.
+
+For selected-checkpoint inference, see `python -m src.evaluate_checkpoint --help` and the [checkpoint manifest](configs/checkpoints.json). For full CPU retraining, `python scripts/reproduce.py` prints the complete 55-run plan; it does not execute it. Actual model runs require fresh approved experiment IDs and a separate output root, as described in the guide.
+
+The [hardware table](docs/reproducibility.md#5-verification-claims-and-limitations) distinguishes the five original execution devices; the [verification record](results/repro/verification.json) identifies the current CPU checks. See [attribution and submission](docs/reproducibility.md#6-attribution-and-submission) for data/model references, licence responsibilities and the code/results packaging command.
+
 ## Repository layout
 
 ```
@@ -43,19 +60,20 @@ Shared environment for the CrisisMMD coursework (Parts A, B and C). It provides 
 
 ## Setup
 
-Python 3.10+.
+The code uses Python 3.10+ syntax. The clean CPU environment verified for this revision uses **CPython 3.13.5**, PyTorch 2.11.0+cpu and torchvision 0.26.0+cpu. Exact installed dependency versions are pinned in `requirements-lock.txt`; other platforms should record and validate their own environment rather than claiming historical bitwise agreement.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-lock.txt
 ```
 
 On Windows/Linux with an NVIDIA GPU, install the CUDA build of PyTorch **before** the requirements; plain `pip install torch` on Windows gives a CPU-only build. RTX 50-series (Blackwell) GPUs need CUDA 12.8 or newer:
 
 ```bash
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-pip install -r requirements.txt
+python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements-lock.txt
 python -c "import torch; print(torch.cuda.is_available())"   # should print True
 ```
 

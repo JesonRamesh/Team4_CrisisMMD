@@ -46,6 +46,8 @@ def short_device(device: str) -> str:
 
 
 def stage(row) -> str:
+    if str(row.cache_checkpoint_used).startswith("evaluation; "):
+        return "Evaluation"
     if row.part == "C":
         return "Part C extension"
     if row.part == "shared":

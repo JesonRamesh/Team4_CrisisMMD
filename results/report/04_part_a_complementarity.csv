@@ -1,0 +1,25 @@
+encoder,seed,group,n,fusion_correct,fusion_accuracy
+textcnn,0,Both correct,1067,1048,0.9821930647
+textcnn,0,Text only correct,185,121,0.6540540541
+textcnn,0,Image only correct,216,169,0.7824074074
+textcnn,0,Neither correct,66,4,0.06060606061
+textcnn,1,Both correct,1051,1032,0.9819219791
+textcnn,1,Text only correct,210,158,0.7523809524
+textcnn,1,Image only correct,210,140,0.6666666667
+textcnn,1,Neither correct,63,5,0.07936507937
+textcnn,2,Both correct,1053,1039,0.9867046534
+textcnn,2,Text only correct,199,141,0.7085427136
+textcnn,2,Image only correct,220,170,0.7727272727
+textcnn,2,Neither correct,62,6,0.09677419355
+bilstm,0,Both correct,1070,1043,0.9747663551
+bilstm,0,Text only correct,188,123,0.6542553191
+bilstm,0,Image only correct,213,155,0.7276995305
+bilstm,0,Neither correct,63,9,0.1428571429
+bilstm,1,Both correct,1039,1019,0.9807507218
+bilstm,1,Text only correct,204,162,0.7941176471
+bilstm,1,Image only correct,222,160,0.7207207207
+bilstm,1,Neither correct,69,13,0.1884057971
+bilstm,2,Both correct,1083,1071,0.9889196676
+bilstm,2,Text only correct,189,129,0.6825396825
+bilstm,2,Image only correct,190,138,0.7263157895
+bilstm,2,Neither correct,72,7,0.09722222222
