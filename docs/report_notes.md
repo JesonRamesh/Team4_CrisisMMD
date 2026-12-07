@@ -136,17 +136,17 @@ Keep the original row. For a **sensitivity illustration only**, applying the mea
 
 ## Environmental impact (WP2, `python -m src.env_report --ci-range 150 300`)
 
-Figures: `figures/env_energy_by_stage.png`, `env_energy_by_model.png`, `env_f1_vs_energy.png`, `env_scaling.png`, `env_power_by_hardware.png`. Tables in `results/env/`. Numbers below are as of 57 logged runs (Parts A and B, plus the feature cache).
+Figures: `figures/env_energy_by_stage.png`, `env_energy_by_model.png`, `env_f1_vs_energy.png`, `env_scaling.png`, `env_power_by_hardware.png`. Tables in `results/env/`. Numbers below cover 70 logged runs across Parts A, B and C1 and the shared feature cache.
 
-- **Activity:** 57 runs (47 final, 10 debug, 0 failed), 462 completed epochs, 717 s total runtime.
-- **Energy:** 28.3 Wh logged, 5.87 gCO₂e at 207.05 gCO₂e/kWh (UK DESNZ 2024 annual average, not time-specific).
-- **By stage:** final training 69%, development (debug) 17%, feature cache 14%. Evaluation runs inside each final run, so it has no separate row.
-- **Measurement:** every existing row matches CodeCarbon, not the fallback formula. The method was inferred, because `env_tracker_meta.jsonl` only started with this change.
-- **Four measurement outliers.** Implied power: `B-hum-textcnn-s0-final-01` 3,009 W; `B-hum-textcnn-w-s0-dbg-01` 2,160 W; `B-hum-fusion-textcnn-s0-final-01` 768 W; `B-hum-textcnn-s1-final-01` 446 W. Laptops cannot draw this, so these are tracker artefacts on short runs. They are kept in the totals as logged. Replacing them with the median power of the same model on the same hardware gives 17.4 Wh. Report energy as a range: **17.4–28.3 Wh**, emissions **2.6–8.5 gCO₂e** over 150–300 gCO₂e/kWh. The 150–300 band is our sensitivity assumption, so state it as such.
+- **Activity:** 70 runs (56 final, 11 debug, 3 exploratory, 0 failed), 539 completed epochs and 843.4 s total runtime.
+- **Energy:** 32.46 Wh logged, 6.72 gCO₂e at 207.05 gCO₂e/kWh (UK DESNZ 2024 annual average).
+- **By stage:** final training 60.6%, development 14.9%, C1 12.7% and feature cache 11.9%. Evaluation is part of each final run.
+- **Measurement:** 13 C1 rows have CodeCarbon metadata and a one-second measurement interval. The report infers the method for the 57 earlier rows by checking them against the fallback formula.
+- **Four measurement outliers.** Implied power: `B-hum-textcnn-s0-final-01` 3,009 W; `B-hum-textcnn-w-s0-dbg-01` 2,160 W; `B-hum-fusion-textcnn-s0-final-01` 768 W; `B-hum-textcnn-s1-final-01` 446 W. All four readings remain in the logged total. For sensitivity, substituting median power for the same model and hardware gives **21.54–32.46 Wh** and **3.23–9.74 gCO₂e**, using the assumed 150–300 gCO₂e/kWh range.
 - **Measurement window:** the tracker window is longer than the logged runtime (smoke test: 0.81 s against 0.1 s), which inflates very short runs. This is a plausible contributor to the outliers.
-- **Wasted-compute ratio:** 0 (no failed runs, all exploratory runs logged). Debug runs are 20% of training energy; the repeated debug run `A-inf-textcnn-s0-dbg-02` is the avoidable part.
+- **Wasted-compute ratio:** 0 (no failed runs, all exploratory runs logged). Debug runs are 17.4% of training energy; one repeat was `A-inf-textcnn-s0-dbg-02`.
 - **Performance vs cost:** image-only reaches 0.807 (A) and 0.617 (B, weighted) macro-F1 for 0.004–0.006 Wh per run, 20–60× less than any text or fusion run. B weighted TextCNN fusion has the best F1 and is not dominated within Part B. Energy comparisons cross five machines (M4 Pro CPU, AMD CPU, RTX 4060/5060/5070 laptop GPUs), so per-model differences mix model cost with hardware.
-- **Scaling (fixed cost = majority-baseline run, about 0.015 Wh per run, not scaled):** 10× ≈ 276 Wh / 57 gCO₂e; 100× ≈ 2.75 kWh / 570 gCO₂e. This assumes the same epochs and run count; `--epoch-ratio` and `--run-ratio` change these.
+- **Scaling (fixed cost = majority-baseline run, about 0.015 Wh per run):** 10× ≈ 315 Wh / 65 gCO₂e and 100× ≈ 3.15 kWh / 651 gCO₂e. These scenarios assume the same epochs and run count. Use `--epoch-ratio` and `--run-ratio` to vary them.
 - **Mitigation already taken:** the shared ResNet18 cache (3.9 Wh once, instead of re-encoding 18,082 images in every image run), early stopping with patience 3, debug runs before finals, checkpoint reuse.
 - **Mitigation to propose:** run the tracker for longer measurement windows, or batch short runs, to avoid outliers; use one machine for final runs so energy is comparable.
 
@@ -178,11 +178,15 @@ Test macro-F1 is reported as mean ± sample standard deviation across seeds 0, 1
 
 Compared with simple fusion, modality dropout with indicators gains 0.0101 macro-F1 at 50% image missing and loses 0.0038 at 50% text missing. The complete-input mean changes by −0.0022. This gives partial support for the hypothesis, with the clearest gain when images are missing. The indicator ablation has a slightly higher average test score and higher variation across seeds. With three seeds and one fixed mask per condition, these differences are descriptive. The ablation does not consistently reduce performance, so the experiment does not establish a benefit from the explicit indicators.
 
+The baseline saw both availability indicators fixed at 1 during training. Predictions when an indicator switches to 0 reflect behaviour outside those training conditions, even though the missing representation is correctly zeroed. The baseline versus dropout comparison tests exposure to that joint change in representations and indicators during training.
+
 The [per-seed table](../results/C/informative/runs.csv), [summary](../results/C/informative/summary.csv), [robustness figure](../figures/C_informative_macro_f1_by_condition.png) and [five-condition predictions and metrics](../results/C/informative/) support the comparison. The nine final runs used the same RTX 4060 Laptop GPU. The tracker and its metadata record all 13 C1 runs, including the four validation-only runs. CodeCarbon 3.3.2 sampled every second and reported a combined 0.00411339 kWh for these runs. The original A/B tracker rows are preserved.
+
+Each confusion-matrix figure shows the five test conditions for the seed selected by median five-condition validation macro-F1. All three selected runs use seed 0. [Simple fusion](../figures/C_informative_fusion_cm_test_median.png), [modality dropout](../figures/C_informative_fusion_moddrop_cm_test_median.png), [dropout without indicators](../figures/C_informative_fusion_moddrop_noind_cm_test_median.png).
 
 ### Checkpoint handoff
 
-The following files are from the best epoch of each variant's median-validation seed. They are generated under `checkpoints/` and shared separately from the Git results.
+The following files are from the best epoch of each variant's median-validation seed. The local ZIP contains all three files with the SHA-256 checksums below. The team's intended handoff is the `checkpoints` subfolder of the [team Drive](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN). Cloud availability is pending confirmation. After download, extract the `.pt` files to the local `checkpoints/` directory.
 
 | Checkpoint | Seed | Epoch | Mean validation macro-F1 | SHA-256 |
 |---|---:|---:|---:|---|

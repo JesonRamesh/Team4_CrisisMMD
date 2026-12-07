@@ -328,7 +328,7 @@ dev:  {condition: compute_metrics(...)},  test: {condition: compute_metrics(...)
 **run_record()   ->  mask_file, mask_sha256, conditions
 ```
 
-plus `predictions_{dev,test}_<condition>.csv` and `learning_curve.png`. Suggested model folders: `fusion` (baseline), `fusion_moddrop` (improved), `fusion_moddrop_noind` (ablation); other names work too. The aggregator writes `results/C/informative/summary.csv` (macro-F1 per condition, mean ± std, and the drop from `complete`), `runs.csv`, and `figures/C_informative_macro_f1_by_condition.png`.
+plus `predictions_{dev,test}_<condition>.csv` and `learning_curve.png`. Suggested model folders: `fusion` (baseline), `fusion_moddrop` (improved), `fusion_moddrop_noind` (ablation). The aggregator requires three variants and exactly one final result per seed (0, 1 and 2) for each variant. It writes `results/C/informative/summary.csv` (per-condition mean ± std, drop from `complete` and `cm_seed`), `runs.csv`, the robustness plot, and one five-condition test confusion-matrix figure per model. The figures use the run with the median five-condition validation score for each model.
 
 **Tests:** `python -m tests.test_c1_harness` checks the masks, input blanking, row alignment, condition-based selection and the aggregation, using synthetic data only (no `env_tracker.csv` rows).
 
