@@ -186,7 +186,7 @@ Each confusion-matrix figure shows the five test conditions for the seed selecte
 
 ### Checkpoint handoff
 
-The following files are from the best epoch of each variant's median-validation seed. The local ZIP contains all three files with the SHA-256 checksums below. The team's intended handoff is the `checkpoints` subfolder of the [team Drive](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN). Cloud availability is pending confirmation. After download, extract the `.pt` files to the local `checkpoints/` directory.
+The following files are from the best epoch of each variant's median-validation seed. All three uploads were confirmed on 7 December 2026 in [Team4_CrisisMMD / checkpoints on Google Drive](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN). Download the individual `.pt` files into the local `checkpoints/` directory and compare their SHA-256 checksums with the table below.
 
 | Checkpoint | Seed | Epoch | Mean validation macro-F1 | SHA-256 |
 |---|---:|---:|---:|---|
