@@ -58,5 +58,7 @@
     ],
     "fresh_inference": "not executed; two proposed experiment IDs require user confirmation"
   },
-  "original_environment_ledger": "70 original rows preserved; no new coursework model run was executed"
+  "original_environment_ledger": "70 original rows preserved; no new coursework model run was executed",
+  "verified_source_commit": "3e11ee7b1ff77b14fdd6b0ec8ea0fd9b2455b990",
+  "audit_report": "results/repro/audit.json"
 }

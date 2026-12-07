@@ -7,8 +7,8 @@
     "independent retraining agreement",
     "historical environment reconstruction"
   ],
-  "git_commit": "9aa66c90df8f594033fc4399c1730c0e0866cbba",
-  "working_tree_dirty": true,
+  "git_commit": "3e11ee7b1ff77b14fdd6b0ec8ea0fd9b2455b990",
+  "working_tree_dirty": false,
   "audit_script_sha256": "0c7ddf5c8d1fc99552f58f554b662edb9293b71da126aabca3990a31f804e6ea",
   "python": "3.13.5",
   "platform": "Windows-11-10.0.26300-SP0",
