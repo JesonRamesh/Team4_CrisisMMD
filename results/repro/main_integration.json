@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-08",
+  "tested_integration_commit": "4860f5813f41c320dff42959bb67a41475c4e35b",
+  "eric_c1_commits_included": [
+    "f6f9da94",
+    "9ffa293a",
+    "016199dc",
+    "9aa66c90"
+  ],
+  "components": [
+    "Part A",
+    "Part B",
+    "Part C1",
+    "reproducibility",
+    "report figures"
+  ],
+  "final_result_records": {
+    "A": 16,
+    "B": 30,
+    "C1": 9
+  },
+  "saved_prediction_audit": {
+    "passed": true,
+    "learned_runs": 54,
+    "prediction_files_checked": 182,
+    "summary_and_run_tables_checked": 6,
+    "official_tsv_checks": 182,
+    "ledger_rows": 70,
+    "errors": [],
+    "warnings": []
+  },
+  "checkpoints_verified": 18,
+  "checkpoint_scope": "bytes_and_strict_restoration_no_inference",
+  "synthetic_checks": [
+    {
+      "modules": [
+        "tests.test_c1_models"
+      ],
+      "exit_code": 0
+    },
+    {
+      "modules": [
+        "tests.test_c1_harness"
+      ],
+      "exit_code": 0
+    },
+    {
+      "modules": [
+        "unittest",
+        "tests.test_reproducibility",
+        "tests.test_checkpoint_reload"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "report_figures": {
+    "figures": 7,
+    "pdf_exports": 7,
+    "png_exports": 7,
+    "source_csvs": 7,
+    "input_and_output_fingerprints": "all matched"
+  },
+  "repository_inputs": "weights, feature cache and raw data excluded from Git",
+  "execution_boundary": "No fresh learned-model inference or retraining was run for this integration."
+}
