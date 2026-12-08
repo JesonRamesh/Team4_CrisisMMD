@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "command": "python -m src.report_figures",
+  "statistics": "mean \u00b1 sample SD over seeds 0, 1, 2",
+  "figures": [
+    {
+      "figure": "01_part_a_comparison",
+      "caption": "Part A test performance on 1,534 official examples. Solid dots and error bars show mean \u00b1 sample SD over seeds 0/1/2; small dots show individual seeds. Majority is deterministic (one result). Hollow diamonds show accuracy values quoted in the brief from Ofli et al. (2020); that work uses pretrained text vectors and VGG16, whereas this project uses learned embeddings and frozen ResNet18 features. Literature values are not macro-F1 and are not a controlled architecture comparison.",
+      "source_data": "results/report/01_part_a_comparison.csv",
+      "inputs_sha256": {
+        "results\\A\\informative\\bilstm\\seed0\\metrics.json": "9136ff5c53a8c1c7a840b8bf6e4ca3540fcc1f74a0351a33071228877084e0fb",
+        "results\\A\\informative\\bilstm\\seed1\\metrics.json": "f1ec78f1745d1a8795830fa920ce8951277d36e69fd2da88cdc6878919598e20",
+        "results\\A\\informative\\bilstm\\seed2\\metrics.json": "5ff4a3361aa9f29ba53bf8655aac9b366f827ec06726f75177819e15ad45badb",
+        "results\\A\\informative\\fusion_bilstm\\seed0\\metrics.json": "74ba0d4c2fabc979788635cfc1a9c7cc665f6cae0d0865edf2be5bea6f0ab2e7",
+        "results\\A\\informative\\fusion_bilstm\\seed1\\metrics.json": "d3533bcc1206d44cc3c794ff96941821233a5f82f96b704eb09aa6eb3a985bbe",
+        "results\\A\\informative\\fusion_bilstm\\seed2\\metrics.json": "3b7d2419f1967e74b42eafdf656ca865c1d629a0def9ce3deda258696e47b241",
+        "results\\A\\informative\\fusion_textcnn\\seed0\\metrics.json": "f3c92e783cdea6b9e025cde3284f7bd1c3fca90217cca56f9a513549c58ae983",
+        "results\\A\\informative\\fusion_textcnn\\seed1\\metrics.json": "487730a0d2f4a01f4da083d04b58ea3a6a6e4d3f1e56e1aa5e1581d9cf73d229",
+        "results\\A\\informative\\fusion_textcnn\\seed2\\metrics.json": "52b42d4a2e2a187c6b45d21ad73772c0525c239828772dad0643a30030cf0556",
+        "results\\A\\informative\\image_only\\seed0\\metrics.json": "6741d6c11e2be455be7f15b8f039cb3592fca250173b0cd7f673f93d386bfcfd",
+        "results\\A\\informative\\image_only\\seed1\\metrics.json": "f5decc04e47bb66281c91fc1394b37c4123cb43fd30379d11873e11f082fa9b2",
+        "results\\A\\informative\\image_only\\seed2\\metrics.json": "f58db779e2b4cca4a5c42bb16657d677ba607bcb162ff7561504e79ed8a113b6",
+        "results\\A\\informative\\majority\\metrics.json": "7ed9e7158c179128b04c33ca21ea7021940e3186e606a4021bc8355ae8d88193",
+        "results\\A\\informative\\textcnn\\seed0\\metrics.json": "82c2ddc14814cbe123b9b53cb5109f15da65d7b50e24ca0a443264e204033dbd",
+        "results\\A\\informative\\textcnn\\seed1\\metrics.json": "e5ee6b12b6850ef125e79740a6aa82f433072ebcd40e27e9ab6f501ecae41748",
+        "results\\A\\informative\\textcnn\\seed2\\metrics.json": "155ea5f9836448600a2c0f86026db06ee06aefd23d5a45c00f8b3dbb0a421a61"
+      },
+      "outputs": {
+        "pdf": "cc14b2423b36944907b5d83272289732a118c1357a69cff0f1c3370e06e62942",
+        "png": "539a8d7b0e47e4c01ffe93fe506669c3b4ed81b87261a912e1b2ad1240a3e7b5"
+      }
+    },
+    {
+      "figure": "02_part_b_weighting",
+      "caption": "Part B class weighting compared with ordinary cross-entropy on the same architecture and budget. Panel a shows seed-paired differences (weighted minus CE), mean \u00b1 sample SD across three seeds, for test macro-F1 and accuracy. Panel b shows mean differences in class F1. Seeds pair the random-seed labels, not identical learned checkpoints. Positive values favour weighting; a gain in macro-F1 can coexist with a loss in accuracy or a common-class score. Test n=955; affected_individuals has only nine examples.",
+      "source_data": "results/report/02_part_b_weighting.csv",
+      "inputs_sha256": {
+        "results\\B\\humanitarian\\bilstm\\seed0\\metrics.json": "a6492bf2d0ff4bd7fb6e028ca74b7a073a51b71a5e6d448304ccf4d39cb56859",
+        "results\\B\\humanitarian\\bilstm\\seed1\\metrics.json": "12c5d97330236fe2d1326a199930c10ab421ca522c19649686897d309d084add",
+        "results\\B\\humanitarian\\bilstm\\seed2\\metrics.json": "9ec3c4f675681800c4a81f75deedbdf1da82f352eebba070f2466dd078d171ed",
+        "results\\B\\humanitarian\\bilstm_weighted\\seed0\\metrics.json": "a221b0fa83c1592a6d8c3af38c70cf4e1054fe198c62104e6b7d9563620e7ac1",
+        "results\\B\\humanitarian\\bilstm_weighted\\seed1\\metrics.json": "62bc00ce3927e165f556868d7b27f76357da40f16208da9b6d5ff4195893d1ec",
+        "results\\B\\humanitarian\\bilstm_weighted\\seed2\\metrics.json": "2cc772dc3d869dc7fc379cc881b3a6936d78c3ec7a6635ca1da1ad2c32938220",
+        "results\\B\\humanitarian\\fusion_bilstm\\seed0\\metrics.json": "b45e2ee2e1dac00a457a7423061657d06f36436515643681ed8d6a41a202120b",
+        "results\\B\\humanitarian\\fusion_bilstm\\seed1\\metrics.json": "7c76bcfc4b6ce9a19b38ddec9abcdc7691c01fad13d99d8ba86ea8d506ccced5",
+        "results\\B\\humanitarian\\fusion_bilstm\\seed2\\metrics.json": "10479e9b8091738bf36c21d774ec293ca2df3c00a568b28d94e37cd93b675470",
+        "results\\B\\humanitarian\\fusion_bilstm_weighted\\seed0\\metrics.json": "dc8207c2e94b81590e704e75c2350e2c843804dde638c4c243e321b5b27c9141",
+        "results\\B\\humanitarian\\fusion_bilstm_weighted\\seed1\\metrics.json": "775f7e9280fbb408f9a4c1dc63439380c9c1c0bf11c3eec510e0819035f2b388",
+        "results\\B\\humanitarian\\fusion_bilstm_weighted\\seed2\\metrics.json": "e57e08eb9e3ee713b49c357dbc6a6ed067b2093d68c61a90018927c8d3cb391e",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed0\\metrics.json": "b2344e806eaab8348dcc72cb0efa65c77eb1475e42417d1b6152c123c91aa6fe",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed1\\metrics.json": "d66a71f7bbdcbf9fca647d90e84f1dfd0a9f564bebc86db514262015de7e93db",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed2\\metrics.json": "3603f6772df5a85a58447cc7a2e0498d0e8bd7eeceb3e1f424f04d7db4039bb0",
+        "results\\B\\humanitarian\\fusion_textcnn_weighted\\seed0\\metrics.json": "73c96ec6163727df163bb6f65ce38ebae6e48421c5247c414c526e7e6da23e23",
+        "results\\B\\humanitarian\\fusion_textcnn_weighted\\seed1\\metrics.json": "24a2a0a7ea5a8e3364c11624408b116b5f4566ce4995d11f73e05c0e2f9b1f57",
+        "results\\B\\humanitarian\\fusion_textcnn_weighted\\seed2\\metrics.json": "dbeda0d0a5c3d1a0f0578b8458596f72428f4cde1ddd40dc549d228acfa27a10",
+        "results\\B\\humanitarian\\image_only\\seed0\\metrics.json": "34d1c52a08f9afeec4c3b0d6574faa2b7f112c7e97f0417f7c801bb5fb9316d8",
+        "results\\B\\humanitarian\\image_only\\seed1\\metrics.json": "3794a3c3aef70b4a83d7d81294c4c1416b148c783ec67161aa94dbdf5978fe85",
+        "results\\B\\humanitarian\\image_only\\seed2\\metrics.json": "3d1467a59ec5deae04b6e3ceab7cdaba96f4729741691ca5a254f51e0006f286",
+        "results\\B\\humanitarian\\image_only_weighted\\seed0\\metrics.json": "96ae45886e9c6d12e054398aee6dc7908ad662089395ec467addfd9142ddc783",
+        "results\\B\\humanitarian\\image_only_weighted\\seed1\\metrics.json": "e8be178b789b3d20aa45910b688e04cd7d7652addfe6cd69e487cdf819e4a00f",
+        "results\\B\\humanitarian\\image_only_weighted\\seed2\\metrics.json": "d827e901de23f696132a03be97572f8c8b4e1c772f56513adba14eb7352f7ed1",
+        "results\\B\\humanitarian\\textcnn\\seed0\\metrics.json": "6be518de6677844d2fb7601e8c05c326e0e4d5b374de31f9c5cc32917759528a",
+        "results\\B\\humanitarian\\textcnn\\seed1\\metrics.json": "fa0e324e394467efc1d165a4b65208f12267c8765f269e7337aa3c21f2f256dd",
+        "results\\B\\humanitarian\\textcnn\\seed2\\metrics.json": "3764fcd08ddb149e160cd28d1fa7a6b226c2d04a2f4af516d847bdddc48eceed",
+        "results\\B\\humanitarian\\textcnn_weighted\\seed0\\metrics.json": "5938fbb24878aa10e288d526af67cfb0b7406a54cbbfa04edde2c0f0e8d95db6",
+        "results\\B\\humanitarian\\textcnn_weighted\\seed1\\metrics.json": "3cdbb1d12dc7e8b5b1d94282b7f24aac2c6bcf01a6d9c952d7def5e9b518e1bb",
+        "results\\B\\humanitarian\\textcnn_weighted\\seed2\\metrics.json": "bdf6a7bfccb1abd92d1ad339eb4047d02e6d5846f21d4a397d95dcd9445280ea"
+      },
+      "outputs": {
+        "pdf": "145d7001bb08e1ba96a5d88c68b06e2053cea8dd031be860c40244f91bd8fe4e",
+        "png": "a728d8a36acf3016d2a3554c36a9848e582bcce4d9482cbf1000962cddcd18d9"
+      }
+    },
+    {
+      "figure": "03_part_b_rare_class",
+      "caption": "Part B test imbalance and affected_individuals outcomes. Panel a gives exact class supports. Panel b retains each seed's integer number correct out of the same nine rare-class examples; three horizontal offsets within each architecture denote seeds 0/1/2, and lines connect that seed's CE/weighted results. The dots are three runs, not 27 independent examples. Small counts and seed variation limit conclusions about rare-class improvements.",
+      "source_data": "results/report/03_part_b_rare_class.csv",
+      "inputs_sha256": {
+        "results\\B\\humanitarian\\bilstm\\seed0\\metrics.json": "a6492bf2d0ff4bd7fb6e028ca74b7a073a51b71a5e6d448304ccf4d39cb56859",
+        "results\\B\\humanitarian\\bilstm\\seed1\\metrics.json": "12c5d97330236fe2d1326a199930c10ab421ca522c19649686897d309d084add",
+        "results\\B\\humanitarian\\bilstm\\seed2\\metrics.json": "9ec3c4f675681800c4a81f75deedbdf1da82f352eebba070f2466dd078d171ed",
+        "results\\B\\humanitarian\\bilstm_weighted\\seed0\\metrics.json": "a221b0fa83c1592a6d8c3af38c70cf4e1054fe198c62104e6b7d9563620e7ac1",
+        "results\\B\\humanitarian\\bilstm_weighted\\seed1\\metrics.json": "62bc00ce3927e165f556868d7b27f76357da40f16208da9b6d5ff4195893d1ec",
+        "results\\B\\humanitarian\\bilstm_weighted\\seed2\\metrics.json": "2cc772dc3d869dc7fc379cc881b3a6936d78c3ec7a6635ca1da1ad2c32938220",
+        "results\\B\\humanitarian\\fusion_bilstm\\seed0\\metrics.json": "b45e2ee2e1dac00a457a7423061657d06f36436515643681ed8d6a41a202120b",
+        "results\\B\\humanitarian\\fusion_bilstm\\seed1\\metrics.json": "7c76bcfc4b6ce9a19b38ddec9abcdc7691c01fad13d99d8ba86ea8d506ccced5",
+        "results\\B\\humanitarian\\fusion_bilstm\\seed2\\metrics.json": "10479e9b8091738bf36c21d774ec293ca2df3c00a568b28d94e37cd93b675470",
+        "results\\B\\humanitarian\\fusion_bilstm_weighted\\seed0\\metrics.json": "dc8207c2e94b81590e704e75c2350e2c843804dde638c4c243e321b5b27c9141",
+        "results\\B\\humanitarian\\fusion_bilstm_weighted\\seed1\\metrics.json": "775f7e9280fbb408f9a4c1dc63439380c9c1c0bf11c3eec510e0819035f2b388",
+        "results\\B\\humanitarian\\fusion_bilstm_weighted\\seed2\\metrics.json": "e57e08eb9e3ee713b49c357dbc6a6ed067b2093d68c61a90018927c8d3cb391e",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed0\\metrics.json": "b2344e806eaab8348dcc72cb0efa65c77eb1475e42417d1b6152c123c91aa6fe",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed1\\metrics.json": "d66a71f7bbdcbf9fca647d90e84f1dfd0a9f564bebc86db514262015de7e93db",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed2\\metrics.json": "3603f6772df5a85a58447cc7a2e0498d0e8bd7eeceb3e1f424f04d7db4039bb0",
+        "results\\B\\humanitarian\\fusion_textcnn_weighted\\seed0\\metrics.json": "73c96ec6163727df163bb6f65ce38ebae6e48421c5247c414c526e7e6da23e23",
+        "results\\B\\humanitarian\\fusion_textcnn_weighted\\seed1\\metrics.json": "24a2a0a7ea5a8e3364c11624408b116b5f4566ce4995d11f73e05c0e2f9b1f57",
+        "results\\B\\humanitarian\\fusion_textcnn_weighted\\seed2\\metrics.json": "dbeda0d0a5c3d1a0f0578b8458596f72428f4cde1ddd40dc549d228acfa27a10",
+        "results\\B\\humanitarian\\image_only\\seed0\\metrics.json": "34d1c52a08f9afeec4c3b0d6574faa2b7f112c7e97f0417f7c801bb5fb9316d8",
+        "results\\B\\humanitarian\\image_only\\seed1\\metrics.json": "3794a3c3aef70b4a83d7d81294c4c1416b148c783ec67161aa94dbdf5978fe85",
+        "results\\B\\humanitarian\\image_only\\seed2\\metrics.json": "3d1467a59ec5deae04b6e3ceab7cdaba96f4729741691ca5a254f51e0006f286",
+        "results\\B\\humanitarian\\image_only_weighted\\seed0\\metrics.json": "96ae45886e9c6d12e054398aee6dc7908ad662089395ec467addfd9142ddc783",
+        "results\\B\\humanitarian\\image_only_weighted\\seed1\\metrics.json": "e8be178b789b3d20aa45910b688e04cd7d7652addfe6cd69e487cdf819e4a00f",
+        "results\\B\\humanitarian\\image_only_weighted\\seed2\\metrics.json": "d827e901de23f696132a03be97572f8c8b4e1c772f56513adba14eb7352f7ed1",
+        "results\\B\\humanitarian\\textcnn\\seed0\\metrics.json": "6be518de6677844d2fb7601e8c05c326e0e4d5b374de31f9c5cc32917759528a",
+        "results\\B\\humanitarian\\textcnn\\seed1\\metrics.json": "fa0e324e394467efc1d165a4b65208f12267c8765f269e7337aa3c21f2f256dd",
+        "results\\B\\humanitarian\\textcnn\\seed2\\metrics.json": "3764fcd08ddb149e160cd28d1fa7a6b226c2d04a2f4af516d847bdddc48eceed",
+        "results\\B\\humanitarian\\textcnn_weighted\\seed0\\metrics.json": "5938fbb24878aa10e288d526af67cfb0b7406a54cbbfa04edde2c0f0e8d95db6",
+        "results\\B\\humanitarian\\textcnn_weighted\\seed1\\metrics.json": "3cdbb1d12dc7e8b5b1d94282b7f24aac2c6bcf01a6d9c952d7def5e9b518e1bb",
+        "results\\B\\humanitarian\\textcnn_weighted\\seed2\\metrics.json": "bdf6a7bfccb1abd92d1ad339eb4047d02e6d5846f21d4a397d95dcd9445280ea"
+      },
+      "outputs": {
+        "pdf": "cc33945ccbd22febbf17ea29bc7a3cd827fd5b0685ff47dae1f7703c585d7f5e",
+        "png": "3308f2d8903e2d64bdbb3e983f30cbff00abf41b8ef936d6a8350dd86643e374"
+      }
+    },
+    {
+      "figure": "04_part_a_complementarity",
+      "caption": "Part A fusion complementarity on the official test set. For each seed, examples are grouped by the correctness of its text-only and image-only predictions; the corresponding fusion run is then scored within each group. Cells give the mean of three conditional accuracies and the mean group size per seed. Membership can change between seeds and the same test examples recur, so these values are descriptive, not independent repeated samples. All prediction files are matched by string tweet/image IDs and labels. This quantitative view complements, but does not replace, the six required qualitative examples.",
+      "source_data": "results/report/04_part_a_complementarity.csv",
+      "inputs_sha256": {
+        "results\\A\\informative\\bilstm\\seed0\\predictions_test.csv": "d206deab9693415cc29a116612dcfcef56996323441a1ce240397d4d3fc61f62",
+        "results\\A\\informative\\bilstm\\seed1\\predictions_test.csv": "b494b3f357cd63b2314cbf7867e758c33119a47651bcf52364c41ab0e865a046",
+        "results\\A\\informative\\bilstm\\seed2\\predictions_test.csv": "e1fc65d0cdf04ce6815d60ca12611e571c61d027df75733c0fefda46ef6e5270",
+        "results\\A\\informative\\fusion_bilstm\\seed0\\predictions_test.csv": "f07e31446f6fb08d5099b9ba38a5e0a9adaa0e2c0f088986322c75a117e36726",
+        "results\\A\\informative\\fusion_bilstm\\seed1\\predictions_test.csv": "cb4f1ad867ffccf29f7025a979e543520ee5e65967d0e97a231592f29a821fa1",
+        "results\\A\\informative\\fusion_bilstm\\seed2\\predictions_test.csv": "2148a1fe86d1ebde0837290fe678b70913924e1e7ed7aa6d28dee39c173da0ba",
+        "results\\A\\informative\\fusion_textcnn\\seed0\\predictions_test.csv": "d99771917880a72aba9f35c67f6d6209287c93219a5be2c2c8d2b324e33b4661",
+        "results\\A\\informative\\fusion_textcnn\\seed1\\predictions_test.csv": "1ee7813c1f20568bc9a99ee0d1cf00f19c151a81b7245899057116efc358cf83",
+        "results\\A\\informative\\fusion_textcnn\\seed2\\predictions_test.csv": "0668c1b14e9c3b2cbc183035c5d99a96d14794fce9e33ad17855d2dd7f0aba8c",
+        "results\\A\\informative\\image_only\\seed0\\predictions_test.csv": "21aa0312736adcf6e14b2b515011d6df2ccb87f3acc869f0663477ab68785741",
+        "results\\A\\informative\\image_only\\seed1\\predictions_test.csv": "b3c96b49e00255b981e312ef8d1295e780b047d8860acd7c500eda80ea0ee5db",
+        "results\\A\\informative\\image_only\\seed2\\predictions_test.csv": "65db9a75f1ebb2eeded326cf312d4422ee4b210931d5a143af8cfa8faf78366a",
+        "results\\A\\informative\\textcnn\\seed0\\predictions_test.csv": "a43e287cdd534a2cb00807e8f729b24f627c04faa4b6818b57bede97e802217b",
+        "results\\A\\informative\\textcnn\\seed1\\predictions_test.csv": "3ff1e6e30c79505e97a95e2fee1fded938f559fe2020bb61df8ac239ebeba3f6",
+        "results\\A\\informative\\textcnn\\seed2\\predictions_test.csv": "b9625d458eb08d10561c3625d65388ee723f01fb54eb68fbaa9c9666b716d686"
+      },
+      "outputs": {
+        "pdf": "3980de9ac1629fae37c35acf25032d5bd193b3b7f9a2c1ea160d4fc82809128f",
+        "png": "db0e6c0a4a53f83e870be6451c63cbf185194dbe39b50ad29879022e2570933d"
+      }
+    },
+    {
+      "figure": "05_c1_robustness",
+      "caption": "C1 test macro-F1 under complete inputs and fixed 25%/50% missing-image or missing-text conditions. Error bars are mean \u00b1 sample SD across seeds 0/1/2. All variants share the same official examples and committed masks; missing encoder representations are zeroed. Modality dropout p=0.50 was selected on validation conditions only. Dropout improves the mean at image50 but lowers it at text50; the ablation is not consistently worse. Three seeds and one fixed mask per condition do not establish statistical significance or general robustness.",
+      "source_data": "results/report/05_c1_robustness.csv",
+      "inputs_sha256": {
+        "results\\C\\informative\\fusion\\seed0\\metrics.json": "90cfd8c4ae70916e7f19144ee3893644c4f044260e9426dae18ccdb4dc31be65",
+        "results\\C\\informative\\fusion\\seed1\\metrics.json": "f7da04b2128cc7db1c5a2838c70ba525841f6317667b3f8dcbd3da1ba50c4b32",
+        "results\\C\\informative\\fusion\\seed2\\metrics.json": "eab63e567eb3ac4b99d482a0dd1e59f870a42ee3e25cde337c33bb06df9eb93d",
+        "results\\C\\informative\\fusion_moddrop\\seed0\\metrics.json": "da856531260152d1f916b482b37ac1bfa2f09d878515819437c5dd7e1a3df8f6",
+        "results\\C\\informative\\fusion_moddrop\\seed1\\metrics.json": "bdac0884a8c6700325a52ace4bbb09e0a31f971de1a391d4936b81768c39b7bb",
+        "results\\C\\informative\\fusion_moddrop\\seed2\\metrics.json": "a1f4de694e3949411749cf65f0d7f368b1af3821de0b5055d9f7283154c370c0",
+        "results\\C\\informative\\fusion_moddrop_noind\\seed0\\metrics.json": "e9b36430bff37e435d0a259779bf4b75c7e90fb9bbd1dbe53a3e615cf068c88a",
+        "results\\C\\informative\\fusion_moddrop_noind\\seed1\\metrics.json": "ce80c65f8cdfab1c396b9c0ab635713ca509da001dcd66d9c936ef834a3dffab",
+        "results\\C\\informative\\fusion_moddrop_noind\\seed2\\metrics.json": "5ac52ae3fe213dc2bae6b85e5eda4f054737f94b603c9ef228e17730e5bba370"
+      },
+      "outputs": {
+        "pdf": "da9dbcda62e607c6a202a94121cd07617e9d859ac4c018e566ed30aea59c004c",
+        "png": "31422060a6535e83ad504e935a09544fc5a7752377e252f4a07eeb85e42401f5"
+      }
+    },
+    {
+      "figure": "06_part_b_confusion",
+      "caption": "Part B TextCNN fusion confusion matrices, ordinary and weighted CE. Each loss uses the run with median validation macro-F1 (ties: lowest seed), selected without test scores. Both panels use the same true/predicted class order and colour scale. Colour and percentages are row-normalized to reveal recall; integer annotations retain the actual counts, particularly for the nine affected_individuals examples. The representative runs illustrate errors and are not substitutes for the three-seed aggregate.",
+      "source_data": "results/report/06_part_b_confusion.csv",
+      "inputs_sha256": {
+        "results\\B\\humanitarian\\fusion_textcnn\\seed0\\metrics.json": "b2344e806eaab8348dcc72cb0efa65c77eb1475e42417d1b6152c123c91aa6fe",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed1\\metrics.json": "d66a71f7bbdcbf9fca647d90e84f1dfd0a9f564bebc86db514262015de7e93db",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed2\\metrics.json": "3603f6772df5a85a58447cc7a2e0498d0e8bd7eeceb3e1f424f04d7db4039bb0",
+        "results\\B\\humanitarian\\fusion_textcnn_weighted\\seed0\\metrics.json": "73c96ec6163727df163bb6f65ce38ebae6e48421c5247c414c526e7e6da23e23",
+        "results\\B\\humanitarian\\fusion_textcnn_weighted\\seed1\\metrics.json": "24a2a0a7ea5a8e3364c11624408b116b5f4566ce4995d11f73e05c0e2f9b1f57",
+        "results\\B\\humanitarian\\fusion_textcnn_weighted\\seed2\\metrics.json": "dbeda0d0a5c3d1a0f0578b8458596f72428f4cde1ddd40dc549d228acfa27a10"
+      },
+      "outputs": {
+        "pdf": "662f15685f8812767e3fdfd2cf85c015392cab9dbff9514a827bcb6ee5af995e",
+        "png": "84e3f3a1ddaed63920f207eefa5837ff4b2c7f7e24085a7f4f74941a325c7d5b"
+      }
+    },
+    {
+      "figure": "07_published_accuracy",
+      "caption": "Accuracy comparison requested by the brief for Parts A and B. Filled circles show this project's ordinary-CE TextCNN, image-only and TextCNN-fusion test accuracies (mean \u00b1 sample SD, three seeds). Hollow diamonds are the brief's published reference values from Ofli et al. (2020). The published models use pretrained word vectors and VGG16; ours use learned embeddings and a frozen ResNet18 cache. These are literature context, not matched architectures, additional seeds, or proof that one architectural change caused a difference. Macro-F1 is reported separately.",
+      "source_data": "results/report/07_published_accuracy.csv",
+      "inputs_sha256": {
+        "results\\A\\informative\\fusion_textcnn\\seed0\\metrics.json": "f3c92e783cdea6b9e025cde3284f7bd1c3fca90217cca56f9a513549c58ae983",
+        "results\\A\\informative\\fusion_textcnn\\seed1\\metrics.json": "487730a0d2f4a01f4da083d04b58ea3a6a6e4d3f1e56e1aa5e1581d9cf73d229",
+        "results\\A\\informative\\fusion_textcnn\\seed2\\metrics.json": "52b42d4a2e2a187c6b45d21ad73772c0525c239828772dad0643a30030cf0556",
+        "results\\A\\informative\\image_only\\seed0\\metrics.json": "6741d6c11e2be455be7f15b8f039cb3592fca250173b0cd7f673f93d386bfcfd",
+        "results\\A\\informative\\image_only\\seed1\\metrics.json": "f5decc04e47bb66281c91fc1394b37c4123cb43fd30379d11873e11f082fa9b2",
+        "results\\A\\informative\\image_only\\seed2\\metrics.json": "f58db779e2b4cca4a5c42bb16657d677ba607bcb162ff7561504e79ed8a113b6",
+        "results\\A\\informative\\textcnn\\seed0\\metrics.json": "82c2ddc14814cbe123b9b53cb5109f15da65d7b50e24ca0a443264e204033dbd",
+        "results\\A\\informative\\textcnn\\seed1\\metrics.json": "e5ee6b12b6850ef125e79740a6aa82f433072ebcd40e27e9ab6f501ecae41748",
+        "results\\A\\informative\\textcnn\\seed2\\metrics.json": "155ea5f9836448600a2c0f86026db06ee06aefd23d5a45c00f8b3dbb0a421a61",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed0\\metrics.json": "b2344e806eaab8348dcc72cb0efa65c77eb1475e42417d1b6152c123c91aa6fe",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed1\\metrics.json": "d66a71f7bbdcbf9fca647d90e84f1dfd0a9f564bebc86db514262015de7e93db",
+        "results\\B\\humanitarian\\fusion_textcnn\\seed2\\metrics.json": "3603f6772df5a85a58447cc7a2e0498d0e8bd7eeceb3e1f424f04d7db4039bb0",
+        "results\\B\\humanitarian\\image_only\\seed0\\metrics.json": "34d1c52a08f9afeec4c3b0d6574faa2b7f112c7e97f0417f7c801bb5fb9316d8",
+        "results\\B\\humanitarian\\image_only\\seed1\\metrics.json": "3794a3c3aef70b4a83d7d81294c4c1416b148c783ec67161aa94dbdf5978fe85",
+        "results\\B\\humanitarian\\image_only\\seed2\\metrics.json": "3d1467a59ec5deae04b6e3ceab7cdaba96f4729741691ca5a254f51e0006f286",
+        "results\\B\\humanitarian\\textcnn\\seed0\\metrics.json": "6be518de6677844d2fb7601e8c05c326e0e4d5b374de31f9c5cc32917759528a",
+        "results\\B\\humanitarian\\textcnn\\seed1\\metrics.json": "fa0e324e394467efc1d165a4b65208f12267c8765f269e7337aa3c21f2f256dd",
+        "results\\B\\humanitarian\\textcnn\\seed2\\metrics.json": "3764fcd08ddb149e160cd28d1fa7a6b226c2d04a2f4af516d847bdddc48eceed"
+      },
+      "outputs": {
+        "pdf": "791f46a6521ee69c2ae91394ad8c95d9b8a66079d71835b0068c5698163ce449",
+        "png": "13daf9fe1aebd6591cf8e97fadb253851a74e88efdafa4e80761baa8dabe1bb7"
+      }
+    }
+  ]
+}

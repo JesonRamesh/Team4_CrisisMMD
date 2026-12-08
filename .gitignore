@@ -12,6 +12,8 @@ logs/*
 __pycache__/
 *.py[cod]
 .venv/
+.venv-*/
+reproductions/
 venv/
 .ipynb_checkpoints/
 

@@ -1,0 +1,24 @@
+{
+  "mode": "inspection_only",
+  "source_experiment_id": "A-inf-fusion-textcnn-s0-final-01",
+  "model": "fusion_textcnn",
+  "task": "informative",
+  "seed": 0,
+  "selected_epoch": 1,
+  "checkpoint_sha256": "b81284dca2f22d90e3e6f72a99c656f632698b206badfc0307d9dfbe05fd1c76",
+  "labels": [
+    "informative",
+    "not_informative"
+  ],
+  "labels_embedded_in_checkpoint": false,
+  "legacy_class_order_note": "Legacy checkpoint omits labels; class order is taken from the official task and checked against paired metrics.",
+  "inference_splits": [
+    "dev",
+    "test"
+  ],
+  "conditions": [
+    "complete"
+  ],
+  "device": "cpu",
+  "will_log_environment": false
+}

@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-12-08",
+  "output_root": "reproductions/checkpoint-cpu-20261208",
+  "environment_variable": "CRISISMMD_OUTPUT_ROOT",
+  "execution_status": "plan only; no model execution or new tracker rows",
+  "approval_required": "all listed experiment IDs before execution, as required by README",
+  "runs": [
+    {
+      "experiment_id": "A-inf-bilstm-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/A-inf-bilstm-s0-final-01.pt",
+        "--metrics",
+        "results/A/informative/bilstm/seed0/metrics.json",
+        "--sha256",
+        "4856b34acdd50f8b52bf36c9e3c1f758d0d2ce0da5442592422c8b4f7b278d17",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "A-inf-bilstm-s0-final-90"
+      ]
+    },
+    {
+      "experiment_id": "A-inf-fusion-bilstm-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/A-inf-fusion-bilstm-s0-final-01.pt",
+        "--metrics",
+        "results/A/informative/fusion_bilstm/seed0/metrics.json",
+        "--sha256",
+        "610d04d93108a530a5c54fca19d60622bf6891ba868de8723e7ea2e11e8ad251",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "A-inf-fusion-bilstm-s0-final-90"
+      ]
+    },
+    {
+      "experiment_id": "A-inf-fusion-textcnn-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/A-inf-fusion-textcnn-s0-final-01.pt",
+        "--metrics",
+        "results/A/informative/fusion_textcnn/seed0/metrics.json",
+        "--sha256",
+        "b81284dca2f22d90e3e6f72a99c656f632698b206badfc0307d9dfbe05fd1c76",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "A-inf-fusion-textcnn-s0-final-90"
+      ]
+    },
+    {
+      "experiment_id": "A-inf-image-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/A-inf-image-s0-final-01.pt",
+        "--metrics",
+        "results/A/informative/image_only/seed0/metrics.json",
+        "--sha256",
+        "5feb79776ba2eab7b481e3f635ba1dde0623ee56278cd752e9dbfbe5bfbdb836",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "A-inf-image-s0-final-90"
+      ]
+    },
+    {
+      "experiment_id": "A-inf-textcnn-s2-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/A-inf-textcnn-s2-final-01.pt",
+        "--metrics",
+        "results/A/informative/textcnn/seed2/metrics.json",
+        "--sha256",
+        "b80e953a990a9d7cddcc92190fee00e7a1083262339591e0078d25972e17e434",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "A-inf-textcnn-s2-final-90"
+      ]
+    },
+    {
+      "experiment_id": "B-hum-bilstm-s2-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/B-hum-bilstm-s2-final-01.pt",
+        "--metrics",
+        "results/B/humanitarian/bilstm/seed2/metrics.json",
+        "--sha256",
+        "0e0ef063af6724f359f3bcf9429899a95635cac23cb7450a1de1aa92bb9aa92e",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "B-hum-bilstm-s2-final-90"
+      ]
+    },
+    {
+      "experiment_id": "B-hum-bilstm-w-s2-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/B-hum-bilstm-w-s2-final-01.pt",
+        "--metrics",
+        "results/B/humanitarian/bilstm_weighted/seed2/metrics.json",
+        "--sha256",
+        "1532a86c7b2d4279fca9bfc4cee86576892bb36e00bd8c7b716dddebf307244f",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "B-hum-bilstm-w-s2-final-90"
+      ]
+    },
+    {
+      "experiment_id": "B-hum-fusion-bilstm-s1-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/B-hum-fusion-bilstm-s1-final-01.pt",
+        "--metrics",
+        "results/B/humanitarian/fusion_bilstm/seed1/metrics.json",
+        "--sha256",
+        "a306c815f5e18c9a2ce3f8bad3ea1dbb2c86c6aa7b2a637cf776d4c40324f649",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "B-hum-fusion-bilstm-s1-final-90"
+      ]
+    },
+    {
+      "experiment_id": "B-hum-fusion-bilstm-w-s2-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/B-hum-fusion-bilstm-w-s2-final-01.pt",
+        "--metrics",
+        "results/B/humanitarian/fusion_bilstm_weighted/seed2/metrics.json",
+        "--sha256",
+        "0a8d0a269ed5ee2edd9bbaec487a66952a00eaf0ed23d469a27c220dbb73d005",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "B-hum-fusion-bilstm-w-s2-final-90"
+      ]
+    },
+    {
+      "experiment_id": "B-hum-fusion-textcnn-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/B-hum-fusion-textcnn-s0-final-01.pt",
+        "--metrics",
+        "results/B/humanitarian/fusion_textcnn/seed0/metrics.json",
+        "--sha256",
+        "a09666b6d2d6b8d50d430b4731ef03310eae4d39e24ae145cb8b3f863e197b3b",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "B-hum-fusion-textcnn-s0-final-90"
+      ]
+    },
+    {
+      "experiment_id": "B-hum-fusion-textcnn-w-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/B-hum-fusion-textcnn-w-s0-final-01.pt",
+        "--metrics",
+        "results/B/humanitarian/fusion_textcnn_weighted/seed0/metrics.json",
+        "--sha256",
+        "af38930006ccc01a0ebed2da078e428ee06c14ac26a6a0bac3f26f7ec104901a",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "B-hum-fusion-textcnn-w-s0-final-90"
+      ]
+    },
+    {
+      "experiment_id": "B-hum-image-s2-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/B-hum-image-s2-final-01.pt",
+        "--metrics",
+        "results/B/humanitarian/image_only/seed2/metrics.json",
+        "--sha256",
+        "d872e40dc119a43c8e2bc4405cfa7cbbf77c8127b4cbae5ab052e321df2d8e2c",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "B-hum-image-s2-final-90"
+      ]
+    },
+    {
+      "experiment_id": "B-hum-image-w-s2-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/B-hum-image-w-s2-final-01.pt",
+        "--metrics",
+        "results/B/humanitarian/image_only_weighted/seed2/metrics.json",
+        "--sha256",
+        "14ca8f280050d789cc3c12688c4d21ed2c4114396832b683b0db43f31733010b",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "B-hum-image-w-s2-final-90"
+      ]
+    },
+    {
+      "experiment_id": "B-hum-textcnn-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/B-hum-textcnn-s0-final-01.pt",
+        "--metrics",
+        "results/B/humanitarian/textcnn/seed0/metrics.json",
+        "--sha256",
+        "d2c53e2ec577169cf344defecde32ec37a9fd72170e8f2556d2431792eb4e229",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "B-hum-textcnn-s0-final-90"
+      ]
+    },
+    {
+      "experiment_id": "B-hum-textcnn-w-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/B-hum-textcnn-w-s0-final-01.pt",
+        "--metrics",
+        "results/B/humanitarian/textcnn_weighted/seed0/metrics.json",
+        "--sha256",
+        "16d3fbbf9553737f3dce1c9fd7226afb988362d3b63ba5acc0b2ca1501b76a38",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "B-hum-textcnn-w-s0-final-90"
+      ]
+    },
+    {
+      "experiment_id": "C-inf-fusion-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/C-inf-fusion-s0-final-01.pt",
+        "--metrics",
+        "results/C/informative/fusion/seed0/metrics.json",
+        "--sha256",
+        "3f81857eb70efef593a98d5d4177aed27e3548da1e903c526c98250804bcb088",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "C-inf-fusion-s0-final-90"
+      ]
+    },
+    {
+      "experiment_id": "C-inf-fusion-moddrop-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/C-inf-fusion-moddrop-s0-final-01.pt",
+        "--metrics",
+        "results/C/informative/fusion_moddrop/seed0/metrics.json",
+        "--sha256",
+        "569e7849489a7237ec8e2014148a0abd492f59e2d8e03d8043dcd01599a67c38",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "C-inf-fusion-moddrop-s0-final-90"
+      ]
+    },
+    {
+      "experiment_id": "C-inf-fusion-moddrop-noind-s0-final-90",
+      "run_type": "final",
+      "purpose": "selected checkpoint CPU inference and metric comparison; no training",
+      "argv": [
+        "python",
+        "-m",
+        "src.evaluate_checkpoint",
+        "--checkpoint",
+        "checkpoints/C-inf-fusion-moddrop-noind-s0-final-01.pt",
+        "--metrics",
+        "results/C/informative/fusion_moddrop_noind/seed0/metrics.json",
+        "--sha256",
+        "f79ac47d0f4422c5b163046b9cb04d3301967efee8d54a5ebcb758bbabbfc770",
+        "--device",
+        "cpu",
+        "--execute",
+        "--exp-id",
+        "C-inf-fusion-moddrop-noind-s0-final-90"
+      ]
+    }
+  ]
+}

@@ -7,11 +7,14 @@ SPLIT_DIRNAME = "crisismmd_datasplit_agreed_label"
 
 FEATURES_DIR = ROOT / "features"
 IMAGE_FEATURES = FEATURES_DIR / "resnet18_imagenet1k_v1.pt"
-CHECKPOINTS_DIR = ROOT / "checkpoints"
-RESULTS_DIR = ROOT / "results"
-FIGURES_DIR = ROOT / "figures"
-LOGS_DIR = ROOT / "logs"
-ENV_TRACKER = ROOT / "env_tracker.csv"
+# A reproduction can retain every new artifact without overwriting the submitted results.
+# Input data and the shared feature cache deliberately remain independent of this output root.
+OUTPUT_ROOT = Path(os.environ.get("CRISISMMD_OUTPUT_ROOT", ROOT)).resolve()
+CHECKPOINTS_DIR = OUTPUT_ROOT / "checkpoints"
+RESULTS_DIR = OUTPUT_ROOT / "results"
+FIGURES_DIR = OUTPUT_ROOT / "figures"
+LOGS_DIR = OUTPUT_ROOT / "logs"
+ENV_TRACKER = OUTPUT_ROOT / "env_tracker.csv"
 
 TASKS = ("informative", "humanitarian")
 SPLITS = ("train", "dev", "test")
