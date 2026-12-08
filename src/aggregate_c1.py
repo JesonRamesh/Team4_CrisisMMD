@@ -6,8 +6,8 @@ Read-only: it adds no env_tracker.csv row.
 
     python -m src.aggregate_c1
 
-Writes results/C/informative/summary.csv (one row per model), runs.csv (one row per run) and
-figures/C_informative_macro_f1_by_condition.png.
+Writes results/C/informative/summary.csv (one row per model), runs.csv (one row per run),
+the robustness figure and one five-condition test confusion-matrix figure per model.
 """
 
 import argparse
@@ -27,10 +27,21 @@ from src.masks import CONDITIONS, MASKS_PATH, mask_fingerprint  # noqa: E402
 RESULTS = config.RESULTS_DIR / "C" / "informative"
 FIGURE = config.FIGURES_DIR / "C_informative_macro_f1_by_condition.png"
 
-# Fixed colour/marker per model so a model keeps its identity in every figure (validated categorical slots 1-3;
-# lines are direct-labelled and use distinct markers because slots 2-3 sit below 3:1 contrast on white).
+# Fixed colours and distinct markers keep model identities consistent across plots.
 STYLE_ORDER = ["fusion", "fusion_moddrop", "fusion_moddrop_noind"]
-COLOURS = ["#257de0", "#f47230", "#00b894"]
+DISPLAY_NAMES = {
+    "fusion": "Simple fusion",
+    "fusion_moddrop": "Modality dropout",
+    "fusion_moddrop_noind": "Dropout without indicators",
+}
+CONDITION_NAMES = {
+    "complete": "Complete",
+    "image25": "Images missing · 25%",
+    "image50": "Images missing · 50%",
+    "text25": "Text missing · 25%",
+    "text50": "Text missing · 50%",
+}
+COLOURS = ["#257de0", "#b84816", "#007f6b"]
 MARKERS = ["o", "s", "^"]
 TEXT, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 
@@ -51,6 +62,19 @@ def check_masks(runs: dict[str, list[dict]], masks_path: Path) -> list[str]:
     expected = mask_fingerprint(masks_path)
     return [f"{r.get('experiment_id', model)}: mask_sha256 {r.get('mask_sha256')!r} != committed {expected[:12]}…"
             for model, model_runs in runs.items() for r in model_runs if r.get("mask_sha256") != expected]
+
+
+def check_seeds(runs: dict[str, list[dict]]) -> list[str]:
+    """Require all three C1 variants and one final record for every seed."""
+    expected = set(config.SEEDS)
+    problems = []
+    if len(runs) != len(STYLE_ORDER):
+        problems.append(f"Expected {len(STYLE_ORDER)} variants, found {list(runs)}")
+    for model, model_runs in runs.items():
+        seeds = [run.get("seed") for run in model_runs]
+        if len(seeds) != len(expected) or set(seeds) != expected:
+            problems.append(f"{model}: expected seeds {sorted(expected)} exactly once, found {seeds}")
+    return problems
 
 
 def run_row(model: str, run: dict) -> dict:
@@ -78,6 +102,34 @@ def summarise(rows: pd.DataFrame) -> pd.DataFrame:
             entry[f"{col}_std"] = values.std(ddof=1) if len(values) > 1 else 0.0
         out.append(entry)
     return pd.DataFrame(out)
+
+
+def median_validation_run(runs: list[dict]) -> dict:
+    """Use the lower median validation score and the lowest seed at that score."""
+    scores = sorted(run["val_macro_f1"] for run in runs)
+    median = scores[(len(scores) - 1) // 2]
+    return min((run for run in runs if run["val_macro_f1"] == median), key=lambda run: run["seed"])
+
+
+def plot_confusion_conditions(model: str, run: dict, path: Path) -> None:
+    matrices = [np.asarray(run["test"][condition]["confusion_matrix"]) for condition in CONDITIONS]
+    labels = [label.replace("_", " ").capitalize() for label in run["test"]["complete"]["labels"]]
+    highest = max(int(matrix.max()) for matrix in matrices)
+    fig, axes = plt.subplots(1, len(CONDITIONS), figsize=(12, 3), layout="constrained")
+    for ax, condition, matrix in zip(axes, CONDITIONS, matrices):
+        ax.imshow(matrix, cmap="Blues", vmin=0, vmax=highest)
+        ax.set_title(CONDITION_NAMES[condition], fontsize=10)
+        ax.set_xticks(range(len(labels)), labels, rotation=20, ha="right")
+        ax.set_yticks(range(len(labels)), labels if ax is axes[0] else [])
+        for (row, col), count in np.ndenumerate(matrix):
+            ax.text(col, row, str(count), ha="center", va="center",
+                    color="white" if count > highest / 2 else TEXT)
+    fig.suptitle(f"{DISPLAY_NAMES.get(model, model)} · C1 test (seed {run['seed']}, median validation)")
+    fig.supylabel("True label")
+    fig.supxlabel("Predicted label")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=150, facecolor="white")
+    plt.close(fig)
 
 
 def styles(models: list[str]) -> dict[str, tuple[str, str]]:
@@ -109,10 +161,7 @@ def plot(summary: pd.DataFrame, path: Path) -> None:
             highs.append((mean + std).max())
             ax.errorbar(x, mean, yerr=std, color=colour, marker=marker, markersize=8, linewidth=2,
                         capsize=3, elinewidth=1, markeredgecolor="white", markeredgewidth=1.5,
-                        label=f"{r['model']} (n={int(r['n_seeds'])})")
-            if ax is axes[1]:
-                ax.annotate(r["model"], (rates[-1] + 1.2 * (len(models) - 1) / 2, mean[-1]), xytext=(10, 0), textcoords="offset points",
-                            va="center", fontsize=9, color=TEXT)
+                        label=f"{DISPLAY_NAMES.get(r['model'], r['model'])} (n={int(r['n_seeds'])})")
         ax.set_title(title, fontsize=11, color=TEXT, loc="left")
         ax.set_xticks(rates, [f"{x}%" for x in rates])
         ax.set_xlim(-6, 56)
@@ -128,11 +177,10 @@ def plot(summary: pd.DataFrame, path: Path) -> None:
     axes[0].set_ylim(min(lows) - pad, max(highs) + pad)
     axes[0].set_ylabel("Test macro-F1 (mean ± std over seeds)", fontsize=9, color=MUTED)
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=len(models), frameon=False, fontsize=9,
-               bbox_to_anchor=(0.5, -0.02))
+    fig.legend(handles, labels, loc="lower center", ncol=len(models), frameon=False, fontsize=9)
     fig.suptitle("Part C1: robustness of fusion to missing modalities (informative task)",
                  fontsize=12, color=TEXT, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0.07, 0.9, 1))
+    fig.tight_layout(rect=(0, 0.10, 1, 1))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=150, facecolor="white")
     plt.close(fig)
@@ -148,15 +196,22 @@ def main() -> None:
     runs = load_runs(args.results_dir)
     if not runs:
         raise SystemExit(f"No Part C runs with per-condition test metrics under {args.results_dir}")
+    problems = check_seeds(runs)
+    if problems:
+        raise SystemExit("Incomplete Part C1 results:\n  " + "\n  ".join(problems))
     problems = check_masks(runs, args.masks)
     if problems:
         raise SystemExit("Runs did not all use the committed masks:\n  " + "\n  ".join(problems))
 
     rows = pd.DataFrame([run_row(model, r) for model, model_runs in runs.items() for r in model_runs])
     summary = summarise(rows)
+    selected = {model: median_validation_run(model_runs) for model, model_runs in runs.items()}
+    summary.insert(2, "cm_seed", [selected[model]["seed"] for model in summary["model"]])
     rows.to_csv(args.results_dir / "runs.csv", index=False)
     summary.to_csv(args.results_dir / "summary.csv", index=False)
     plot(summary, args.figure)
+    for model, run in selected.items():
+        plot_confusion_conditions(model, run, args.figure.parent / f"C_informative_{model}_cm_test_median.png")
 
     print("Part C1 - test macro-F1 per condition (mean +/- sample std over seeds)")
     header = "  ".join(f"{c:>15s}" for c in [*CONDITIONS, "mean"])

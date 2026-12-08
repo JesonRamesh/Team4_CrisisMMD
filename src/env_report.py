@@ -17,6 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from matplotlib.ticker import MaxNLocator  # noqa: E402
 
 from src import config  # noqa: E402
 from src.env_logger import meta_path_for  # noqa: E402
@@ -118,14 +119,15 @@ def stage_table(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_f1() -> dict:
-    """{(part, task, model): test macro-F1 mean} from every aggregated summary.csv."""
+    """Read test macro-F1 across seeds, averaging over the five conditions for C1."""
     f1 = {}
     for path in config.RESULTS_DIR.glob("*/*/summary.csv"):
         part, task = path.parent.parent.name, path.parent.name
         s = pd.read_csv(path)
-        if "test_macro_f1_mean" in s:
+        score_col = "test_macro_f1_mean_conditions_mean" if part == "C" else "test_macro_f1_mean"
+        if score_col in s:
             for _, r in s.iterrows():
-                f1[(part, task, r.model)] = r.test_macro_f1_mean
+                f1[(part, task, r.model)] = r[score_col]
     return f1
 
 
@@ -271,9 +273,15 @@ def plot_f1_vs_energy(models: pd.DataFrame) -> None:
         for r in t.itertuples():
             ax.scatter(r.energy_kwh_per_run * 1000, r.test_macro_f1, s=70, marker=markers[r.hardware],
                        color=PART_COLORS[part], edgecolor=COBALT, linewidth=0.8, zorder=3)
-        ax.set_xscale("log")
+        if part == "C":
+            ax.xaxis.set_major_locator(MaxNLocator(nbins=5))
+            xlabel = "Energy per run (Wh)"
+        else:
+            ax.set_xscale("log")
+            xlabel = "Energy per run (Wh, log scale)"
         ax.margins(x=0.15, y=0.08)
-        style(ax, f"Part {part}: macro-F1 vs energy per run", "Energy per run (Wh, log scale)", "Test macro-F1")
+        ylabel = "Mean test macro-F1 across five conditions" if part == "C" else "Test macro-F1"
+        style(ax, f"Part {part}: macro-F1 vs energy per run", xlabel, ylabel)
         ax.grid(axis="both", color="#E5E4F4", linewidth=0.8)
     handles = [plt.Line2D([], [], marker=m, linestyle="", color=GRAY, label=hw) for hw, m in markers.items()]
     fig.legend(handles=handles, loc="lower center", ncol=len(handles), frameon=False, fontsize=8)

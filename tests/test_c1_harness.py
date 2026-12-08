@@ -171,6 +171,12 @@ def test_aggregate():
                 (out / "metrics.json").write_text(json.dumps(fake_run(model, seed, quality, sha)))
         runs = aggregate_c1.load_runs(results)
         assert aggregate_c1.check_masks(runs, MASKS_PATH) == []
+        assert aggregate_c1.check_seeds(runs) == []
+        incomplete = dict(runs, fusion=runs["fusion"][:-1])
+        assert any("fusion:" in problem for problem in aggregate_c1.check_seeds(incomplete))
+        duplicate = dict(runs, fusion=[*runs["fusion"][:-1], runs["fusion"][0]])
+        assert aggregate_c1.check_seeds(duplicate)
+        assert aggregate_c1.check_seeds({"fusion": runs["fusion"]})
         rows = [aggregate_c1.run_row(m, r) for m, rs in runs.items() for r in rs]
         import pandas as pd
         summary = aggregate_c1.summarise(pd.DataFrame(rows))
@@ -181,6 +187,11 @@ def test_aggregate():
         figure = Path(tmp) / "fig.png"
         aggregate_c1.plot(summary, figure)
         assert figure.stat().st_size > 10_000
+        selected = aggregate_c1.median_validation_run(runs["fusion"])
+        assert selected["val_macro_f1"] == np.median([r["val_macro_f1"] for r in runs["fusion"]])
+        confusion = Path(tmp) / "cm.png"
+        aggregate_c1.plot_confusion_conditions("fusion", selected, confusion)
+        assert confusion.stat().st_size > 10_000
 
         stale = results / "fusion" / "seed0" / "metrics.json"
         stale.write_text(json.dumps(fake_run("fusion", 0, 0.85, "0" * 64)))
