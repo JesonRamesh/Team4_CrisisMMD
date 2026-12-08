@@ -49,14 +49,20 @@
     "execution": "not run"
   },
   "checkpoint_files": {
+    "asset_verification_date": "2026-12-08",
     "manifest_variants": 18,
-    "known_hashes": 9,
-    "hashes_from_local_original_files": 6,
-    "default_inspection_only": [
-      "results/repro/checkpoint_inspection_A.json",
-      "results/repro/checkpoint_inspection_B.json"
-    ],
-    "fresh_inference": "not executed; two proposed experiment IDs require user confirmation"
+    "known_hashes": 18,
+    "provided_archive_files": 18,
+    "local_checkpoint_files_verified": 18,
+    "prior_recorded_hashes_compared": 9,
+    "prior_recorded_hashes_all_match": true,
+    "strict_restore_passed": 18,
+    "missing_files": 0,
+    "inventory": "results/repro/checkpoint_inventory.json",
+    "asset_check_command": "python -m src.verify_checkpoints",
+    "asset_checker_sha256": "07adcc1c00bf3086860437a1cdd08791baf4b391a221515217b803b484d33169",
+    "default_inspection_only": "all 18 restored; zero forward passes",
+    "fresh_inference": "not executed; proposed 18 IDs in configs/checkpoint_evaluation_plan.json require confirmation"
   },
   "original_environment_ledger": "70 original rows preserved; no new coursework model run was executed",
   "verified_source_commit": "3e11ee7b1ff77b14fdd6b0ec8ea0fd9b2455b990",

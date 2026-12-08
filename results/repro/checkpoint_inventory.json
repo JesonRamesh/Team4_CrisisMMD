@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "mode": "bytes_and_strict_restoration_no_inference",
+  "forward_passes": 0,
+  "new_environmental_rows": 0,
+  "manifest_sha256": "c84846abb136cc17cb5ae00f380546865fe0d6367bfef07f7282edba891786c1",
+  "checkpoints": [
+    {
+      "checkpoint": "A-inf-bilstm-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "4856b34acdd50f8b52bf36c9e3c1f758d0d2ce0da5442592422c8b4f7b278d17",
+      "bytes": 4816071,
+      "metrics": "results/A/informative/bilstm/seed0/metrics.json",
+      "metrics_sha256": "9136ff5c53a8c1c7a840b8bf6e4ca3540fcc1f74a0351a33071228877084e0fb",
+      "family": "text",
+      "selected_epoch": 2,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "A-inf-fusion-bilstm-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "610d04d93108a530a5c54fca19d60622bf6891ba868de8723e7ea2e11e8ad251",
+      "bytes": 5626189,
+      "metrics": "results/A/informative/fusion_bilstm/seed0/metrics.json",
+      "metrics_sha256": "74ba0d4c2fabc979788635cfc1a9c7cc665f6cae0d0865edf2be5bea6f0ab2e7",
+      "family": "fusion",
+      "selected_epoch": 2,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "A-inf-fusion-textcnn-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "b81284dca2f22d90e3e6f72a99c656f632698b206badfc0307d9dfbe05fd1c76",
+      "bytes": 4898620,
+      "metrics": "results/A/informative/fusion_textcnn/seed0/metrics.json",
+      "metrics_sha256": "f3c92e783cdea6b9e025cde3284f7bd1c3fca90217cca56f9a513549c58ae983",
+      "family": "fusion",
+      "selected_epoch": 1,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "A-inf-image-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "5feb79776ba2eab7b481e3f635ba1dde0623ee56278cd752e9dbfbe5bfbdb836",
+      "bytes": 530301,
+      "metrics": "results/A/informative/image_only/seed0/metrics.json",
+      "metrics_sha256": "6741d6c11e2be455be7f15b8f039cb3592fca250173b0cd7f673f93d386bfcfd",
+      "family": "image",
+      "selected_epoch": 2,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "A-inf-textcnn-s2-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "b80e953a990a9d7cddcc92190fee00e7a1083262339591e0078d25972e17e434",
+      "bytes": 4088535,
+      "metrics": "results/A/informative/textcnn/seed2/metrics.json",
+      "metrics_sha256": "155ea5f9836448600a2c0f86026db06ee06aefd23d5a45c00f8b3dbb0a421a61",
+      "family": "text",
+      "selected_epoch": 4,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "B-hum-bilstm-s2-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "0e0ef063af6724f359f3bcf9429899a95635cac23cb7450a1de1aa92bb9aa92e",
+      "bytes": 4135303,
+      "metrics": "results/B/humanitarian/bilstm/seed2/metrics.json",
+      "metrics_sha256": "9ec3c4f675681800c4a81f75deedbdf1da82f352eebba070f2466dd078d171ed",
+      "family": "text",
+      "selected_epoch": 7,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "B-hum-bilstm-w-s2-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "1532a86c7b2d4279fca9bfc4cee86576892bb36e00bd8c7b716dddebf307244f",
+      "bytes": 4135323,
+      "metrics": "results/B/humanitarian/bilstm_weighted/seed2/metrics.json",
+      "metrics_sha256": "2cc772dc3d869dc7fc379cc881b3a6936d78c3ec7a6635ca1da1ad2c32938220",
+      "family": "text",
+      "selected_epoch": 8,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "B-hum-fusion-bilstm-s1-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "a306c815f5e18c9a2ce3f8bad3ea1dbb2c86c6aa7b2a637cf776d4c40324f649",
+      "bytes": 4944157,
+      "metrics": "results/B/humanitarian/fusion_bilstm/seed1/metrics.json",
+      "metrics_sha256": "7c76bcfc4b6ce9a19b38ddec9abcdc7691c01fad13d99d8ba86ea8d506ccced5",
+      "family": "fusion",
+      "selected_epoch": 6,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "B-hum-fusion-bilstm-w-s2-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "0a8d0a269ed5ee2edd9bbaec487a66952a00eaf0ed23d469a27c220dbb73d005",
+      "bytes": 4944185,
+      "metrics": "results/B/humanitarian/fusion_bilstm_weighted/seed2/metrics.json",
+      "metrics_sha256": "e57e08eb9e3ee713b49c357dbc6a6ed067b2093d68c61a90018927c8d3cb391e",
+      "family": "fusion",
+      "selected_epoch": 5,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "B-hum-fusion-textcnn-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "a09666b6d2d6b8d50d430b4731ef03310eae4d39e24ae145cb8b3f863e197b3b",
+      "bytes": 4216663,
+      "metrics": "results/B/humanitarian/fusion_textcnn/seed0/metrics.json",
+      "metrics_sha256": "b2344e806eaab8348dcc72cb0efa65c77eb1475e42417d1b6152c123c91aa6fe",
+      "family": "fusion",
+      "selected_epoch": 6,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "B-hum-fusion-textcnn-w-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "af38930006ccc01a0ebed2da078e428ee06c14ac26a6a0bac3f26f7ec104901a",
+      "bytes": 4216701,
+      "metrics": "results/B/humanitarian/fusion_textcnn_weighted/seed0/metrics.json",
+      "metrics_sha256": "73c96ec6163727df163bb6f65ce38ebae6e48421c5247c414c526e7e6da23e23",
+      "family": "fusion",
+      "selected_epoch": 8,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "B-hum-image-s2-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "d872e40dc119a43c8e2bc4405cfa7cbbf77c8127b4cbae5ab052e321df2d8e2c",
+      "bytes": 533373,
+      "metrics": "results/B/humanitarian/image_only/seed2/metrics.json",
+      "metrics_sha256": "3d1467a59ec5deae04b6e3ceab7cdaba96f4729741691ca5a254f51e0006f286",
+      "family": "image",
+      "selected_epoch": 5,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "B-hum-image-w-s2-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "14ca8f280050d789cc3c12688c4d21ed2c4114396832b683b0db43f31733010b",
+      "bytes": 533457,
+      "metrics": "results/B/humanitarian/image_only_weighted/seed2/metrics.json",
+      "metrics_sha256": "d827e901de23f696132a03be97572f8c8b4e1c772f56513adba14eb7352f7ed1",
+      "family": "image",
+      "selected_epoch": 10,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "B-hum-textcnn-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "d2c53e2ec577169cf344defecde32ec37a9fd72170e8f2556d2431792eb4e229",
+      "bytes": 3407703,
+      "metrics": "results/B/humanitarian/textcnn/seed0/metrics.json",
+      "metrics_sha256": "6be518de6677844d2fb7601e8c05c326e0e4d5b374de31f9c5cc32917759528a",
+      "family": "text",
+      "selected_epoch": 7,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "B-hum-textcnn-w-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "16d3fbbf9553737f3dce1c9fd7226afb988362d3b63ba5acc0b2ca1501b76a38",
+      "bytes": 3407733,
+      "metrics": "results/B/humanitarian/textcnn_weighted/seed0/metrics.json",
+      "metrics_sha256": "5938fbb24878aa10e288d526af67cfb0b7406a54cbbfa04edde2c0f0e8d95db6",
+      "family": "text",
+      "selected_epoch": 7,
+      "labels_embedded_in_checkpoint": false,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "C-inf-fusion-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "3f81857eb70efef593a98d5d4177aed27e3548da1e903c526c98250804bcb088",
+      "bytes": 4899708,
+      "metrics": "results/C/informative/fusion/seed0/metrics.json",
+      "metrics_sha256": "90cfd8c4ae70916e7f19144ee3893644c4f044260e9426dae18ccdb4dc31be65",
+      "family": "c1",
+      "selected_epoch": 3,
+      "labels_embedded_in_checkpoint": true,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "C-inf-fusion-moddrop-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "569e7849489a7237ec8e2014148a0abd492f59e2d8e03d8043dcd01599a67c38",
+      "bytes": 4899708,
+      "metrics": "results/C/informative/fusion_moddrop/seed0/metrics.json",
+      "metrics_sha256": "da856531260152d1f916b482b37ac1bfa2f09d878515819437c5dd7e1a3df8f6",
+      "family": "c1",
+      "selected_epoch": 2,
+      "labels_embedded_in_checkpoint": true,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    },
+    {
+      "checkpoint": "C-inf-fusion-moddrop-noind-s0-final-01.pt",
+      "hash_source": "user-supplied Drive download archive, bytes checked 2026-12-08",
+      "passed": true,
+      "sha256": "f79ac47d0f4422c5b163046b9cb04d3301967efee8d54a5ebcb758bbabbfc770",
+      "bytes": 4898748,
+      "metrics": "results/C/informative/fusion_moddrop_noind/seed0/metrics.json",
+      "metrics_sha256": "e9b36430bff37e435d0a259779bf4b75c7e90fb9bbd1dbe53a3e615cf068c88a",
+      "family": "c1",
+      "selected_epoch": 2,
+      "labels_embedded_in_checkpoint": true,
+      "strict_state_restoration": true,
+      "inference_verified": false
+    }
+  ],
+  "errors": [],
+  "provenance_boundary": "New download hashes identify supplied bytes, not independent proof of historical training.",
+  "not_verified": [
+    "fresh inference agreement",
+    "independent retraining agreement"
+  ],
+  "archive": {
+    "filename": "checkpoints-20261208T005721Z-1-001.zip",
+    "sha256": "a5b87cc46e9ebe28d9db7c1d957392fc11108bb0792da45c7ea26618e91e095d",
+    "members": [
+      {
+        "name": "checkpoints/B-hum-image-w-s2-final-01.pt",
+        "bytes": 533457,
+        "sha256": "14ca8f280050d789cc3c12688c4d21ed2c4114396832b683b0db43f31733010b",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/B-hum-image-s2-final-01.pt",
+        "bytes": 533373,
+        "sha256": "d872e40dc119a43c8e2bc4405cfa7cbbf77c8127b4cbae5ab052e321df2d8e2c",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/A-inf-image-s0-final-01.pt",
+        "bytes": 530301,
+        "sha256": "5feb79776ba2eab7b481e3f635ba1dde0623ee56278cd752e9dbfbe5bfbdb836",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/C-inf-fusion-s0-final-01.pt",
+        "bytes": 4899708,
+        "sha256": "3f81857eb70efef593a98d5d4177aed27e3548da1e903c526c98250804bcb088",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/A-inf-bilstm-s0-final-01.pt",
+        "bytes": 4816071,
+        "sha256": "4856b34acdd50f8b52bf36c9e3c1f758d0d2ce0da5442592422c8b4f7b278d17",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/B-hum-fusion-textcnn-w-s0-final-01.pt",
+        "bytes": 4216701,
+        "sha256": "af38930006ccc01a0ebed2da078e428ee06c14ac26a6a0bac3f26f7ec104901a",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/A-inf-fusion-textcnn-s0-final-01.pt",
+        "bytes": 4898620,
+        "sha256": "b81284dca2f22d90e3e6f72a99c656f632698b206badfc0307d9dfbe05fd1c76",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/B-hum-fusion-bilstm-w-s2-final-01.pt",
+        "bytes": 4944185,
+        "sha256": "0a8d0a269ed5ee2edd9bbaec487a66952a00eaf0ed23d469a27c220dbb73d005",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/B-hum-fusion-textcnn-s0-final-01.pt",
+        "bytes": 4216663,
+        "sha256": "a09666b6d2d6b8d50d430b4731ef03310eae4d39e24ae145cb8b3f863e197b3b",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/C-inf-fusion-moddrop-s0-final-01.pt",
+        "bytes": 4899708,
+        "sha256": "569e7849489a7237ec8e2014148a0abd492f59e2d8e03d8043dcd01599a67c38",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/C-inf-fusion-moddrop-noind-s0-final-01.pt",
+        "bytes": 4898748,
+        "sha256": "f79ac47d0f4422c5b163046b9cb04d3301967efee8d54a5ebcb758bbabbfc770",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/A-inf-textcnn-s2-final-01.pt",
+        "bytes": 4088535,
+        "sha256": "b80e953a990a9d7cddcc92190fee00e7a1083262339591e0078d25972e17e434",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/A-inf-fusion-bilstm-s0-final-01.pt",
+        "bytes": 5626189,
+        "sha256": "610d04d93108a530a5c54fca19d60622bf6891ba868de8723e7ea2e11e8ad251",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/B-hum-textcnn-s0-final-01.pt",
+        "bytes": 3407703,
+        "sha256": "d2c53e2ec577169cf344defecde32ec37a9fd72170e8f2556d2431792eb4e229",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/B-hum-bilstm-w-s2-final-01.pt",
+        "bytes": 4135323,
+        "sha256": "1532a86c7b2d4279fca9bfc4cee86576892bb36e00bd8c7b716dddebf307244f",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/B-hum-fusion-bilstm-s1-final-01.pt",
+        "bytes": 4944157,
+        "sha256": "a306c815f5e18c9a2ce3f8bad3ea1dbb2c86c6aa7b2a637cf776d4c40324f649",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/B-hum-textcnn-w-s0-final-01.pt",
+        "bytes": 3407733,
+        "sha256": "16d3fbbf9553737f3dce1c9fd7226afb988362d3b63ba5acc0b2ca1501b76a38",
+        "matches_manifest": true
+      },
+      {
+        "name": "checkpoints/B-hum-bilstm-s2-final-01.pt",
+        "bytes": 4135303,
+        "sha256": "0e0ef063af6724f359f3bcf9429899a95635cac23cb7450a1de1aa92bb9aa92e",
+        "matches_manifest": true
+      }
+    ],
+    "errors": []
+  },
+  "feature_cache": {
+    "filename": "resnet18_imagenet1k_v1 (1).pt",
+    "sha256": "c8443e3e840cb487bfe121ab3e7ce3f88934eb2c3ad643f4c9705cc000baeb68",
+    "matches_team_reference": true
+  },
+  "passed": true,
+  "checkpoints_verified": 18
+}

@@ -19,6 +19,8 @@ The audit recomputes metrics from 182 saved prediction CSVs and checks 55 final 
 
 For selected-checkpoint inference, see `python -m src.evaluate_checkpoint --help` and the [checkpoint manifest](configs/checkpoints.json). For full CPU retraining, `python scripts/reproduce.py` prints the complete 55-run plan; it does not execute it. Actual model runs require fresh approved experiment IDs and a separate output root, as described in the guide.
 
+All 18 selected checkpoint files supplied on 8 December 2026 have SHA-256 values and passed strict restoration against their paired original metrics. After downloading them into `checkpoints/`, repeat the asset check with `python -m src.verify_checkpoints`. The [inventory](results/repro/checkpoint_inventory.json) distinguishes this check from fresh model inference. Weights and the shared feature cache remain external Git dependencies.
+
 The [hardware table](docs/reproducibility.md#5-verification-claims-and-limitations) distinguishes the five original execution devices; the [verification record](results/repro/verification.json) identifies the current CPU checks. See [attribution and submission](docs/reproducibility.md#6-attribution-and-submission) for data/model references, licence responsibilities and the code/results packaging command.
 
 ## Repository layout

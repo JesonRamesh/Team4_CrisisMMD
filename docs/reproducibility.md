@@ -55,7 +55,17 @@ These commands perform no inference and do not add tracker rows. Material verifi
 
 ## 3. Level B: restore and evaluate selected checkpoints
 
-[configs/checkpoints.json](../configs/checkpoints.json) maps each of 18 learned model variants to its median-validation seed, best epoch, original metrics, filename and known checksum. The coursework requires a selected checkpoint for each compulsory task; this broader manifest also supports the team's per-model handoff convention. A null hash is an explicit outstanding item for the model owner, not a verified checkpoint. The team notes record C1 upload confirmation; downloading/checksumming and executing those files are separate evidence.
+[configs/checkpoints.json](../configs/checkpoints.json) maps each of 18 learned model variants to its median-validation seed, best epoch, original metrics, filename and SHA-256. The coursework requires a selected checkpoint for each compulsory task; this broader manifest also supports the team's per-model handoff convention. On 8 December 2026 all 18 files in the supplied Drive-download archive matched these selections and passed strict restoration against the paired final metrics. The nine previously recorded hashes were unchanged; the other nine fingerprints now identify the supplied bytes, rather than independently establishing their original training provenance. All 18 are available for subsequent inference checks.
+
+Repeat the file and restoration checks after downloading:
+
+```powershell
+python -m src.verify_checkpoints
+# Optionally also verify the downloaded archive and shared feature file:
+python -m src.verify_checkpoints --archive "C:/path/to/checkpoints.zip" --features "C:/path/to/resnet18_imagenet1k_v1.pt"
+```
+
+This writes `results/repro/checkpoint_inventory.json` and exits nonzero on missing/mismatched files, metadata or states. It does not run a forward pass, generate predictions or append an experiment row.
 
 Download original `.pt` files from the [team Drive checkpoints folder](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN) into `checkpoints/`. The default command below verifies the file SHA, restores the architecture/vocabulary on CPU and checks the paired metadata; it performs no forward pass:
 
@@ -113,6 +123,22 @@ These are the logger's reported thread counts and rounded system-RAM values, not
 
 Use the project README's official dataset/model references. CrisisMMD is distributed under CC BY-NC-SA 4.0; retain the dataset terms and attribution. Cite Ofli et al. (2020) separately for published accuracies, Torchvision/ResNet18 for the frozen encoder, and CodeCarbon for operational energy tracking. Repository practices and figure guidance adapted as ideas are linked in [reference_practices.md](reference_practices.md); no claim is made that high stars establish scientific quality. Preserve licences if code or assets are actually reused.
 
-Before submission, verify every externally shared compulsory checkpoint and fill any missing manifest checksum; include the report's qualitative cases, environmental narrative and contribution statement; confirm the module's AI-use wording and deadline on Moodle. Submit source, configurations, logs, numerical artifacts and figure code/exports, without the raw image archive, shared feature cache, checkpoints or virtual environment in Git. The external download instructions and checksums supply those dependencies.
+Before submission, repeat the checksum check on externally downloaded checkpoints and make sure the marker can access the Drive folder; include the report's qualitative cases, environmental narrative and contribution statement; confirm the module's AI-use wording and deadline on Moodle. Submit source, configurations, logs, numerical artifacts and figure code/exports, without the raw image archive, shared feature cache, checkpoints or virtual environment in Git. The external download instructions and checksums supply those dependencies.
 
 After committing the reviewed snapshot, run `python scripts/build_submission.py`. It packages the Git commit into `reproductions/Team4_CrisisMMD-<commit>.zip`, rejects prohibited tracked data/weights/environments, and records the commit, file count and archive SHA-256 in `submission_manifest.json`. The archive is a code/results bundle; external inputs and the final group report/video remain separately delivered items.
+
+## GitHub changes to include
+
+| Commit to GitHub | Evidence it supplies |
+|---|---|
+| `README.md`, this guide and `docs/marking_evidence.md` | Preparation, exact CPU/full commands, hardware, expected outputs, grading-requirement mapping and honest verification boundaries. |
+| `.python-version`, `requirements-lock.txt`, `configs/environment_reference.json` | A pinned and actually tested reference environment, kept distinct from historical machines. |
+| `configs/reproduction.json`, `configs/checkpoints.json` | All model/seed settings, official split/cache/mask fingerprints, and all 18 selected weights mapped to epoch, results and checksum. |
+| `src/repro_audit.py`, `src/verify_checkpoints.py`, `src/evaluate_checkpoint.py`, `scripts/reproduce.py`, output-root support in `src/config.py` | Executable saved-result audit, asset validation, selected-weight inference and isolated full retraining. |
+| `tests/test_reproducibility.py`, `tests/test_checkpoint_reload.py` and existing C1 tests | Checks that commands parse, corruption is detected and model/mask contracts survive restoration. |
+| `results/repro/` | The actual CPU verification, input, saved-prediction and all-checkpoint inventory records. Add newly executed inference results and their environmental ledger if those runs are approved and performed. |
+| Original `results/A/`, `results/B/`, `results/C/`, `masks/`, `env_tracker.csv`, `env_tracker_meta.jsonl` | The retained predictions/probabilities, selected epochs, all-class metrics, fixed C1 conditions and original run history. Preserve these existing files. |
+| `src/report_figures.py`, `figures/report/`, `results/report/`, `docs/report_figures.md` | Rebuildable report figures with source data, captions and statistical definitions. |
+| `scripts/build_submission.py` | A code/results snapshot without private/local input assets. |
+
+Keep the 18 `.pt` weights, ResNet18 cache, downloaded ZIP, raw data and virtual environments out of Git. Supply the accessible external download location and committed checksums instead. The brief does not publish internal submarks for the 10-point reproducibility criterion, so this evidence set is aligned with its stated requirements rather than a guarantee of full marks.
