@@ -1,23 +1,22 @@
-# Remaining work plan
+# Delivery status and group work
 
-Parts A and B are complete (verified 2026-11-29: all runs recompute from their prediction files). Training runs on our own machines, as the brief describes. This file splits the remaining work.
+Parts A, B and C1, reproducibility tooling and report figures are integrated for delivery on 8 December 2026. The saved-result audit covers 55 final records and 182 prediction files; all 18 selected checkpoints passed file and strict-restoration checks. This status concerns repository artifacts; final report/video assembly remains group work.
 
 | Brief section | Marks | Status |
 |---|---|---|
 | Part A | 30 | Done |
 | Part B | 25 | Done |
-| Part C (we chose C1, missing modalities) | 15 | To do: WP1 |
-| Evaluation and error analysis | 15 | Mostly done: WP4 |
-| Reproducibility | 10 | Partly done: WP3 |
+| Part C (we chose C1, missing modalities) | 15 | Done: masks, three models, nine final runs, ablation and condition figures |
+| Evaluation and error analysis | 15 | Audited metrics/predictions; case notes and report figures available for report assembly |
+| Reproducibility | 10 | Tooling, pinned CPU environment, saved-result audit and 18 checkpoint checks delivered; execution scope recorded explicitly |
 | Communication (video) | 5 | At the end: WP5 |
-| Environmental impact section | assessed in the report | Runs logged, analysis to do: WP2 |
+| Environmental impact section | assessed in the report | 70-run ledger, analysis tables and plots available; final report narrative is group work |
 
 ## Order
 
-1. **WP2a logger fix** and **WP1-a masks** first. Both block Part C training runs.
-2. **WP1-b model code** can be written in parallel against the interface below, but runs only after step 1 is merged.
-3. **WP3 and WP4** can start now; they do not depend on Part C.
-4. Part C final runs, then **WP2b environmental report** (needs every run), then the WP3 code-freeze pass, then the video.
+1. Implementation and repository integration are complete for Parts A/B/C1, WP3 and the figure deliverables of WP4.
+2. Assemble the final report/video from the retained numerical tables, figures, case notes and environmental analysis.
+3. Before submission, confirm the marker can access the external data/cache/checkpoint downloads and record any further model execution under fresh agreed IDs.
 
 ## WP1: Part C, C1 missing modalities
 
@@ -31,7 +30,7 @@ Brief: use Part A's official splits. Compare simple fusion with gated fusion or 
 - **Improved:** the same model trained with modality dropout (each training example loses image or text with rate `p`, never both).
 - **Ablation:** modality dropout without availability indicators.
 - `p` is chosen from a small grid on validation conditions (exploratory runs, logged). Final runs: 3 models × seeds 0/1/2.
-- **Conditions:** `complete`, `image25`, `image50`, `text25`, `text50`. Masks are nested (the 25% set is a subset of the 50% set), so 50% is strictly harder than 25%.
+- **Conditions:** `complete`, `image25`, `image50`, `text25`, `text50`. Masks are nested: the 25% missing set is a subset of the 50% missing set. Scores need not decrease monotonically for every seed.
 - **Model selection:** checkpoint chosen by mean validation macro-F1 over the five conditions, patience 3. Test conditions are used only for final evaluation.
 
 **Shared interface** (agree on this before writing code):
@@ -49,11 +48,11 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
 | Package | Owner | Work |
 |---|---|---|
 | **WP1-a** masks and evaluation | Ashraya | **Done (2026-12-01)**, branch `feature/part-c-masks`: seeded mask generator, `masks/c1_masks.json`, `evaluate_conditions`, mean-over-conditions selection hook for `train_model`, per-condition aggregation and figure. Usage in the README section "Part C1: masks and evaluation harness". |
-| **WP1-b** models and runner | Ted | Indicator and zeroing logic, modality dropout, ablation flag, `src/run_missing.py`, the `p` search and final runs |
+| **WP1-b** models and runner | Ted | **Done and integrated:** indicator/zeroing logic, modality dropout, ablation, `src/run_missing.py`, validation search, nine final runs and selected checkpoint handoff. Eric's integration commits are retained in Git history. |
 
 ## WP2: Environmental impact (owner: Jeson)
 
-- **WP2a, before any Part C run:** record whether each run's energy was measured by CodeCarbon or estimated by the fallback, plus the CodeCarbon version and component energies, in a sidecar `logs/energy_meta.jsonl`. `env_tracker.csv` keeps its agreed columns.
+- **WP2a, before any Part C run:** record whether each run's energy was measured by CodeCarbon or estimated by the fallback, plus the CodeCarbon version and component energies, in `env_tracker_meta.jsonl`. `env_tracker.csv` keeps its agreed columns.
 - **WP2b, `src/env_report.py`:**
   - Table 1 by stage and Table 2 by model.
   - Wasted-compute ratio, F1/kWh, F1/kgCO₂e, marginal carbon cost against the majority baseline.
@@ -64,7 +63,7 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
 
 ## WP3: Reproducibility (owner: Eric)
 
-Implemented for review on branch `codex/repro-report-figures`: [guide](reproducibility.md), pinned reference dependencies, input fingerprints, saved-prediction audit, checkpoint restoration/evaluation entry, isolated 55-command full-run plan and code/results packaging. Fresh CPU environment artifact checks are recorded separately from any checkpoint inference or retraining. See [marking evidence](marking_evidence.md) for remaining externally supplied checkpoint hashes and group-report items.
+Delivered in `main` from `feature/reproducibility-report-figures`: [guide](reproducibility.md), pinned reference dependencies, input fingerprints, saved-prediction audit, checkpoint restoration/evaluation entry, isolated 55-command full-run plan and code/results packaging. All 18 selected checkpoint hashes and strict-restoration checks are recorded. Fresh CPU environment artifact checks are distinguished from any checkpoint inference or retraining. See [marking evidence](marking_evidence.md) for the submission requirements and group-report items.
 
 - **One full-run script:** a cross-platform `scripts/reproduce.py` with exact CPU commands for Parts A, B and C.
 - **Pinned versions:** `requirements-lock.txt` and the Python version.

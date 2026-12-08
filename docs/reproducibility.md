@@ -2,7 +2,7 @@
 
 This guide follows the coursework's actual submission requirements: preparation, exact CPU/full commands, configurations, seeds, hardware, selected checkpoints and retained numerical artifacts. Reproducibility is 10 CW marks; no more detailed marking allocation was supplied. See the [requirement-to-evidence map](marking_evidence.md) and [research sources](reference_practices.md).
 
-The starting team version is `9aa66c90df8f594033fc4399c1730c0e0866cbba` on `codex/part-c1-integration`. At preparation time the team `main` still points to the earlier mask/harness commit. Use a checkout containing the integrated C1 results, not that older main tree.
+The integrated delivery contains Eric's C1 models, recorded experiments and checkpoint handoff through commit `9aa66c90df8f594033fc4399c1730c0e0866cbba`, followed by the reproducibility and report-figure work. These components are delivered together in `main`; the source branches are `feature/part-c1-integration` and `feature/reproducibility-report-figures`.
 
 ## 1. Environment and preparation
 

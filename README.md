@@ -1,8 +1,8 @@
 # Team 4 – CrisisMMD Multimodal Disaster Classification
 
-Shared environment for the CrisisMMD coursework (Parts A, B and C). It provides data loading, the image-feature cache, a text vocabulary, environmental run logging, and a shared training loop, metrics and text encoders (see [Shared training and evaluation interface](#shared-training-and-evaluation-interface)). Each owner implements their model on their feature branch.
+Integrated CrisisMMD coursework implementation for Parts A, B and C1. The repository includes the model runners, three-seed results, fixed missing-modality evaluation, reproducibility tooling and report figures. Shared data loading, metrics and training code keep the experiments comparable (see [Shared training and evaluation interface](#shared-training-and-evaluation-interface)).
 
-**Remaining work and owners:** see [docs/team_plan.md](docs/team_plan.md) (Part C is C1, missing modalities).
+**Delivery status and group report/video work:** see [docs/team_plan.md](docs/team_plan.md). Reproduction commands and report figures are linked below.
 
 ## Reproduce the submitted results
 
@@ -49,13 +49,20 @@ The [hardware table](docs/reproducibility.md#5-verification-claims-and-limitatio
 │   ├── run_fusion.py        Feature-fusion experiments (TextCNN / BiLSTM swap)
 │   ├── masks.py             Part C1 fixed missing-modality masks (generator and checker)
 │   ├── missing.py           Part C1 harness: availability indicators, per-condition evaluation, selection
+│   ├── run_missing.py       Part C1 training and final evaluation
 │   ├── aggregate_c1.py      Part C1 per-condition summary and figure
+│   ├── repro_audit.py       Recompute and audit the saved results
+│   ├── verify_checkpoints.py Check all selected checkpoint files without inference
+│   ├── evaluate_checkpoint.py Restore/evaluate a selected checkpoint
+│   ├── report_figures.py    Rebuild seven report figures and their source data
 │   └── models/
 │       ├── text.py          TextCNN and BiLSTM encoders (swappable), text-only classifier
 │       ├── image.py         Shared image encoder and image-only classifier
 │       └── fusion.py        Shared feature-fusion classifier
 ├── masks/c1_masks.json      Part C1 fixed masks (committed)
 ├── tests/                   Harness checks on synthetic data
+├── configs/                 Reproduction recipes, asset hashes and reference environment
+├── scripts/                 Full-run plan and submission packager
 ├── env_tracker.csv          Environmental log: one row per run
 └── requirements.txt
 ```
@@ -311,7 +318,7 @@ Shared pieces for the missing-modality experiment (design in [docs/team_plan.md]
 
 - **Identical for every model and seed.** Every run records the file's SHA-256 (`run_record()`); `src.aggregate_c1` refuses runs made with different masks.
 - **Stratified by label**, so each class loses the same share and a condition does not change the class balance.
-- **Nested**: every row missing at 25% is also missing at 50%, so 50% is strictly harder.
+- **Nested**: every row missing at 25% is also missing at 50%. The 50% condition removes a superset of inputs; this does not guarantee a lower score for every model or seed.
 - Image and text masks are drawn independently; no row ever loses both modalities.
 - Rows are keyed by `image_id`, and the harness checks that your rows are in the same order as the masks.
 - `python -m src.masks --check` verifies the file against the TSVs and the generator. Do not regenerate it once Part C runs exist.
