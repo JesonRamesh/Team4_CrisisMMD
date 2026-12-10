@@ -2,6 +2,8 @@
 
 Parts A, B and C1, reproducibility tooling and report figures are integrated for delivery on 8 December 2026. The saved-result audit covers 55 final records and 182 prediction files; all 18 selected checkpoints passed file and strict-restoration checks. This status concerns repository artifacts; final report/video assembly remains group work.
 
+**2026-12-10 review:** see [examiner_review.md](examiner_review.md) for the weaknesses found, the evidence added and the open items (Eric: C1 search and indicator probe; Ashraya: one note).
+
 | Brief section | Marks | Status |
 |---|---|---|
 | Part A | 30 | Done |
@@ -48,7 +50,7 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
 | Package | Owner | Work |
 |---|---|---|
 | **WP1-a** masks and evaluation | Ashraya | **Done (2026-12-01)**, branch `feature/part-c-masks`: seeded mask generator, `masks/c1_masks.json`, `evaluate_conditions`, mean-over-conditions selection hook for `train_model`, per-condition aggregation and figure. Usage in the README section "Part C1: masks and evaluation harness". |
-| **WP1-b** models and runner | Ted | **Done and integrated:** indicator/zeroing logic, modality dropout, ablation, `src/run_missing.py`, validation search, nine final runs and selected checkpoint handoff. Eric's integration commits are retained in Git history. |
+| **WP1-b** models and runner | Eric | **Done and integrated:** indicator/zeroing logic, modality dropout, ablation, `src/run_missing.py`, validation search, nine final runs and selected checkpoint handoff. Merged into main by Ted. |
 
 ## WP2: Environmental impact (owner: Jeson)
 
@@ -61,7 +63,7 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
   - Matplotlib graphs to presentation standard.
   - Reruns (e.g. `A-inf-textcnn-s0-dbg-02`) explained in the report text.
 
-## WP3: Reproducibility (owner: Eric)
+## WP3: Reproducibility (owner: Ted)
 
 Delivered in `main` from `feature/reproducibility-report-figures`: [guide](reproducibility.md), pinned reference dependencies, input fingerprints, saved-prediction audit, checkpoint restoration/evaluation entry, isolated 55-command full-run plan and code/results packaging. All 18 selected checkpoint hashes and strict-restoration checks are recorded. Fresh CPU environment artifact checks are distinguished from any checkpoint inference or retraining. See [marking evidence](marking_evidence.md) for the submission requirements and group-report items.
 
@@ -75,7 +77,7 @@ Delivered in `main` from `feature/reproducibility-report-figures`: [guide](repro
 - **Clean-clone test** on CPU (adds debug rows to the tracker; agree before running).
 - **Submission bundle** without raw images, the cache or checkpoints. Tidy the README at code freeze.
 
-## WP4: Report figures and checks (owner: Eric)
+## WP4: Report figures and checks (owner: Ted)
 
 Report figures are implemented in `src/report_figures.py`: seven PDF/PNG figures with source CSVs, fingerprints and English captions. See the [catalogue](report_figures.md). These use saved results and retain the three-seed statistics and validation-based selection rules.
 
@@ -84,12 +86,16 @@ Report figures are implemented in `src/report_figures.py`: seven PDF/PNG figures
   - Part B per-class F1, plain against weighted
   - rare-class correct counts
   - Part A complementarity
-- **Check the four Part B error-analysis images** in `data_image/`. The current descriptions came from one teammate's inspection.
+- **Check the four Part B error-analysis images** in `data_image/`. Done 2026-12-10: second inspection by Jeson, one correction (case 1 shows an inflatable pool, not a boat), recorded in `report_notes.md`.
 - **Training time:** the team decides whether to re-time final runs on one machine or to report times with their hardware.
 
 ## WP5: Video and report (everyone, after code freeze)
 
 8–10 minute video covering design, comparisons, imbalance, Part C, limitations and each member's contribution. Report notes are in [report_notes.md](report_notes.md).
+
+## Owner note
+
+The original plan gave WP1-b to Ted and WP3/WP4 to Eric. In practice they swapped: Eric built and ran C1, and Ted built the reproducibility tooling and report figures. The tables above follow the Git history; use this split in the contribution statement and the video.
 
 ## Rules that still apply
 

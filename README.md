@@ -394,6 +394,14 @@ Validation-only run artifacts go to `logs/<experiment-id>/`. Final per-condition
 
 The recorded validation search selected `p=0.50`. See the [C1 report notes](docs/report_notes.md#part-c1--missing-modalities) for the tuning scores, final comparison and checkpoint checksums.
 
+## Statistical tests
+
+```bash
+python -m src.significance
+```
+
+Paired bootstrap on the saved test predictions (5,000 resamples, seed 2026). No training runs and no tracker rows. For each comparison, both models are scored on the same resampled test examples for each of seeds 0/1/2, and the seed-averaged macro-F1 difference gets a 95% interval. The interval covers test-set sampling only; per-seed differences are listed next to it for seed variation. Output: `results/stats/bootstrap_tests.csv` (Part A fusion gains, Part B weighting per architecture, Part C dropout and indicator ablation per condition).
+
 ## Environmental protocol
 
 > **No code is merged into `main` unless every run behind it (debug, exploratory, final and failed) is logged in `env_tracker.csv` with runtime and energy.** Never delete rows.
@@ -469,4 +477,17 @@ Merge locally with Git, not through the GitHub web interface: `env_tracker.csv` 
 - Vocabulary and any class weights are fitted on training data only.
 - No data, feature caches or checkpoints are committed.
 
+## Citations, licences and AI use
+
+**Data.** CrisisMMD v2.0, Alam, Ofli and Imran, "CrisisMMD: Multimodal Twitter Datasets from Natural Disasters", ICWSM 2018. Licensed CC BY-NC-SA 4.0 (licence text ships with the dataset as `licenses_by-nc-sa_4.0_legalcode.txt`). Raw images, the feature cache and checkpoints are not redistributed in this repository.
+
+**Published baseline.** Ofli, Alam and Imran, "Analysis of Social Media Data using Multimodal Deep Learning for Disaster Response", ISCRAM 2020. Their accuracies are quoted from the brief and kept separate from our runs. The authors' Python 2.7 baseline code was treated as a reference only, as the brief directs; all models here are our own PyTorch implementations.
+
+**Pretrained model.** ResNet18 ImageNet-1k weights (`IMAGENET1K_V1`) and preprocessing from torchvision (BSD-3-Clause); He et al., "Deep Residual Learning for Image Recognition", CVPR 2016.
+
+**Methods.** TextCNN: Kim, EMNLP 2014. LSTM: Hochreiter and Schmidhuber, Neural Computation 1997. Adam: Kingma and Ba, ICLR 2015. Modality dropout: Neverova et al., "ModDrop", IEEE TPAMI 2016. Other related work from the brief: Abavisani et al., CVPR 2020; Teng and Ohman, NLP4DH 2025.
+
+**Software.** PyTorch, torchvision, NumPy, pandas, scikit-learn, Matplotlib (versions in `requirements-lock.txt`). Energy tracking: CodeCarbon 3.3.2 (MIT licence). Carbon intensity: UK DESNZ 2024 greenhouse gas conversion factors (207.05 gCO2e/kWh).
+
+**AI use.** Draft, to be confirmed by every member against the module AI-use policy on Moodle before submission: generative AI coding assistants were used for parts of the code, documentation and checks. Every result in this repository comes from code the team ran, and all metrics are recomputed from saved prediction files by `src.repro_audit`. Each member should list their own tool use here.
 
