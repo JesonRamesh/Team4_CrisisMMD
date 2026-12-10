@@ -23,7 +23,7 @@ The brief does not ask for a written report, so we follow the deliverables. The 
 | 6 | C1 dropout rate chosen at the edge of the grid (0.50 of 0.15/0.30/0.50), with one seed | Wider grid with 3 seeds, on Eric's RTX 4060 | **Open: Eric** |
 | 7 | C1 ablation explanation (indicators add nothing because zeroing already signals missingness) was untested | Indicator probe on the C1 checkpoints | **Open: Eric** |
 | 8 | `A-inf-textcnn-s0-dbg-02` repeats `-dbg-01` exactly; the reason is not recorded | One line in `report_notes.md` | **Open: Ashraya** |
-| 9 | Training time and energy come from five machines | Stated next to every time and energy comparison; within-machine comparisons used where possible | Accepted limitation; say it in the video |
+| 9 | Training time and energy come from five machines | **Team decision (2026-12-10): rerun every final run on one device.** Instructions in [One-device rerun](#one-device-rerun) below | **Open: whole team** |
 
 ## What the bootstrap shows
 
@@ -89,6 +89,107 @@ Each interval is the 95% CI of the seed-averaged macro-F1 difference (B minus A)
 > Save it as `results/C/informative/indicator_probe.csv`. Wrap each checkpoint's evaluation in one `EnvRun` with `cache_checkpoint_used` starting `"evaluation; "`, so `src.env_report` counts it under Evaluation. Post the IDs in the group chat before running, per our tracker rule.
 >
 > When both are done, push to a feature branch and merge into main locally as usual. I will rerun `src.env_report` and `src.significance` and update the environmental section. Thanks!
+
+## One-device rerun
+
+**Decision (2026-12-10):** all final training is rerun on one machine, so that training time and energy compare directly across models. The current results (trained on five machines) are kept in Git history and in the tracker. The rerun becomes the reported result set.
+
+**Device:** fill in the agreed machine here: `__________`. We suggest Eric's RTX 4060 laptop, because the C1 search (item 6) already runs there and the whole rerun takes a few minutes on a GPU. Whatever we pick, every step below must run on that same machine.
+
+### What gets rerun
+
+`scripts/reproduce.py` already plans all 55 final runs with the agreed settings:
+- **Part A:** the majority baseline, then image-only, TextCNN, BiLSTM and both fusion models, each for seeds 0, 1 and 2.
+- **Part B:** the five architectures, each with plain CE and weighted CE, for seeds 0, 1 and 2.
+- **Part C1:** baseline, dropout and ablation for seeds 0, 1 and 2.
+
+All new IDs end in `-final-02`. Not rerun:
+- **The ResNet18 feature cache.** It is a frozen, checksummed input, not training, and every run must keep using the same features.
+- **Debug runs.**
+
+### Steps
+
+**1. The C1 dropout-rate search first (item 6), on the chosen device.**
+- The search decides `p`, and `reproduce.py` currently fixes `p = 0.5`.
+- If the decision rule picks a different `p`, Ted adds a `--c1-p` option to `scripts/reproduce.py` (it currently hard-codes `"0.5"`) before step 3.
+- With a single device, the search runs on that device too. If that device is not Eric's, the search IDs stay as in the message above.
+
+**2. Set up the device.**
+
+```powershell
+git checkout main
+git pull
+python -m src.repro_audit --preflight      # official splits, feature cache and mask hashes must pass
+```
+
+- Use the pinned environment (`requirements-lock.txt`, see `docs/reproducibility.md`).
+- Don't train anything else on the machine during the rerun, so the energy readings stay clean.
+
+**3. Print the plan and agree the IDs.** Replace `cuda` with `cpu` if the agreed device is a CPU.
+
+```powershell
+python scripts/reproduce.py --device cuda --suffix 02 --output-root reproductions/one-device-02 --plan-json reproductions/one-device-02-plan.json
+python -c "import json; p=json.load(open('reproductions/one-device-02-plan.json')); json.dump([r['experiment_id'] for r in p['runs']], open('reproductions/one-device-02-ids.json','w'), indent=1)"
+```
+
+Post `one-device-02-ids.json` (55 IDs) in the group chat and wait for agreement. Our tracker rule applies.
+
+**4. Run it.**
+
+```powershell
+python scripts/reproduce.py --device cuda --suffix 02 --output-root reproductions/one-device-02 --execute --approved-ids reproductions/one-device-02-ids.json
+```
+
+- **What it does:** writes new checkpoints, results, figures and a separate `env_tracker.csv` under `reproductions/one-device-02/`, then aggregates each part.
+- **On failure:** it stops on the first failed run. That run's tracker row is kept. Rerun the remaining runs with a new suffix (`03`); never reuse an ID.
+
+**5. Add the new runs to the main ledger.** Append only, so the original 70 rows stay.
+
+```powershell
+Get-Content reproductions/one-device-02/env_tracker.csv | Select-Object -Skip 1 | Add-Content env_tracker.csv
+Get-Content reproductions/one-device-02/env_tracker_meta.jsonl | Add-Content env_tracker_meta.jsonl
+```
+
+**6. Promote the new results.**
+- Tag the old state first, so the five-machine results stay easy to find.
+- Then replace the result folders and the generated figures.
+
+```powershell
+git tag results-five-machines
+git push origin results-five-machines
+Copy-Item -Recurse -Force reproductions/one-device-02/results/A, reproductions/one-device-02/results/B, reproductions/one-device-02/results/C results/
+Copy-Item -Force reproductions/one-device-02/figures/*.png figures/
+```
+
+**7. Rebuild and check everything.** No new training here.
+
+```powershell
+python -m src.repro_audit
+python -m src.report_figures
+python -m src.significance
+python -m src.env_report --ci-range 150 300
+```
+
+`repro_audit` must report `"passed": true` before anything is merged. The audit and `configs/` will reference `-final-02` IDs, so update `configs/checkpoints.json` for the new selected checkpoints.
+
+**8. Redo the work that depends on specific runs.** The median-validation seed and the predictions can change, so:
+
+| What | Owner | File |
+|---|---|---|
+| Upload the 18 new selected checkpoints to Drive, then `python -m src.verify_checkpoints` | Ted | `configs/checkpoints.json`, `results/repro/` |
+| Six Part A fusion help/fail cases: check they still hold, or pick new ones from the new median runs | Ted | `results/A/informative/fusion_error_analysis.md` |
+| Four Part B errors: check they still hold, or pick and inspect new ones (look at the JPGs) | Ashraya | `docs/report_notes.md` |
+| Indicator probe (item 7) on the new C1 checkpoints | Eric | `results/C/informative/indicator_probe.csv` |
+| Environmental section: the `-01` finals stay in the boundary as a superseded first round; report the rerun as a planned replication for hardware control and include its energy | Jeson | `docs/environmental_impact.md`, `src/env_report.py` |
+| All numbers in the notes and the video script (search for the old values, and the ⚠ lines) | Everyone | `docs/report_notes.md`, `docs/video_script.md` |
+| README hardware statement: one device for all finals; the earlier runs are listed for transparency | Ted | `README.md`, `docs/reproducibility.md` |
+
+**9. Commit.**
+- Do this on a feature branch and merge locally as usual.
+- Commit the merged `env_tracker.csv` and meta, the new `results/` and `figures/`, and the updated `configs/` and docs.
+- `reproductions/` is git-ignored, so the raw rerun folder stays local. Checkpoints go to Drive, not Git.
+
+**Expected cost:** 55 runs. On the original GPUs a final run took 5–20 s, so the rerun should take minutes and add roughly the same energy as the first round of finals (about 20 Wh). We report that energy honestly as the cost of a hardware-controlled comparison.
 
 ## Message for Ashraya (item 8)
 
