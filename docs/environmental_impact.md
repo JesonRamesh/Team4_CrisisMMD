@@ -42,7 +42,7 @@ These scripts take seconds of CPU time and are not logged. We state the exclusio
 
 - **Epochs and runtime:** 539 completed epochs and 843.4 s of runtime.
 - **Early stopping:** 65 runs stopped early with patience 3; 5 completed their budget.
-- **Repeated run:** `A-inf-textcnn-s0-dbg-02` repeated `-dbg-01` with an identical result (same epochs and validation F1). The reason is still to be confirmed by Ashraya. No final run was repeated.
+- **Repeated run:** `A-inf-textcnn-s0-dbg-02` repeated `-dbg-01` with an identical result (same epochs and validation F1). It was a planned determinism check before the final runs: same code, seed and GPU, confirming that seeded training reproduces exactly (6.6 s, 0.15 Wh; see `report_notes.md`). No final run was repeated.
 
 ## 3. Energy and emissions results
 

@@ -22,7 +22,7 @@ The brief does not ask for a written report, so we follow the deliverables. The 
 | 5 | No home for the required environmental section | `docs/environmental_impact.md`: six subsections, guidance Tables 1 and 2, scaling, uncertainty, mitigation | **Done** (Jeson) |
 | 6 | C1 dropout rate chosen at the edge of the grid (0.50 of 0.15/0.30/0.50), with one seed | Wider grid with 3 seeds, on Eric's RTX 4060 | **Open: Eric** |
 | 7 | C1 ablation explanation (indicators add nothing because zeroing already signals missingness) was untested | Indicator probe on the C1 checkpoints | **Open: Eric** |
-| 8 | `A-inf-textcnn-s0-dbg-02` repeats `-dbg-01` exactly; the reason is not recorded | One line in `report_notes.md` | **Open: Ashraya** |
+| 8 | `A-inf-textcnn-s0-dbg-02` repeats `-dbg-01` exactly; the reason is not recorded | Planned determinism check (same code, seed and GPU; identical per-epoch history). Recorded in `report_notes.md` (Environmental impact) and `environmental_impact.md` (Repeated run) | **Done** (Ashraya) |
 | 9 | Training time and energy come from five machines | **Team decision (2026-12-10): rerun every final run on one device.** Instructions in [One-device rerun](#one-device-rerun) below | **Open: whole team** |
 
 ## What the bootstrap shows
