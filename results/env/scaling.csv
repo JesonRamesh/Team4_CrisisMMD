@@ -1,4 +1,4 @@
 scenario,dataset,runs,fixed_kwh,data_dependent_kwh,energy_kwh,emissions_kgco2e,assumptions
-Measured,1x,68,0.0010106976,0.031447204240000005,0.032457901840000004,0.006720408575972002,actual logged runs
-Medium scale,10x,68,0.0010106976,0.31447204240000004,0.31548274000000004,0.06532070131700002,training and feature extraction x10; epochs x1; runs x1; fixed 1.49e-05 kWh per run not scaled
-Large scale,100x,68,0.0010106976,3.144720424000001,3.145731121600001,0.6513236287272801,training and feature extraction x100; epochs x1; runs x1; fixed 1.49e-05 kWh per run not scaled
+Measured,1x,138,0.00069248814,0.04793034773,0.048622835870000006,0.010067358166883502,actual logged runs
+Medium scale,10x,138,0.00069248814,0.47930347729999995,0.47999596543999995,0.099383164644352,training and feature extraction x10; epochs x1; runs x1; fixed 5.02e-06 kWh per run not scaled
+Large scale,100x,138,0.00069248814,4.7930347730000005,4.793727261140001,0.9925412294190372,training and feature extraction x100; epochs x1; runs x1; fixed 5.02e-06 kWh per run not scaled

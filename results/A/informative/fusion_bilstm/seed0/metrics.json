@@ -2,11 +2,13 @@
   "model": "fusion_bilstm",
   "task": "informative",
   "part": "A",
-  "experiment_id": "A-inf-fusion-bilstm-s0-final-01",
+  "experiment_id": "A-inf-fusion-bilstm-s0-final-02",
   "run_type": "final",
   "seed": 0,
   "config": {
     "text_encoder": "bilstm",
+    "loss": "ce",
+    "class_weights": null,
     "vocab_size": 6560,
     "min_freq": 2,
     "max_tokens": 64,
@@ -29,7 +31,7 @@
   "selected_epoch": 2,
   "epochs_run": 5,
   "early_stopped": true,
-  "train_time_s": 6.441747200000464,
+  "train_time_s": 6.152949900000294,
   "val_macro_f1": 0.8478592614882001,
   "history": [
     {

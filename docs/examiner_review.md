@@ -21,9 +21,9 @@ The brief does not ask for a written report, so we follow the deliverables. The 
 | 4 | `team_plan.md` owners did not match who did the work | WP1-b → Eric, WP3/WP4 → Ted, with a note | **Done** |
 | 5 | No home for the required environmental section | `docs/environmental_impact.md`: six subsections, guidance Tables 1 and 2, scaling, uncertainty, mitigation | **Done** (Jeson) |
 | 6 | C1 dropout rate chosen at the edge of the grid (0.50 of 0.15/0.30/0.50), with one seed | [Four probabilities across three seeds](../results/C/informative/p_search.csv) on Eric's RTX 4060. The validation mean selected `p=0.50` again (0.8246 macro-F1). | **Done** (Eric) |
-| 7 | C1 ablation explanation (indicators add nothing because zeroing already signals missingness) was untested | Indicator probe on the C1 checkpoints | **Open: Eric** |
+| 7 | C1 ablation explanation (indicators add nothing because zeroing already signals missingness) was untested | [Indicator probe](../results/C/informative/indicator_probe.csv) on six `-final-02` checkpoints. Test predictions agreed on 99.54–100% of examples when both indicators were forced to available. | **Done** (Eric) |
 | 8 | `A-inf-textcnn-s0-dbg-02` repeats `-dbg-01` exactly; the reason is not recorded | Planned determinism check (same code, seed and GPU; identical per-epoch history). Recorded in `report_notes.md` (Environmental impact) and `environmental_impact.md` (Repeated run) | **Done** (Ashraya) |
-| 9 | Training time and energy come from five machines | **Team decision (2026-12-10): rerun every final run on one device.** Instructions in [One-device rerun](#one-device-rerun) below | **Open: whole team** |
+| 9 | Training time and energy come from five machines | The 55 `-final-02` runs completed on Eric's laptop. The [audit](../results/repro/audit.json) passed for all 182 prediction CSVs. Both rounds remain in the 140-run ledger. | **Rerun done**. Drive handoff and report/video updates are pending. |
 
 ## What the bootstrap shows
 
@@ -94,7 +94,7 @@ Each interval is the 95% CI of the seed-averaged macro-F1 difference (B minus A)
 
 **Decision (2026-12-10):** all final training is rerun on one machine, so that training time and energy compare directly across models. The current results (trained on five machines) are kept in Git history and in the tracker. The rerun becomes the reported result set.
 
-**Device:** fill in the agreed machine here: `__________`. We suggest Eric's RTX 4060 laptop, because the C1 search (item 6) already runs there and the whole rerun takes a few minutes on a GPU. Whatever we pick, every step below must run on that same machine.
+**Device:** Eric's Windows laptop with an RTX 4060 Laptop GPU. The deterministic majority baseline runs on the same laptop's CPU.
 
 ### What gets rerun
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Exact final-retraining recipe for the recorded architectures. Plan only unless separately approved. CPU retraining need not reproduce GPU probabilities bit for bit.",
+  "description": "Settings and commands executed for the hardware-controlled Part A/B/C1 results. Any later execution requires fresh agreed IDs.",
   "source_team_commit": "9aa66c90df8f594033fc4399c1730c0e0866cbba",
   "seeds": [
     0,
@@ -33,7 +33,7 @@
     "modality_dropout": 0.5,
     "selection": "mean validation macro-F1 over all five fixed conditions",
     "mask_sha256": "12cb6115f88ccd8abbd74cbf26260204ab0bc5bc03aa39cc7061002c413ba989",
-    "search_repeated": false
+    "search_results": "results/C/informative/p_search.csv"
   },
   "input_hash_scope": "Local copies of the team agreed-label TSVs used to validate saved results; hashes identify the reference files, not a new dataset release.",
   "reference_splits": {
@@ -112,7 +112,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -146,7 +146,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -184,7 +184,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -218,7 +218,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -256,7 +256,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -286,7 +286,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -320,7 +320,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -358,7 +358,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -392,7 +392,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -430,7 +430,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -460,7 +460,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -494,7 +494,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -532,7 +532,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -566,7 +566,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -604,7 +604,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -634,7 +634,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -668,7 +668,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -706,7 +706,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -740,7 +740,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -778,7 +778,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -808,7 +808,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -842,7 +842,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -880,7 +880,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -914,7 +914,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -952,7 +952,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -982,7 +982,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1016,7 +1016,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1054,7 +1054,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1088,7 +1088,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1126,7 +1126,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1156,7 +1156,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1190,7 +1190,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1228,7 +1228,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1262,7 +1262,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1300,7 +1300,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1330,7 +1330,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1364,7 +1364,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1402,7 +1402,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1436,7 +1436,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1474,7 +1474,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1504,7 +1504,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1538,7 +1538,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1576,7 +1576,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1610,7 +1610,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1648,7 +1648,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1672,7 +1672,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1698,7 +1698,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1724,7 +1724,7 @@
         "--seed",
         "0",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1748,7 +1748,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1774,7 +1774,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1800,7 +1800,7 @@
         "--seed",
         "1",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1824,7 +1824,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1850,7 +1850,7 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
@@ -1876,10 +1876,19 @@
         "--seed",
         "2",
         "--device",
-        "cpu",
+        "cuda",
         "--max-epochs",
         "20"
       ]
     }
-  ]
+  ],
+  "one_device_run": {
+    "source_commit": "d3ec5301b41810bb663768aff13cc57c8e34844e",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU; deterministic majority baseline on the same laptop's Intel CPU",
+    "python": "3.13.5",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "cuda": "12.8",
+    "final_runs": 55
+  }
 }

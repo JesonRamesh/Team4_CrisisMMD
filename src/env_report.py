@@ -133,9 +133,20 @@ def load_f1() -> dict:
     return f1
 
 
-def model_table(df: pd.DataFrame) -> pd.DataFrame:
+def reported_final_runs(df: pd.DataFrame) -> pd.DataFrame:
+    """Match per-model energy to the run IDs behind the reported F1 scores."""
+    ids = set()
+    for part, task in (("A", "informative"), ("B", "humanitarian"), ("C", "informative")):
+        path = config.RESULTS_DIR / part / task / "runs.csv"
+        ids.update(pd.read_csv(path, usecols=["experiment_id"], dtype=str).experiment_id)
+    final = df[(df.run_type == "final") & df.experiment_id.isin(ids)]
+    if len(final) != len(ids) or set(final.experiment_id) != ids:
+        raise ValueError("Reported run IDs must each appear once as a final run in the energy ledger")
+    return final
+
+
+def model_table(final: pd.DataFrame) -> pd.DataFrame:
     f1 = load_f1()
-    final = df[(df.run_type == "final") & df.part.isin(["A", "B", "C"])]
     rows = []
     for (part, task, model), g in final.groupby(["part", "task", "model"]):
         e, c = g.energy_kwh.mean(), g.emissions_kgco2e.mean()
@@ -344,8 +355,9 @@ def main() -> None:
 
     df = load_runs(args.outlier_w)
     stages = stage_table(df)
-    models = model_table(df)
-    baseline = df[df.model == "majority"].energy_kwh
+    final = reported_final_runs(df)
+    models = model_table(final)
+    baseline = final[final.model == "majority"].energy_kwh
     fixed = args.fixed_kwh_per_run if args.fixed_kwh_per_run is not None else (
         baseline.iloc[0] if len(baseline) else 0.0)
     scaling = scaling_table(df, fixed, args.epoch_ratio, args.run_ratio)

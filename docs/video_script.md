@@ -2,7 +2,7 @@
 
 Brief: an 8–10 minute group video covering design, comparisons, imbalance, the extension, limitations and each member's contribution. The plan below is about 1,350 spoken words, roughly 9 minutes at a normal pace. Each speaker presents the work they did, which covers the contribution requirement naturally. The final slide repeats it explicitly.
 
-Numbers come from `results/*/summary.csv`, `results/stats/bootstrap_tests.csv` and `docs/environmental_impact.md`. Format: **± means mean ± standard deviation over seeds 0, 1 and 2.** If results change (for example after Eric's dropout-rate search), update the numbers marked ⚠.
+The Part A, Part B and environmental sections below still use first-round numbers. Before recording, refresh them from the one-device results, the [paired bootstrap table](../results/stats/bootstrap_tests.csv) and the [environmental summary](../results/env/summary.json). Format: **± means mean ± standard deviation over seeds 0, 1 and 2.**
 
 | # | Section | Speaker | Time | Slide / visual |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@ Numbers come from `results/*/summary.csv`, `results/stats/bootstrap_tests.csv` a
 > - the same model trained with modality dropout, where each training example loses either its image or its text with probability p
 > - an ablation without the availability indicators
 >
-> We tested five conditions: complete inputs, and 25% or 50% of images or texts missing. The masks are fixed and identical for every model and seed. Missing representations are set to zero. We chose p on validation conditions only; p = 0.5 was selected ⚠.
+> We tested five conditions: complete inputs, and 25% or 50% of images or texts missing. The masks are fixed and identical for every model and seed. Missing representations are set to zero. We compared four dropout probabilities across three seeds and selected p = 0.50 by validation macro-F1.
 >
 > Results:
 > - **Images missing:** dropout helps when half the images are missing, 0.817 against 0.806. The bootstrap interval is just above zero.
@@ -83,7 +83,7 @@ Numbers come from `results/*/summary.csv`, `results/stats/bootstrap_tests.csv` a
 >
 > So the hypothesis is partly supported: dropout helps when images are missing, at no cost on complete inputs.
 >
-> The ablation was interesting. Removing the indicators made no measurable difference. Our explanation is that because missing inputs are zeroed, the model can already tell from the zero vector that a modality is missing. ⚠ Our indicator probe [confirms / does not confirm] this: forcing the indicators to "available" changes [x]% of predictions.
+> In the ablation, removing the indicators had no clear effect on macro-F1. In a follow-up probe, we kept the missing representations at zero and forced both indicators to "available". More than 99.5% of test predictions stayed the same, which suggests the trained models relied little on those indicators in these conditions.
 >
 > The limitations: three seeds and one mask per condition, so these are small effects that we report with confidence intervals, not as general robustness claims.
 

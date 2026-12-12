@@ -2,7 +2,7 @@
   "model": "fusion_textcnn",
   "task": "humanitarian",
   "part": "B",
-  "experiment_id": "B-hum-fusion-textcnn-s0-final-01",
+  "experiment_id": "B-hum-fusion-textcnn-s0-final-02",
   "run_type": "final",
   "seed": 0,
   "config": {
@@ -28,116 +28,109 @@
   },
   "device": "cuda",
   "trainable_params": 1031217,
-  "selected_epoch": 6,
-  "epochs_run": 9,
+  "selected_epoch": 5,
+  "epochs_run": 8,
   "early_stopped": true,
-  "train_time_s": 5.354586999863386,
-  "val_macro_f1": 0.6508452682084707,
+  "train_time_s": 3.7979780000000574,
+  "val_macro_f1": 0.6544485529904132,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 0.8642970300016549,
-      "dev_loss": 0.6191502213478088,
-      "dev_macro_f1": 0.5637198342646238,
+      "train_loss": 0.8639682038640649,
+      "dev_loss": 0.6297134160995483,
+      "dev_macro_f1": 0.5662922744685313,
       "dev_accuracy": 0.7665330661322646
     },
     {
       "epoch": 2,
-      "train_loss": 0.49509180400677455,
-      "dev_loss": 0.5596058964729309,
-      "dev_macro_f1": 0.6029304278023067,
-      "dev_accuracy": 0.7935871743486974
+      "train_loss": 0.49690186640736017,
+      "dev_loss": 0.5603012442588806,
+      "dev_macro_f1": 0.5974260397285173,
+      "dev_accuracy": 0.7885771543086172
     },
     {
       "epoch": 3,
-      "train_loss": 0.32005665235530306,
-      "dev_loss": 0.5671392679214478,
-      "dev_macro_f1": 0.6090439436671331,
-      "dev_accuracy": 0.8026052104208417
+      "train_loss": 0.32524711733311173,
+      "dev_loss": 0.589361846446991,
+      "dev_macro_f1": 0.590720771386667,
+      "dev_accuracy": 0.7925851703406813
     },
     {
       "epoch": 4,
-      "train_loss": 0.17514010152706241,
-      "dev_loss": 0.5313970446586609,
-      "dev_macro_f1": 0.634364272195351,
-      "dev_accuracy": 0.8236472945891784
+      "train_loss": 0.1812565288647226,
+      "dev_loss": 0.517231285572052,
+      "dev_macro_f1": 0.6364649769391117,
+      "dev_accuracy": 0.8206412825651302
     },
     {
       "epoch": 5,
-      "train_loss": 0.08363404589329053,
-      "dev_loss": 0.6095297336578369,
-      "dev_macro_f1": 0.6258710741942192,
-      "dev_accuracy": 0.8156312625250501
-    },
-    {
-      "epoch": 6,
-      "train_loss": 0.04395626636889103,
-      "dev_loss": 0.6539667844772339,
-      "dev_macro_f1": 0.6508452682084707,
+      "train_loss": 0.08804604897857529,
+      "dev_loss": 0.6284149289131165,
+      "dev_macro_f1": 0.6544485529904132,
       "dev_accuracy": 0.8176352705410822
     },
     {
+      "epoch": 6,
+      "train_loss": 0.04330868120364531,
+      "dev_loss": 0.6582849025726318,
+      "dev_macro_f1": 0.6182241573751298,
+      "dev_accuracy": 0.8046092184368737
+    },
+    {
       "epoch": 7,
-      "train_loss": 0.028009818024918743,
-      "dev_loss": 0.7320865988731384,
-      "dev_macro_f1": 0.6263001757188034,
-      "dev_accuracy": 0.8086172344689379
+      "train_loss": 0.026455922961238696,
+      "dev_loss": 0.7306591272354126,
+      "dev_macro_f1": 0.6112931843839127,
+      "dev_accuracy": 0.8026052104208417
     },
     {
       "epoch": 8,
-      "train_loss": 0.023915039495982466,
-      "dev_loss": 0.7907071709632874,
-      "dev_macro_f1": 0.6155350607645176,
-      "dev_accuracy": 0.8056112224448898
-    },
-    {
-      "epoch": 9,
-      "train_loss": 0.011732324457980043,
-      "dev_loss": 0.8612028360366821,
-      "dev_macro_f1": 0.6242520284721378,
-      "dev_accuracy": 0.812625250501002
+      "train_loss": 0.02399083249419295,
+      "dev_loss": 0.7387158870697021,
+      "dev_macro_f1": 0.618971887653819,
+      "dev_accuracy": 0.8076152304609219
     }
   ],
   "dev": {
     "n": 998,
     "accuracy": 0.8176352705410822,
-    "macro_f1": 0.6508452682084707,
-    "weighted_f1": 0.8167469694396335,
+    "macro_f1": 0.6544485529904132,
+    "weighted_f1": 0.8115613290432883,
     "per_class": {
       "affected_individuals": {
-        "precision": 0.1,
+        "precision": 0.3333333333333333,
         "recall": 0.1111111111111111,
-        "f1": 0.10526315789473684,
+        "f1": 0.16666666666666666,
         "support": 9,
         "correct": 1
       },
       "infrastructure_and_utility_damage": {
-        "precision": 0.7714285714285715,
-        "recall": 0.675,
-        "f1": 0.72,
+        "precision": 0.796875,
+        "recall": 0.6375,
+        "f1": 0.7083333333333334,
         "support": 80,
-        "correct": 54
+        "correct": 51
       },
       "rescue_volunteering_or_donation_effort": {
-        "precision": 0.7605633802816901,
-        "recall": 0.7248322147651006,
-        "f1": 0.7422680412371134,
+        "precision": 0.8260869565217391,
+        "recall": 0.6375838926174496,
+        "f1": 0.7196969696969697,
         "support": 149,
-        "correct": 108
+        "correct": 95
       },
       "other_relevant_information": {
-        "precision": 0.8398268398268398,
-        "recall": 0.8117154811715481,
-        "f1": 0.825531914893617,
+        "precision": 0.8333333333333334,
+        "recall": 0.7949790794979079,
+        "f1": 0.8137044967880086,
         "support": 239,
-        "correct": 194
+        "correct": 190
       },
       "not_humanitarian": {
-        "precision": 0.8422018348623853,
-        "recall": 0.8809980806142035,
-        "f1": 0.8611632270168855,
+        "precision": 0.814625850340136,
+        "recall": 0.9193857965451055,
+        "f1": 0.8638412984670875,
         "support": 521,
-        "correct": 459
+        "correct": 479
       }
     },
     "labels": [
@@ -150,81 +143,81 @@
     "confusion_matrix": [
       [
         1,
-        0,
-        5,
-        0,
-        3
-      ],
-      [
-        3,
-        54,
-        6,
         1,
-        16
+        3,
+        0,
+        4
       ],
       [
+        1,
+        51,
         2,
+        5,
+        21
+      ],
+      [
+        1,
+        5,
+        95,
+        6,
+        42
+      ],
+      [
+        0,
+        3,
         4,
-        108,
-        4,
-        31
+        190,
+        42
       ],
       [
         0,
         4,
-        5,
-        194,
-        36
-      ],
-      [
-        4,
-        8,
-        18,
-        32,
-        459
+        11,
+        27,
+        479
       ]
     ]
   },
   "test": {
     "n": 955,
-    "accuracy": 0.8209424083769633,
-    "macro_f1": 0.726516604759728,
-    "weighted_f1": 0.8197592307208256,
+    "accuracy": 0.8136125654450261,
+    "macro_f1": 0.6323177140289832,
+    "weighted_f1": 0.8068756432227778,
     "per_class": {
       "affected_individuals": {
-        "precision": 0.5,
-        "recall": 0.3333333333333333,
-        "f1": 0.4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
         "support": 9,
-        "correct": 3
+        "correct": 0
       },
       "infrastructure_and_utility_damage": {
-        "precision": 0.863013698630137,
-        "recall": 0.7777777777777778,
-        "f1": 0.8181818181818182,
+        "precision": 0.9344262295081968,
+        "recall": 0.7037037037037037,
+        "f1": 0.8028169014084507,
         "support": 81,
-        "correct": 63
+        "correct": 57
       },
       "rescue_volunteering_or_donation_effort": {
-        "precision": 0.7698412698412699,
-        "recall": 0.7698412698412699,
-        "f1": 0.7698412698412699,
+        "precision": 0.8163265306122449,
+        "recall": 0.6349206349206349,
+        "f1": 0.7142857142857143,
         "support": 126,
-        "correct": 97
+        "correct": 80
       },
       "other_relevant_information": {
-        "precision": 0.8088888888888889,
-        "recall": 0.774468085106383,
-        "f1": 0.7913043478260869,
+        "precision": 0.8317757009345794,
+        "recall": 0.7574468085106383,
+        "f1": 0.7928730512249443,
         "support": 235,
-        "correct": 182
+        "correct": 178
       },
       "not_humanitarian": {
-        "precision": 0.8361904761904762,
-        "recall": 0.871031746031746,
-        "f1": 0.8532555879494655,
+        "precision": 0.7951807228915663,
+        "recall": 0.9166666666666666,
+        "f1": 0.8516129032258064,
         "support": 504,
-        "correct": 439
+        "correct": 462
       }
     },
     "labels": [
@@ -236,39 +229,39 @@
     ],
     "confusion_matrix": [
       [
-        3,
+        0,
         1,
-        2,
+        3,
         0,
-        3
+        5
       ],
       [
         0,
-        63,
-        2,
-        3,
-        13
-      ],
-      [
-        0,
-        2,
-        97,
-        3,
-        24
-      ],
-      [
-        0,
-        3,
+        57,
+        1,
         4,
-        182,
-        46
+        19
       ],
       [
-        3,
+        0,
+        1,
+        80,
         4,
-        21,
-        37,
-        439
+        41
+      ],
+      [
+        0,
+        2,
+        1,
+        178,
+        54
+      ],
+      [
+        1,
+        0,
+        13,
+        28,
+        462
       ]
     ]
   }

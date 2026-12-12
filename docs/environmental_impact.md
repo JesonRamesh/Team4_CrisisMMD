@@ -1,6 +1,8 @@
 # Environmental Impact of Model Development
 
-This section follows the coursework's *Environmental Impact Reporting Guidance* (Sections 7 and 8). Every number comes from `env_tracker.csv`, `env_tracker_meta.jsonl` and `results/env/`, and can be rebuilt with:
+The narrative and numeric tables below document the original 70-run round. The regenerated [stage totals](../results/env/stage_summary.csv) include both rounds, the expanded C1 search and the indicator evaluation. The [per-model table](../results/env/model_summary.csv) matches the one-device final result IDs. Use these regenerated tables and the [sensitivity summary](../results/env/summary.json) when updating the final report narrative.
+
+This section follows the coursework's *Environmental Impact Reporting Guidance* (Sections 7 and 8). The original ledger and tables are available in the [`results-five-machines` snapshot](https://github.com/JesonRamesh/Team4_CrisisMMD/tree/results-five-machines). To rebuild the current tables from the complete ledger, run:
 
 ```bash
 python -m src.env_report --ci-range 150 300
@@ -57,7 +59,7 @@ These scripts take seconds of CPU time and are not logged. We state the exclusio
 | Artefact production | 2 | 289.1 | 3.86 | 0.80 | 11.9% | ResNet18 feature cache |
 | **Total** | 70 | 843.4 | 32.46 | 6.72 | 100.0% |  |
 
-![Energy by stage](../figures/env_energy_by_stage.png)
+[First-round energy by stage](https://github.com/JesonRamesh/Team4_CrisisMMD/blob/results-five-machines/figures/env_energy_by_stage.png).
 
 **Totals and largest contributor:**
 - **Total:** 32.46 Wh (0.0325 kWh) and 6.72 gCO₂e.
@@ -71,7 +73,7 @@ These scripts take seconds of CPU time and are not logged. We state the exclusio
 - **Adjusted range.** We replace each outlier with the median power of the same model on the same hardware. That puts total energy at 21.5–32.5 Wh.
 - **Emissions range.** Combining that energy range with 150–300 gCO₂e/kWh gives 3.2–9.7 gCO₂e.
 
-![Power by hardware](../figures/env_power_by_hardware.png)
+[First-round power by hardware](https://github.com/JesonRamesh/Team4_CrisisMMD/blob/results-five-machines/figures/env_power_by_hardware.png).
 
 ## 4. Relationship with model performance
 
@@ -104,7 +106,7 @@ How to read Table 2:
 - **Marginal cost** is measured against the majority baseline in Part A and image-only (CE) in Part B. It is shown only where the gain is at least 0.5 F1 points.
 - **"Dominated"** means another model in the same part reaches higher macro-F1 for less energy.
 
-![Macro-F1 against energy](../figures/env_f1_vs_energy.png)
+[First-round macro-F1 against energy](https://github.com/JesonRamesh/Team4_CrisisMMD/blob/results-five-machines/figures/env_f1_vs_energy.png).
 
 **Interpretation:**
 - **Image-only is the cheapest useful model by a wide margin.** It reaches about 104,000–143,000 F1/kWh, compared with 250–5,800 for the GPU text and fusion models. This is because it trains a small head on cached features.
@@ -129,7 +131,7 @@ The scenarios below keep the same 68 runs and the same epochs per run. The two c
 | Medium scale | 10× | 68 | 1.01 | 314.5 | 0.3155 | 0.0653 | training and feature extraction ×10; epochs and runs unchanged |
 | Large scale | 100× | 68 | 1.01 | 3,144.7 | 3.1457 | 0.6513 | training and feature extraction ×100; epochs and runs unchanged |
 
-![Scaling](../figures/env_scaling.png)
+[First-round scaling figure](https://github.com/JesonRamesh/Team4_CrisisMMD/blob/results-five-machines/figures/env_scaling.png).
 
 **Caveats on these scenarios:**
 - **Fixed cost is negligible.** It is 1.0 Wh, so at this scale nearly everything grows with the data.

@@ -1,8 +1,8 @@
 # Delivery status and group work
 
-Parts A, B and C1, reproducibility tooling and report figures are integrated for delivery on 8 December 2026. The saved-result audit covers 55 final records and 182 prediction files; all 18 selected checkpoints passed file and strict-restoration checks. This status concerns repository artifacts; final report/video assembly remains group work.
+The one-device rerun of Parts A, B and C1 completed on 12 December 2026. The saved-result audit covers 55 final records and 182 prediction files. All 18 selected checkpoints passed local file and strict-restoration checks. The new checkpoint Drive handoff and final report/video assembly remain open.
 
-**2026-12-10 review:** see [examiner_review.md](examiner_review.md) for the weaknesses found, the evidence added and the open items (Eric: C1 search and indicator probe; Ashraya: one note).
+**Examiner review:** the expanded C1 search and indicator probe are complete. See [examiner_review.md](examiner_review.md) for the evidence and remaining handoff tasks.
 
 | Brief section | Marks | Status |
 |---|---|---|
@@ -12,7 +12,7 @@ Parts A, B and C1, reproducibility tooling and report figures are integrated for
 | Evaluation and error analysis | 15 | Audited metrics/predictions; case notes and report figures available for report assembly |
 | Reproducibility | 10 | Tooling, pinned CPU environment, saved-result audit and 18 checkpoint checks delivered; execution scope recorded explicitly |
 | Communication (video) | 5 | At the end: WP5 |
-| Environmental impact section | assessed in the report | 70-run ledger, analysis tables and plots available; final report narrative is group work |
+| Environmental impact section | assessed in the report | 140-run ledger, analysis tables and plots available; final report narrative is group work |
 
 ## Order
 

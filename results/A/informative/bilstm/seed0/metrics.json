@@ -2,10 +2,13 @@
   "model": "bilstm",
   "task": "informative",
   "part": "A",
-  "experiment_id": "A-inf-bilstm-s0-final-01",
+  "experiment_id": "A-inf-bilstm-s0-final-02",
   "run_type": "final",
   "seed": 0,
   "config": {
+    "encoder": "bilstm",
+    "loss": "ce",
+    "class_weights": null,
     "lr": 0.001,
     "dropout": 0.5,
     "min_freq": 2,
@@ -23,41 +26,41 @@
   "selected_epoch": 2,
   "epochs_run": 5,
   "early_stopped": true,
-  "train_time_s": 7.095056799938902,
+  "train_time_s": 5.862215600000127,
   "val_macro_f1": 0.7818756136280263,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 0.5051584852423447,
-      "dev_loss": 0.4869852662086487,
+      "train_loss": 0.5051584652892849,
+      "dev_loss": 0.48699334263801575,
       "dev_macro_f1": 0.755311944156179,
       "dev_accuracy": 0.77177368086459
     },
     {
       "epoch": 2,
-      "train_loss": 0.37698577217848495,
-      "dev_loss": 0.4255693256855011,
+      "train_loss": 0.37698488384555084,
+      "dev_loss": 0.42557063698768616,
       "dev_macro_f1": 0.7818756136280263,
       "dev_accuracy": 0.8099173553719008
     },
     {
       "epoch": 3,
-      "train_loss": 0.2802643512309982,
-      "dev_loss": 0.44344016909599304,
+      "train_loss": 0.28026523901101713,
+      "dev_loss": 0.44344255328178406,
       "dev_macro_f1": 0.7699560898385085,
       "dev_accuracy": 0.7965670692943421
     },
     {
       "epoch": 4,
-      "train_loss": 0.20440353573442635,
-      "dev_loss": 0.46589958667755127,
+      "train_loss": 0.20440246735795217,
+      "dev_loss": 0.4658958911895752,
       "dev_macro_f1": 0.7744895536562203,
       "dev_accuracy": 0.8003814367450731
     },
     {
       "epoch": 5,
-      "train_loss": 0.16217144021744803,
-      "dev_loss": 0.5467362999916077,
+      "train_loss": 0.16216983711262592,
+      "dev_loss": 0.5467230081558228,
       "dev_macro_f1": 0.7799545011978872,
       "dev_accuracy": 0.8086458995549904
     }

@@ -2,11 +2,13 @@
   "model": "fusion_textcnn",
   "task": "informative",
   "part": "A",
-  "experiment_id": "A-inf-fusion-textcnn-s0-final-01",
+  "experiment_id": "A-inf-fusion-textcnn-s0-final-02",
   "run_type": "final",
   "seed": 0,
   "config": {
     "text_encoder": "textcnn",
+    "loss": "ce",
+    "class_weights": null,
     "vocab_size": 6560,
     "min_freq": 2,
     "max_tokens": 64,
@@ -29,7 +31,7 @@
   "selected_epoch": 1,
   "epochs_run": 4,
   "early_stopped": true,
-  "train_time_s": 2.672666799999206,
+  "train_time_s": 2.7553068000001986,
   "val_macro_f1": 0.8411893418388854,
   "history": [
     {

@@ -2,6 +2,8 @@
 
 Points to address when writing the report. Numbers are test-set mean ± sample std over seeds 0/1/2 unless stated.
 
+The Part A, Part B and environmental prose below records the original five-machine round. For the final report, use the regenerated [Part A results](../results/A/informative/summary.csv), [Part B results](../results/B/humanitarian/summary.csv), [bootstrap comparison](../results/stats/bootstrap_tests.csv) and [environmental summary](../results/env/summary.json). Recheck the original qualitative examples against the newly selected predictions before using them.
+
 ## Part A — status (verified 2026-11-22)
 
 All required Part A outputs exist and were recomputed from `results/A/informative/*/predictions_*.csv`; every reported accuracy and macro-F1 matches.
@@ -182,16 +184,14 @@ Compared with simple fusion, modality dropout with indicators gains 0.0101 macro
 
 The baseline saw both availability indicators fixed at 1 during training. Predictions when an indicator switches to 0 reflect behaviour outside those training conditions, even though the missing representation is correctly zeroed. The baseline versus dropout comparison tests exposure to that joint change in representations and indicators during training.
 
-The [per-seed table](../results/C/informative/runs.csv), [summary](../results/C/informative/summary.csv), [robustness figure](../figures/C_informative_macro_f1_by_condition.png) and [five-condition predictions and metrics](../results/C/informative/) support the comparison. The nine final runs used the same RTX 4060 Laptop GPU. The tracker and its metadata record all 13 C1 runs, including the four validation-only runs. CodeCarbon 3.3.2 sampled every second and reported a combined 0.00411339 kWh for these runs. The original A/B tracker rows are preserved.
+The [per-seed table](../results/C/informative/runs.csv), [summary](../results/C/informative/summary.csv), [robustness figure](../figures/C_informative_macro_f1_by_condition.png) and [five-condition predictions and metrics](../results/C/informative/) describe the `-final-02` runs on Eric's RTX 4060 laptop. The tracker includes both rounds, the expanded tuning grid and the evaluation probes.
 
 Each confusion-matrix figure shows the five test conditions for the seed selected by median five-condition validation macro-F1. All three selected runs use seed 0. [Simple fusion](../figures/C_informative_fusion_cm_test_median.png), [modality dropout](../figures/C_informative_fusion_moddrop_cm_test_median.png), [dropout without indicators](../figures/C_informative_fusion_moddrop_noind_cm_test_median.png).
 
+### Indicator probe
+
+We evaluated the six new checkpoints that use indicators under each missing condition on dev and test. We changed the two classifier inputs to `1` while keeping the actual missing representations at zero. On the test set, agreement ranged from 99.54% to 100% across all examples and from 98.44% to 100% among the masked examples. The test macro-F1 change ranged from −0.0019 to +0.0010. This supports the interpretation that the learned decisions rely little on the explicit indicators under the tested conditions. The probe varies only the indicators, so it cannot establish which properties of the remaining representations explain those decisions. [All 48 comparisons](../results/C/informative/indicator_probe.csv).
+
 ### Checkpoint handoff
 
-The following files are from the best epoch of each variant's median-validation seed. All three uploads were confirmed on 7 December 2026 in [Team4_CrisisMMD / checkpoints on Google Drive](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN). Download the individual `.pt` files into the local `checkpoints/` directory and compare their SHA-256 checksums with the table below.
-
-| Checkpoint | Seed | Epoch | Mean validation macro-F1 | SHA-256 |
-|---|---:|---:|---:|---|
-| `C-inf-fusion-s0-final-01.pt` | 0 | 3 | 0.8179234036 | `3f81857eb70efef593a98d5d4177aed27e3548da1e903c526c98250804bcb088` |
-| `C-inf-fusion-moddrop-s0-final-01.pt` | 0 | 2 | 0.8259702803 | `569e7849489a7237ec8e2014148a0abd492f59e2d8e03d8043dcd01599a67c38` |
-| `C-inf-fusion-moddrop-noind-s0-final-01.pt` | 0 | 2 | 0.8187385500 | `f79ac47d0f4422c5b163046b9cb04d3301967efee8d54a5ebcb758bbabbfc770` |
+The selected `-final-02` C1 files use the best epoch of each variant's median-validation seed, which is seed 0 for all three variants. Filenames and SHA-256 values are in the [checkpoint manifest](../configs/checkpoints.json). All three passed strict local restoration. The new files are ready for transfer to the team Drive.
