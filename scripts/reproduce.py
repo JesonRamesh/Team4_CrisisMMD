@@ -14,9 +14,11 @@ sys.path.insert(0, str(ROOT))
 from src.repro_audit import preflight_inputs  # noqa: E402
 
 
-def make_plan(parts=("A", "B", "C"), device="cpu", suffix="02"):
+def make_plan(parts=("A", "B", "C"), device="cpu", suffix="02", c1_p=0.5):
     if len(suffix) != 2 or not suffix.isdigit():
         raise ValueError("suffix must be two digits, e.g. 02")
+    if not 0 < c1_p <= 1:
+        raise ValueError("C1 modality-dropout probability must be in (0, 1]")
     runs = []
 
     def add(part, task, tag, module, options, seed=0, baseline=False):
@@ -51,7 +53,7 @@ def make_plan(parts=("A", "B", "C"), device="cpu", suffix="02"):
                 for model in ("fusion", "fusion_moddrop", "fusion_moddrop_noind"):
                     options = ["--model", model]
                     if model != "fusion":
-                        options += ["--modality-dropout", "0.5"]
+                        options += ["--modality-dropout", str(c1_p)]
                     add(part, task, model.replace("_", "-"), "src.run_missing", options, seed)
     return runs
 
@@ -61,6 +63,7 @@ def main():
     p.add_argument("--parts", nargs="+", choices=["A", "B", "C"], default=["A", "B", "C"])
     p.add_argument("--device", default="cpu")
     p.add_argument("--suffix", default="02", help="unused two-digit experiment-ID suffix")
+    p.add_argument("--c1-p", type=float, default=0.5, help="dropout probability selected on validation only")
     p.add_argument("--output-root", type=Path, default=ROOT / "reproductions" / "cpu-final-02")
     p.add_argument("--data-root", type=Path)
     p.add_argument("--plan-json", type=Path, help="save commands and effective settings without execution")
@@ -70,7 +73,7 @@ def main():
     if len(set(args.parts)) != len(args.parts):
         p.error("parts must not be repeated")
     try:
-        runs = make_plan(args.parts, args.device, args.suffix)
+        runs = make_plan(args.parts, args.device, args.suffix, args.c1_p)
     except ValueError as error:
         p.error(str(error))
     output = args.output_root.resolve()
@@ -79,7 +82,7 @@ def main():
     manifest = {"schema_version": 1, "mode": "final_retraining_plan", "device": args.device,
                 "output_root": str(output), "parts": args.parts, "runs": runs,
                 "selection": "validation macro-F1; C1 five-condition mean; patience 3",
-                "c1_probability": 0.5, "seeds": [0, 1, 2],
+                "c1_probability": args.c1_p, "seeds": [0, 1, 2],
                 "note": "Uses the documented validation-selected C1 p; does not repeat its search."}
     if args.plan_json:
         args.plan_json.parent.mkdir(parents=True, exist_ok=True)

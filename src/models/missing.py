@@ -35,7 +35,9 @@ class MissingFusionClassifier(FusionClassifier):
         self.modality_dropout = modality_dropout
         self.use_indicators = use_indicators
 
-    def forward(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
+    def forward(self, batch: dict[str, torch.Tensor], *, force_available_indicators: bool = False) -> torch.Tensor:
+        if force_available_indicators and (self.training or not self.use_indicators):
+            raise ValueError("Forcing availability indicators requires an indicator-enabled model in eval mode")
         image_avail = batch["image_avail"].bool()
         text_avail = batch["text_avail"].bool()
         if self.training and self.modality_dropout:
@@ -48,5 +50,6 @@ class MissingFusionClassifier(FusionClassifier):
             image.masked_fill(~image_avail[:, None], 0),
         ]
         if self.use_indicators:
-            features.extend([image_avail[:, None].to(text.dtype), text_avail[:, None].to(text.dtype)])
+            indicators = torch.stack([image_avail, text_avail], dim=1).to(text.dtype)
+            features.append(torch.ones_like(indicators) if force_available_indicators else indicators)
         return self.classifier(torch.cat(features, dim=1))
