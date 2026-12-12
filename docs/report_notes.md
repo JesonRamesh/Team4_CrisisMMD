@@ -157,15 +157,16 @@ The experiment tests whether modality dropout improves TextCNN fusion under miss
 
 ### Validation-only tuning
 
-The two-epoch debug run `C-inf-fusion-moddrop-s0-dbg-01` exercised the training and artifact outputs at `p=0.30`. The following seed-0 exploratory runs used the shared epoch limit and patience. Each score is the mean validation macro-F1 across the five fixed conditions at that run's selected epoch.
+We compared four modality-dropout probabilities across seeds 0, 1 and 2 on Eric's RTX 4060 laptop. The expanded search reused the original three seed-0 runs and added nine exploratory runs in the locked Python 3.13.5 CUDA environment. We selected the checkpoint for each run by mean validation macro-F1 over the five fixed conditions, then averaged that score across seeds for each probability. [Per-run scores and selected epochs](../results/C/informative/p_search.csv).
 
-| Experiment ID | p | Selected epoch | Complete | Image 25% | Image 50% | Text 25% | Text 50% | Mean |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `C-inf-fusion-moddrop-s0-exp-01` | 0.15 | 1 | 0.8263 | 0.8088 | 0.7848 | 0.8153 | 0.7998 | 0.8070 |
-| `C-inf-fusion-moddrop-s0-exp-02` | 0.30 | 4 | 0.8293 | 0.8152 | 0.7937 | 0.8156 | 0.8081 | 0.8124 |
-| `C-inf-fusion-moddrop-s0-exp-03` | 0.50 | 2 | 0.8428 | 0.8308 | 0.8097 | 0.8302 | 0.8164 | **0.8260** |
+| Dropout probability | Seed 0 | Seed 1 | Seed 2 | Mean validation macro-F1 |
+|---:|---:|---:|---:|---:|
+| 0.15 | 0.8070 | 0.8228 | 0.8149 | 0.8149 |
+| 0.30 | 0.8124 | 0.8337 | 0.8157 | 0.8206 |
+| 0.50 | 0.8260 | 0.8263 | 0.8216 | **0.8246** |
+| 0.70 | 0.8087 | 0.8250 | 0.8193 | 0.8177 |
 
-Both dropout variants use `p=0.50` in the final comparison. The search used a single seed and three candidate rates, so the result identifies the strongest candidate in this grid under the chosen validation protocol.
+`p=0.50` had the highest mean validation score in this grid. It is the rate used by both dropout variants in the final comparison below.
 
 ### Final comparison
 

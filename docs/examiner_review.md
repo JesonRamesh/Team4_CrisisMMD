@@ -20,7 +20,7 @@ The brief does not ask for a written report, so we follow the deliverables. The 
 | 3 | README had no citations, licences or AI-use statement | New README section "Citations, licences and AI use" | **Done**; each member must confirm the AI-use wording against Moodle |
 | 4 | `team_plan.md` owners did not match who did the work | WP1-b → Eric, WP3/WP4 → Ted, with a note | **Done** |
 | 5 | No home for the required environmental section | `docs/environmental_impact.md`: six subsections, guidance Tables 1 and 2, scaling, uncertainty, mitigation | **Done** (Jeson) |
-| 6 | C1 dropout rate chosen at the edge of the grid (0.50 of 0.15/0.30/0.50), with one seed | Wider grid with 3 seeds, on Eric's RTX 4060 | **Open: Eric** |
+| 6 | C1 dropout rate chosen at the edge of the grid (0.50 of 0.15/0.30/0.50), with one seed | [Four probabilities across three seeds](../results/C/informative/p_search.csv) on Eric's RTX 4060. The validation mean selected `p=0.50` again (0.8246 macro-F1). | **Done** (Eric) |
 | 7 | C1 ablation explanation (indicators add nothing because zeroing already signals missingness) was untested | Indicator probe on the C1 checkpoints | **Open: Eric** |
 | 8 | `A-inf-textcnn-s0-dbg-02` repeats `-dbg-01` exactly; the reason is not recorded | Planned determinism check (same code, seed and GPU; identical per-epoch history). Recorded in `report_notes.md` (Environmental impact) and `environmental_impact.md` (Repeated run) | **Done** (Ashraya) |
 | 9 | Training time and energy come from five machines | **Team decision (2026-12-10): rerun every final run on one device.** Instructions in [One-device rerun](#one-device-rerun) below | **Open: whole team** |
