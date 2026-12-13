@@ -22,8 +22,8 @@ The brief does not ask for a written report, so we follow the deliverables. The 
 | 5 | No home for the required environmental section | `docs/environmental_impact.md`: six subsections, guidance Tables 1 and 2, scaling, uncertainty, mitigation | **Done** (Jeson) |
 | 6 | C1 dropout rate chosen at the edge of the grid (0.50 of 0.15/0.30/0.50), with one seed | [Four probabilities across three seeds](../results/C/informative/p_search.csv) on Eric's RTX 4060. The validation mean selected `p=0.50` again (0.8246 macro-F1). | **Done** (Eric) |
 | 7 | C1 ablation explanation (indicators add nothing because zeroing already signals missingness) was untested | [Indicator probe](../results/C/informative/indicator_probe.csv) on six `-final-02` checkpoints. Test predictions agreed on 99.54–100% of examples when both indicators were forced to available. | **Done** (Eric) |
-| 8 | `A-inf-textcnn-s0-dbg-02` repeats `-dbg-01` exactly; the reason is not recorded | Planned determinism check (same code, seed and GPU; identical per-epoch history). Recorded in `report_notes.md` (Environmental impact) and `environmental_impact.md` (Repeated run) | **Done** (Ashraya) |
-| 9 | Training time and energy come from five machines | The 55 `-final-02` runs completed on Eric's laptop. The [audit](../results/repro/audit.json) passed for all 182 prediction CSVs. Both rounds remain in the 140-run ledger. | **Rerun done**. Drive handoff and report/video updates are pending. |
+| 8 | `A-inf-textcnn-s0-dbg-02` repeats `-dbg-01` exactly; the reason is not recorded | Planned determinism check (same code, seed and GPU; identical per-epoch history). Recorded in `report_notes.md` (Environmental impact) and `environmental_impact.md` (Computational activity, Reruns) | **Done** (Ashraya) |
+| 9 | Training time and energy come from five machines | The 55 `-final-02` runs completed on Eric's laptop. The [audit](../results/repro/audit.json) passed for all 182 prediction CSVs. Both rounds remain in the 140-run ledger. | **Rerun done**. Environmental section, notes and video section 6 updated to the 140-run ledger (Ashraya, 2026-12-13). Drive handoff and Part A/B note/video updates are pending. |
 
 ## What the bootstrap shows
 
@@ -180,8 +180,8 @@ python -m src.env_report --ci-range 150 300
 | Six Part A fusion help/fail cases: check they still hold, or pick new ones from the new median runs | Ted | `results/A/informative/fusion_error_analysis.md` |
 | Four Part B errors: check they still hold, or pick and inspect new ones (look at the JPGs) | Ashraya | `docs/report_notes.md` |
 | Indicator probe (item 7) on the new C1 checkpoints | Eric | `results/C/informative/indicator_probe.csv` |
-| Environmental section: the `-01` finals stay in the boundary as a superseded first round; report the rerun as a planned replication for hardware control and include its energy | Jeson | `docs/environmental_impact.md`, `src/env_report.py` |
-| All numbers in the notes and the video script (search for the old values, and the ⚠ lines) | Everyone | `docs/report_notes.md`, `docs/video_script.md` |
+| Environmental section: the `-01` finals stay in the boundary as a superseded first round; report the rerun as a planned replication for hardware control and include its energy. **Done** (Ashraya, with Jeson's agreement, 2026-12-13) | Jeson | `docs/environmental_impact.md`, `src/env_report.py` |
+| All numbers in the notes and the video script (search for the old values, and the ⚠ lines). Environmental parts done | Everyone | `docs/report_notes.md`, `docs/video_script.md` |
 | README hardware statement: one device for all finals; the earlier runs are listed for transparency | Ted | `README.md`, `docs/reproducibility.md` |
 
 **9. Commit.**

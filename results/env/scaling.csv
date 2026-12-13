@@ -1,4 +1,6 @@
-scenario,dataset,runs,fixed_kwh,data_dependent_kwh,energy_kwh,emissions_kgco2e,assumptions
-Measured,1x,138,0.00069248814,0.04793034773,0.048622835870000006,0.010067358166883502,actual logged runs
-Medium scale,10x,138,0.00069248814,0.47930347729999995,0.47999596543999995,0.099383164644352,training and feature extraction x10; epochs x1; runs x1; fixed 5.02e-06 kWh per run not scaled
-Large scale,100x,138,0.00069248814,4.7930347730000005,4.793727261140001,0.9925412294190372,training and feature extraction x100; epochs x1; runs x1; fixed 5.02e-06 kWh per run not scaled
+scenario,dataset,runs,fixed_kwh,feature_extraction_kwh,training_kwh,energy_kwh,emissions_kgco2e,emissions_low_kgco2e,emissions_high_kgco2e,storage_mb,assumptions
+Measured,1x,140,0.00069248814,0.0038603244,0.04407002333,0.04862283587,0.0100673581668835,0.0072934253805,0.014586850761,131.795906,"actual ledger: both final rounds, all debug/exploratory runs"
+Planned single round,1x,85,0.00041649648999999997,0.0038603244,0.02157641407,0.025853234960000002,0.005352912298468001,0.0038779852440000004,0.007755970488000001,131.795906,ledger minus the superseded five-machine round; baseline for scaling
+Medium scale,10x,85,0.00041649648999999997,0.038603244,0.2157641407,0.25478388119,0.05275300260038951,0.0382175821785,0.076435164357,695.838524,"training and feature extraction x10; epochs x1, runs x1, same hardware (RTX 4060 laptop for finals); fixed 5.0e-06 kWh/run not scaled"
+Large scale,100x,85,0.00041649648999999997,0.38603244000000003,2.1576414070000003,2.54409034349,0.5267539056196046,0.3816135515235,0.763227103047,6336.264704,"training and feature extraction x100; epochs x1, runs x1, same hardware (RTX 4060 laptop for finals); fixed 5.0e-06 kWh/run not scaled"
+"Large scale, 2x configurations",100x,168,0.0008329929799999999,0.38603244000000003,4.315282814000001,4.70214824698,0.9735797945372091,0.705322237047,1.410644474094,8955.589608,as large scale with 2x model configurations (K); features still extracted once

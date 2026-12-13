@@ -2,7 +2,7 @@
 
 Points to address when writing the report. Numbers are test-set mean ± sample std over seeds 0/1/2 unless stated.
 
-The Part A, Part B and environmental prose below records the original five-machine round. For the final report, use the regenerated [Part A results](../results/A/informative/summary.csv), [Part B results](../results/B/humanitarian/summary.csv), [bootstrap comparison](../results/stats/bootstrap_tests.csv) and [environmental summary](../results/env/summary.json). Recheck the original qualitative examples against the newly selected predictions before using them.
+The Part A and Part B prose below records the original five-machine round; the environmental notes are updated to the 140-run ledger (2026-12-13). For the final report, use the regenerated [Part A results](../results/A/informative/summary.csv), [Part B results](../results/B/humanitarian/summary.csv), [bootstrap comparison](../results/stats/bootstrap_tests.csv) and [environmental summary](../results/env/summary.json). Recheck the original qualitative examples against the newly selected predictions before using them.
 
 ## Part A — status (verified 2026-11-22)
 
@@ -138,20 +138,23 @@ Keep the original row. For a **sensitivity illustration only**, applying the mea
 
 ## Environmental impact (WP2, `python -m src.env_report --ci-range 150 300`)
 
-Figures: `figures/env_energy_by_stage.png`, `env_energy_by_model.png`, `env_f1_vs_energy.png`, `env_scaling.png`, `env_power_by_hardware.png`. Tables in `results/env/`. Numbers below cover 70 logged runs across Parts A, B and C1 and the shared feature cache.
+Figures: `figures/env_energy_by_stage.png`, `env_energy_by_model.png`, `env_f1_vs_energy.png`, `env_rounds_hardware.png`, `env_scaling.png`, `env_power_by_hardware.png`. Tables in `results/env/`. The written section is [environmental_impact.md](environmental_impact.md). Numbers below cover all 140 logged runs: both final rounds, the C1 search and indicator probes, and the feature cache.
 
-- **Activity:** 70 runs (56 final, 11 debug, 3 exploratory, 0 failed), 539 completed epochs and 843.4 s total runtime.
-- **Energy:** 32.46 Wh logged, 6.72 gCO₂e at 207.05 gCO₂e/kWh (UK DESNZ 2024 annual average).
-- **By stage:** final training 60.6%, development 14.9%, C1 12.7% and feature cache 11.9%. Evaluation is part of each final run.
-- **Measurement:** 13 C1 rows have CodeCarbon metadata and a one-second measurement interval. The report infers the method for the 57 earlier rows by checking them against the fallback formula.
-- **Four measurement outliers.** Implied power: `B-hum-textcnn-s0-final-01` 3,009 W; `B-hum-textcnn-w-s0-dbg-01` 2,160 W; `B-hum-fusion-textcnn-s0-final-01` 768 W; `B-hum-textcnn-s1-final-01` 446 W. All four readings remain in the logged total. For sensitivity, substituting median power for the same model and hardware gives **21.54–32.46 Wh** and **3.23–9.74 gCO₂e**, using the assumed 150–300 gCO₂e/kWh range.
+- **Activity:** 140 runs (111 final, 18 exploratory, 11 debug, 0 failed), 1,082 completed epochs and 1,356.3 s total runtime. 128 runs stopped early.
+- **Energy:** 48.62 Wh logged, 10.07 gCO₂e at 207.05 gCO₂e/kWh (UK DESNZ 2024 annual average).
+- **By stage:** final training 60.9%, Part C 20.6%, development 9.9%, feature cache 7.9%, evaluation (indicator probes) 0.6%.
+- **Superseded first round:** the 55 `-final-01` runs (46 A/B, 9 C1) cost 22.77 Wh, 47% of the total. The 55 `-final-02` runs are a planned one-device replication for hardware control. Without the first round, the planned study costs 25.85 Wh.
+- **Measurement:** all 140 values come from CodeCarbon. 83 rows have metadata (1 s sampling); the 57 earlier rows fail the fallback-formula check, so they were measured too.
+- **Four measurement outliers** (all early Part B runs): `B-hum-textcnn-s0-final-01` 3,009 W; `B-hum-textcnn-w-s0-dbg-01` 2,160 W; `B-hum-fusion-textcnn-s0-final-01` 768 W; `B-hum-textcnn-s1-final-01` 446 W. They total 12.0 Wh and remain in the logged total. Substituting median power for the same model and hardware gives **37.71–48.62 Wh** and **5.66–14.59 gCO₂e** at 150–300 gCO₂e/kWh.
 - **Measurement window:** the tracker window is longer than the logged runtime (smoke test: 0.81 s against 0.1 s), which inflates very short runs. This is a plausible contributor to the outliers.
-- **Wasted-compute ratio:** 0 (no failed runs, all exploratory runs logged). Debug runs are 17.4% of training energy; one repeat was `A-inf-textcnn-s0-dbg-02`.
+- **Repeatability:** the five models that ran on the same RTX 4060 in both rounds used 1–7% different energy. The same text models on different GPUs differed 0.8–2.4×.
+- **Wasted-compute ratio:** 0 (no failed runs, all exploratory runs logged). Debug runs are 11.1% of training energy.
 - **Why `A-inf-textcnn-s0-dbg-02` was rerun (Ashraya):** a deliberate determinism check, not an accidental repeat. Before any final run, TextCNN seed 0 was rerun with unchanged code on the same RTX 5060 laptop GPU, to confirm that `set_seed` with deterministic cuDNN reproduces training exactly. Its full per-epoch history (training loss, validation loss, validation macro-F1 and accuracy) matched `-dbg-01` exactly, which is our evidence that seeded runs repeat on one machine. Cost: 6.6 s, 0.15 Wh.
-- **Performance vs cost:** image-only reaches 0.807 (A) and 0.617 (B, weighted) macro-F1 for 0.004–0.006 Wh per run, 20–60× less than any text or fusion run. B weighted TextCNN fusion has the best F1 and is not dominated within Part B. Energy comparisons cross five machines (M4 Pro CPU, AMD CPU, RTX 4060/5060/5070 laptop GPUs), so per-model differences mix model cost with hardware.
-- **Scaling (fixed cost = majority-baseline run, about 0.015 Wh per run):** 10× ≈ 315 Wh / 65 gCO₂e and 100× ≈ 3.15 kWh / 651 gCO₂e. These scenarios assume the same epochs and run count. Use `--epoch-ratio` and `--run-ratio` to vary them.
-- **Mitigation already taken:** the shared ResNet18 cache (3.9 Wh once, instead of re-encoding 18,082 images in every image run), early stopping with patience 3, debug runs before finals, checkpoint reuse.
-- **Mitigation to propose:** run the tracker for longer measurement windows, or batch short runs, to avoid outliers; use one machine for final runs so energy is comparable.
+- **Performance vs cost (one-device round):** A fusion (TextCNN) adds 5.2 F1 points over image-only for 0.06 Wh more per run; fusion BiLSTM costs 47% more for +0.3 points. B weighted TextCNN fusion has the best F1 (0.740) at 0.218 Wh and dominates all text-only and BiLSTM models. The C1 variants tie on both F1 and energy. Image-only used 19–33× less energy on the M4 Pro CPU (first round) than on the RTX 4060.
+- **Scaling** (planned single round, fixed cost = majority run 0.005 Wh per run): 10× ≈ 0.255 kWh / 53 gCO₂e; 100× ≈ 2.54 kWh / 0.53 kgCO₂e; 100× with 2× configurations ≈ 4.70 kWh / 0.97 kgCO₂e. Storage grows from 132 MB to 0.7 GB and 6.3 GB.
+- **Unlogged analysis scripts:** measured once with CodeCarbon (0.50 Wh, 31.9 s, AMD CPU) in `results/env/unlogged_analysis.csv`, outside the ledger.
+- **Mitigation taken:** the shared ResNet18 cache (3.86 Wh once, reused by 90 runs; about 204 Wh avoided), early stopping (8.3 of 20 epochs on average), debug runs before finals, checkpoint reuse, one-device finals (taken late).
+- **Mitigation to propose:** fix the hardware and 1 s sampling before the first final run; run tiny heads (image-only, majority) on CPU.
 
 ## Part C1 — missing modalities
 

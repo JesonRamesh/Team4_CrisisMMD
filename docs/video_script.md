@@ -2,7 +2,7 @@
 
 Brief: an 8–10 minute group video covering design, comparisons, imbalance, the extension, limitations and each member's contribution. The plan below is about 1,350 spoken words, roughly 9 minutes at a normal pace. Each speaker presents the work they did, which covers the contribution requirement naturally. The final slide repeats it explicitly.
 
-The Part A, Part B and environmental sections below still use first-round numbers. Before recording, refresh them from the one-device results, the [paired bootstrap table](../results/stats/bootstrap_tests.csv) and the [environmental summary](../results/env/summary.json). Format: **± means mean ± standard deviation over seeds 0, 1 and 2.**
+The Part A and Part B sections below still use first-round numbers; section 6 (environmental impact) is updated to the 140-run ledger. Before recording, refresh the others from the one-device results, the [paired bootstrap table](../results/stats/bootstrap_tests.csv) and the [environmental summary](../results/env/summary.json). Format: **± means mean ± standard deviation over seeds 0, 1 and 2.**
 
 | # | Section | Speaker | Time | Slide / visual |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ The Part A, Part B and environmental sections below still use first-round number
 | 3 | Part A results | Jeson, Ted | 2:00–3:45 | `figures/report/01_part_a_comparison.png`; two fusion cases |
 | 4 | Part B and imbalance | Ashraya, Ted | 3:45–5:45 | `02_part_b_weighting.png`, `03_part_b_rare_class.png`, one error example |
 | 5 | Part C1 missing modalities | Eric | 5:45–7:30 | `05_c1_robustness.png`; bootstrap table |
-| 6 | Environmental impact | Jeson | 7:30–8:30 | `figures/env_energy_by_stage.png`, `env_f1_vs_energy.png` |
+| 6 | Environmental impact | Jeson | 7:30–8:30 | `figures/env_energy_by_stage.png`, `env_rounds_hardware.png` |
 | 7 | Reproducibility, limitations, contributions | Ted, all | 8:30–9:30 | README screenshot; contributions slide |
 
 ---
@@ -91,17 +91,17 @@ The Part A, Part B and environmental sections below still use first-round number
 
 ## 6. Environmental impact (Jeson, 60 s)
 
-> We logged every run, 70 in total, with CodeCarbon: debug, exploratory, final and the feature cache. No runs failed.
+> We logged every run with CodeCarbon, 140 in total: debug, exploratory, final, the C1 indicator probes and the feature cache. No runs failed.
 >
-> In total we used 32.5 watt-hours, about 6.7 grams of CO2-equivalent at the UK average carbon intensity. Final training is the largest share at 61%.
+> In total we used 48.6 watt-hours, about 10 grams of CO2-equivalent at the UK average carbon intensity. Final training is the largest stage at 61%, but nearly half of our total, 22.8 watt-hours, is the first round of finals on five machines. We replaced it with a planned rerun on one laptop so that energy and training time compare fairly across models. In hindsight, fixing the hardware first would have halved our footprint.
 >
-> We flag four readings in Part B as implausible. Each implies several hundred to 3,000 watts on a laptop, most likely because CodeCarbon's 15-second sampling was longer than these very short runs. We kept them in the log, report a range of 21.5 to 32.5 watt-hours, and switched to 1-second sampling for later runs.
+> Four early Part B readings imply up to 3,000 watts on a laptop, most likely from 15-second sampling on very short runs. We kept them and report a range of 38 to 49 watt-hours.
 >
-> The best efficiency decision was the shared frozen feature cache. It cost 3.8 watt-hours once and avoided roughly 100 watt-hours of re-encoding images, about three times our whole footprint.
+> The best efficiency decision was the shared frozen feature cache: 3.9 watt-hours once, reused by 90 runs, avoiding about 200 watt-hours of re-encoding, four times our whole footprint.
 >
-> Scaling: with 10 times more data we estimate about 0.32 kilowatt-hours, and with 100 times about 3.1 kilowatt-hours, because almost all of our cost scales with data rather than fixed overhead.
+> Scaling one planned round, 10 times more data costs about a quarter of a kilowatt-hour, and 100 times about 2.5 kilowatt-hours, or 4.7 if we also doubled the configurations searched.
 
-**Visual:** `env_energy_by_stage.png`, then `env_f1_vs_energy.png`.
+**Visual:** `env_energy_by_stage.png` (superseded round hatched), then `env_rounds_hardware.png`.
 
 ## 7. Reproducibility, limitations and contributions (Ted, then everyone, 60 s)
 
@@ -118,7 +118,7 @@ The Part A, Part B and environmental sections below still use first-round number
 > The main limitations:
 > - only three seeds
 > - only nine rare-class test examples
-> - models were trained on five different machines, so we compare training time and energy within a machine where possible and list the hardware for every run
+> - the first round of finals ran on five different machines; we reran every final on one laptop for the reported results, which cost extra energy that we report
 > - a frozen image encoder and learned rather than pretrained word embeddings
 
 **Contributions slide; each person says their own line:**

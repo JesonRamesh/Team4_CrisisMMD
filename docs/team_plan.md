@@ -12,7 +12,7 @@ The one-device rerun of Parts A, B and C1 completed on 12 December 2026. The sav
 | Evaluation and error analysis | 15 | Audited metrics/predictions; case notes and report figures available for report assembly |
 | Reproducibility | 10 | Tooling, pinned CPU environment, saved-result audit and 18 checkpoint checks delivered; execution scope recorded explicitly |
 | Communication (video) | 5 | At the end: WP5 |
-| Environmental impact section | assessed in the report | 140-run ledger, analysis tables and plots available; final report narrative is group work |
+| Environmental impact section | assessed in the report | Done: [environmental_impact.md](environmental_impact.md) covers all 140 runs (both final rounds), Tables 1 and 2, scaling and mitigation, within the 500–800-word limit |
 
 ## Order
 
@@ -62,6 +62,7 @@ Outputs follow the existing layout: `results/C/informative/<model>/seed<k>/metri
   - Uncertainty ranges, including the 768 W outlier (`B-hum-fusion-textcnn-s0-final-01`).
   - Matplotlib graphs to presentation standard.
   - Reruns (e.g. `A-inf-textcnn-s0-dbg-02`) explained in the report text.
+- **Status (2026-12-13):** delivered for the 140-run ledger, including the superseded first round, the hardware comparison, the measured unlogged analysis scripts and storage in the scaling table.
 
 ## WP3: Reproducibility (owner: Ted)
 
