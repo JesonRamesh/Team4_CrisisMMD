@@ -2,7 +2,7 @@
   "model": "bilstm",
   "task": "humanitarian",
   "part": "B",
-  "experiment_id": "B-hum-bilstm-s2-final-01",
+  "experiment_id": "B-hum-bilstm-s2-final-02",
   "run_type": "final",
   "seed": 2,
   "config": {
@@ -26,85 +26,85 @@
   "selected_epoch": 7,
   "epochs_run": 10,
   "early_stopped": true,
-  "train_time_s": 11.00065899999754,
-  "val_macro_f1": 0.5988608745675142,
+  "train_time_s": 7.6191154000002825,
+  "val_macro_f1": 0.5993748451917267,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 1.1233271418192243,
-      "dev_loss": 0.9457888603210449,
+      "train_loss": 1.1233274941540916,
+      "dev_loss": 0.9457770586013794,
       "dev_macro_f1": 0.31843116951879347,
       "dev_accuracy": 0.6412825651302605
     },
     {
       "epoch": 2,
-      "train_loss": 0.782640001254653,
-      "dev_loss": 0.7655817866325378,
+      "train_loss": 0.7826406472732613,
+      "dev_loss": 0.7655822038650513,
       "dev_macro_f1": 0.4632924658666958,
       "dev_accuracy": 0.7014028056112225
     },
     {
       "epoch": 3,
-      "train_loss": 0.5321305535935593,
-      "dev_loss": 0.7679780125617981,
+      "train_loss": 0.5321296841013171,
+      "dev_loss": 0.7679815292358398,
       "dev_macro_f1": 0.493380159609434,
       "dev_accuracy": 0.7194388777555111
     },
     {
       "epoch": 4,
-      "train_loss": 0.37055444318486164,
-      "dev_loss": 0.8218269348144531,
+      "train_loss": 0.3705568913147802,
+      "dev_loss": 0.821852445602417,
       "dev_macro_f1": 0.4915049307452444,
       "dev_accuracy": 0.7124248496993988
     },
     {
       "epoch": 5,
-      "train_loss": 0.2588290839103013,
-      "dev_loss": 0.7834669351577759,
+      "train_loss": 0.25882579424666924,
+      "dev_loss": 0.7834702730178833,
       "dev_macro_f1": 0.5876426637648423,
       "dev_accuracy": 0.7555110220440882
     },
     {
       "epoch": 6,
-      "train_loss": 0.16801032834083396,
-      "dev_loss": 0.9480239152908325,
-      "dev_macro_f1": 0.5947631543857959,
-      "dev_accuracy": 0.7424849699398798
+      "train_loss": 0.16803517626793682,
+      "dev_loss": 0.9477701783180237,
+      "dev_macro_f1": 0.5924587229981013,
+      "dev_accuracy": 0.7414829659318637
     },
     {
       "epoch": 7,
-      "train_loss": 0.10473061802240902,
-      "dev_loss": 1.0396393537521362,
-      "dev_macro_f1": 0.5988608745675142,
-      "dev_accuracy": 0.7444889779559118
+      "train_loss": 0.10469614862033522,
+      "dev_loss": 1.0388015508651733,
+      "dev_macro_f1": 0.5993748451917267,
+      "dev_accuracy": 0.7454909819639278
     },
     {
       "epoch": 8,
-      "train_loss": 0.062382318480825094,
-      "dev_loss": 1.1433826684951782,
-      "dev_macro_f1": 0.5557537258465569,
-      "dev_accuracy": 0.7194388777555111
+      "train_loss": 0.062400977581817264,
+      "dev_loss": 1.1423594951629639,
+      "dev_macro_f1": 0.5587338479139928,
+      "dev_accuracy": 0.718436873747495
     },
     {
       "epoch": 9,
-      "train_loss": 0.04203794366815999,
-      "dev_loss": 1.2205557823181152,
-      "dev_macro_f1": 0.5643363793510343,
+      "train_loss": 0.04144944103055828,
+      "dev_loss": 1.212721824645996,
+      "dev_macro_f1": 0.5565932322454412,
       "dev_accuracy": 0.7254509018036072
     },
     {
       "epoch": 10,
-      "train_loss": 0.028623636379604474,
-      "dev_loss": 1.3822423219680786,
-      "dev_macro_f1": 0.5781134939146328,
-      "dev_accuracy": 0.7264529058116233
+      "train_loss": 0.027052789239971186,
+      "dev_loss": 1.3819262981414795,
+      "dev_macro_f1": 0.5801124274793149,
+      "dev_accuracy": 0.7254509018036072
     }
   ],
   "dev": {
     "n": 998,
-    "accuracy": 0.7444889779559118,
-    "macro_f1": 0.5988608745675142,
-    "weighted_f1": 0.7371881550784417,
+    "accuracy": 0.7454909819639278,
+    "macro_f1": 0.5993748451917267,
+    "weighted_f1": 0.7380996935682558,
     "per_class": {
       "affected_individuals": {
         "precision": 0.5,
@@ -128,18 +128,18 @@
         "correct": 95
       },
       "other_relevant_information": {
-        "precision": 0.7333333333333333,
+        "precision": 0.7371134020618557,
         "recall": 0.5983263598326359,
-        "f1": 0.6589861751152074,
+        "f1": 0.6605080831408776,
         "support": 239,
         "correct": 143
       },
       "not_humanitarian": {
-        "precision": 0.7794612794612794,
-        "recall": 0.8886756238003839,
-        "f1": 0.8304932735426009,
+        "precision": 0.7798319327731092,
+        "recall": 0.8905950095969289,
+        "f1": 0.8315412186379928,
         "support": 521,
-        "correct": 463
+        "correct": 464
       }
     },
     "labels": [
@@ -182,16 +182,16 @@
         1,
         8,
         22,
-        27,
-        463
+        26,
+        464
       ]
     ]
   },
   "test": {
     "n": 955,
     "accuracy": 0.7120418848167539,
-    "macro_f1": 0.592080220902276,
-    "weighted_f1": 0.7068657970992341,
+    "macro_f1": 0.593228524001937,
+    "weighted_f1": 0.7071710709471377,
     "per_class": {
       "affected_individuals": {
         "precision": 0.6666666666666666,
@@ -201,11 +201,11 @@
         "correct": 2
       },
       "infrastructure_and_utility_damage": {
-        "precision": 0.5633802816901409,
-        "recall": 0.49382716049382713,
-        "f1": 0.5263157894736842,
+        "precision": 0.5616438356164384,
+        "recall": 0.5061728395061729,
+        "f1": 0.5324675324675324,
         "support": 81,
-        "correct": 40
+        "correct": 41
       },
       "rescue_volunteering_or_donation_effort": {
         "precision": 0.6904761904761905,
@@ -222,11 +222,11 @@
         "correct": 138
       },
       "not_humanitarian": {
-        "precision": 0.7522768670309654,
-        "recall": 0.8194444444444444,
-        "f1": 0.7844254510921178,
+        "precision": 0.753199268738574,
+        "recall": 0.8174603174603174,
+        "f1": 0.7840152235965747,
         "support": 504,
-        "correct": 413
+        "correct": 412
       }
     },
     "labels": [
@@ -246,10 +246,10 @@
       ],
       [
         0,
-        40,
+        41,
         8,
         9,
-        24
+        23
       ],
       [
         0,
@@ -267,10 +267,10 @@
       ],
       [
         1,
-        15,
+        16,
         23,
         52,
-        413
+        412
       ]
     ]
   }

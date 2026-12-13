@@ -2,7 +2,7 @@
   "model": "fusion_moddrop_noind",
   "task": "informative",
   "part": "C",
-  "experiment_id": "C-inf-fusion-moddrop-noind-s2-final-01",
+  "experiment_id": "C-inf-fusion-moddrop-noind-s2-final-02",
   "seed": 2,
   "run_type": "final",
   "device": "cuda",
@@ -32,7 +32,7 @@
   "selected_epoch": 2,
   "epochs_run": 5,
   "early_stopped": true,
-  "train_time_s": 6.148895799999991,
+  "train_time_s": 5.737267299999985,
   "val_macro_f1": 0.8167017641106724,
   "history": [
     {

@@ -2,6 +2,8 @@
 
 Points to address when writing the report. Numbers are test-set mean ± sample std over seeds 0/1/2 unless stated.
 
+The Part A and Part B prose below records the original five-machine round; the environmental notes are updated to the 140-run ledger (2026-12-13). For the final report, use the regenerated [Part A results](../results/A/informative/summary.csv), [Part B results](../results/B/humanitarian/summary.csv), [bootstrap comparison](../results/stats/bootstrap_tests.csv) and [environmental summary](../results/env/summary.json). Recheck the original qualitative examples against the newly selected predictions before using them.
+
 ## Part A — status (verified 2026-11-22)
 
 All required Part A outputs exist and were recomputed from `results/A/informative/*/predictions_*.csv`; every reported accuracy and macro-F1 matches.
@@ -117,16 +119,38 @@ Mean test per-class F1 over three seeds:
 
 Weighting improves TextCNN fusion macro-F1 by 0.0508 and reduces its seed standard deviation from 0.0511 to 0.0048. Average accuracy drops by 0.77 percentage points, and the common `not_humanitarian` F1 drops by 0.013. Weighted BiLSTM fusion improves both macro-F1 (+0.0294) and accuracy (+0.91 points); do not describe every intervention as an accuracy cost. The nine affected test examples make rare-class conclusions sensitive to single cases. Fusion TextCNN's 82.3% ordinary accuracy and 81.6% weighted accuracy can be compared to the published 78.4% fusion accuracy, with different encoders and preprocessing stated; macro-F1 must remain separate from published accuracy.
 
-Four concrete errors from the median-validation **weighted TextCNN fusion seed 0**. The ordinary-loss fusion comparison and the separately trained weighted text-only and image-only models below all use seed 0 on the *same official test pairs*. The image descriptions come from a teammate's manual inspection of the four source JPGs and were independently re-checked against the JPGs on 2026-12-10 (second inspection; one correction in case 1, see below). Predictions and probabilities were checked against the official TSV and saved CSVs. Each proposed cause is an interpretation of the evidence, not a measured attention weight or proof of which modality dominated.
+Four concrete errors from the median-validation **weighted TextCNN fusion seed 0** of the one-device rerun (`B-hum-fusion-textcnn-w-s0-final-02`, epoch 6). The ordinary-loss fusion comparison and the separately trained weighted text-only and image-only models below also use seed 0 on the *same official test pairs*. This is a same-seed comparison: ordinary fusion's median-validation seed is now 1. Predictions and probabilities were rechecked against the official TSV and the `-final-02` prediction CSVs on 2026-12-13. Each proposed cause is an interpretation of the evidence, not a measured attention weight or proof of which modality dominated.
 
-1. **Harvey flood, `904568770982764545_0` (true: `affected_individuals`).** The tweet says “flood victims”; the image shows about ten people wading waist-deep through floodwater in a residential street, pushing an inflatable paddling pool, with submerged cars behind them (the first inspection said "boat"; the second check found no boat). This is visual evidence compatible with people affected by the disaster. Weighted text-only predicts `rescue_volunteering_or_donation_effort`, weighted image-only correctly predicts `affected_individuals`, but weighted fusion predicts `rescue_volunteering_or_donation_effort` with probability 0.990; ordinary fusion makes the same error. A group moving people or belongings through water could resemble rescue activity, but the single-model contrast only establishes that a useful image-only signal did not produce the correct fused decision.
-2. **Puerto Rico children, `921867940882014208_0` (true: `affected_individuals`).** The tweet describes children unable to attend school, and the image is a news-interview frame of a teenage boy (microphone in shot) in front of a house with a damaged corrugated roof, scattered debris and stripped trees on the hillside. Weighted text-only predicts `rescue_volunteering_or_donation_effort`; weighted image-only and weighted fusion predict `not_humanitarian` (fusion probability 0.779). Ordinary fusion also predicts `not_humanitarian`. Both separately trained single-modality models miss the rare label here; this may reflect difficulty connecting indirect effects on people and background damage to `affected_individuals`.
-3. **Family and dog after wildfire, `919600201538658310_0` (true: `not_humanitarian`).** The image is an ordinary photo of a dog lying on a lawn with its leash, with no fire, damage or people visible. Ordinary fusion correctly predicts `not_humanitarian`, as does weighted image-only, but weighted text-only predicts `affected_individuals` and weighted fusion switches to that wrong label (probability 0.604). Words such as “family” and “presumed dead” are a plausible rare-class cue; the prediction pattern is consistent with the weighted fusion reacting to those words despite the unremarkable image, without establishing a causal attribution.
-4. **Puerto Rico food delivery, `921565262238887937_0` (true: `rescue_volunteering_or_donation_effort`).** The tweet mentions getting food to citizens; the image shows a military Humvee on a road with cardboard boxes stacked on its roof, people walking alongside and storm-damaged vegetation, compatible with aid or supply delivery. Both weighted text-only and weighted image-only correctly predict `rescue_volunteering_or_donation_effort`, and ordinary fusion is also correct. Weighted fusion instead predicts `not_humanitarian` (probability 0.760). This is a clear fused-decision failure even though both separately trained modalities classify the pair correctly; it does not identify the internal mechanism.
+**Rerun check (2026-12-13).** Cases 1 and 2 still fail in the rerun with the same pattern. The first-round cases 3 and 4 no longer fail:
+- the dog photo after the wildfire (`919600201538658310_0`) is now correct under weighted fusion
+- the Humvee food delivery (`921565262238887937_0`) is now correct under weighted fusion, and wrong under ordinary fusion
+
+They are replaced below by two rerun errors with the same failure types. Individual errors are therefore not stable across reruns of the same seed on different hardware: treat them as illustrations, not systematic findings.
+
+Images: cases 1 and 2 were described from a teammate's manual inspection and re-checked independently on 2026-12-10 (one correction in case 1). Cases 3 and 4 were inspected once on 2026-12-13, and a second check is pending.
+
+1. **Harvey flood, `904568770982764545_0` (true: `affected_individuals`).** The tweet says “flood victims”. The image shows about ten people wading waist-deep through floodwater in a residential street, pushing an inflatable paddling pool, with submerged cars behind them (the first inspection said "boat"; the second check found no boat). This is visual evidence compatible with people affected by the disaster.
+   - Weighted text-only predicts `rescue_volunteering_or_donation_effort`, and weighted image-only correctly predicts `affected_individuals` (0.668).
+   - Weighted fusion predicts `rescue_volunteering_or_donation_effort` with probability 0.992, and ordinary fusion makes the same error.
+   - A group moving people or belongings through water could resemble rescue activity. The single-model contrast only establishes that a useful image-only signal did not produce the correct fused decision.
+2. **Puerto Rico children, `921867940882014208_0` (true: `affected_individuals`).** The tweet describes children unable to attend school. The image is a news-interview frame of a teenage boy (microphone in shot) in front of a house with a damaged corrugated roof, scattered debris and stripped trees on the hillside.
+   - Weighted text-only predicts `rescue_volunteering_or_donation_effort`.
+   - Weighted image-only and weighted fusion predict `not_humanitarian` (fusion probability 0.791), as does ordinary fusion.
+   - Both separately trained single-modality models miss the rare label. This may reflect difficulty connecting indirect effects on people and background damage to `affected_individuals`.
+3. **Iran–Iraq earthquake reaction, `930143820443873280_0` (true: `not_humanitarian`; text and image annotations agree).** The tweet is a headline, “Twitter erupts after Iran-Iraq earthquake”. The image is a screenshot of another user's tweet ("Just survived an earthquake. Building violently shaking. Ran from 19th floor…"): white background, text only, no scene.
+   - Ordinary fusion correctly predicts `not_humanitarian` (0.962), and so does weighted image-only, though weakly (0.436).
+   - Weighted text-only predicts `affected_individuals` (0.848), and weighted fusion switches to that wrong label (0.807).
+   - The frozen ResNet18 cannot read the screenshot's words, so the rare-class signal is consistent with the text branch plus the loss weight of 17.3 on `affected_individuals`. This is the precision cost of weighting: this run predicts `affected_individuals` 6 times, and this is one of its 2 false positives (4/9 recall, 0.667 precision).
+   - A reader of the screenshot might argue for `affected_individuals`. We keep the official label.
+4. **FIU donations notice, `909417096026759168_0` (true: `not_humanitarian`; text and image annotations agree).** The tweet says FIU “is not a drop-off site for donations” and links to how to help (#Irma). The image is a stylised university graphic: the FIU panther mascot logo overlaid on a motion-blurred photo of students walking along a covered campus walkway, with no disaster, damage or donation content.
+   - Weighted text-only (0.575), weighted image-only (0.453) and ordinary fusion (0.634) all correctly predict `not_humanitarian`.
+   - Each of them puts its second-highest probability on `rescue_volunteering_or_donation_effort` (0.297, 0.403 and 0.297).
+   - Weighted fusion predicts `rescue_volunteering_or_donation_effort` with probability 0.922: a confident fused-decision failure even though both separately trained modalities are right.
+   - A plausible reading: two weak rescue cues (“donations”, “how to help”, and a crowd scene) combine, while the weighted loss down-weights `not_humanitarian` (0.38). This does not identify the internal mechanism, and the negation in “not a drop-off site” is easy for an n-gram encoder to miss.
 
 The four median-validation test confusion matrices are in `figures/B_humanitarian_fusion_*_cm_test_median.png`, with per-class precision, recall, F1 and correct counts in each `metrics.json`. The source images remain outside Git under the dataset's `data_image/` paths.
 
-Each selected checkpoint is the best epoch of its model's median-validation seed: `B-hum-fusion-textcnn-s0-final-01.pt`, `B-hum-fusion-textcnn-w-s0-final-01.pt`, `B-hum-fusion-bilstm-s1-final-01.pt` and `B-hum-fusion-bilstm-w-s2-final-01.pt`. Copies for Drive upload are in `checkpoints/drive_handoff/PartB_fusion/`; these binaries stay out of Git.
+Each selected checkpoint is the best epoch of its model's median-validation seed in the rerun: `B-hum-fusion-textcnn-s1-final-02.pt`, `B-hum-fusion-textcnn-w-s0-final-02.pt`, `B-hum-fusion-bilstm-s0-final-02.pt` and `B-hum-fusion-bilstm-w-s2-final-02.pt` ([manifest](../configs/checkpoints.json)). Transfer to the team Drive is pending; these binaries stay out of Git. The first-round `-final-01` checkpoints on Drive are superseded.
 
 **Environmental reporting caveat.** These 12 runs have unique rows in `env_tracker.csv`; `EnvRun` requested CodeCarbon 3.3.2 in `tracking_mode="process"`, and the ledger uses 207.05 gCO₂e/kWh. The first ordinary TextCNN fusion run (`B-hum-fusion-textcnn-s0-final-01`) records 0.00204856 kWh in 9.6 s, equivalent to **768 W** averaged over the logged runtime. The next two ordinary TextCNN runs imply 114 W and 107 W, respectively. The first value is an outlier, not evidence that this model or seed inherently requires seven times the power.
 
@@ -136,20 +160,23 @@ Keep the original row. For a **sensitivity illustration only**, applying the mea
 
 ## Environmental impact (WP2, `python -m src.env_report --ci-range 150 300`)
 
-Figures: `figures/env_energy_by_stage.png`, `env_energy_by_model.png`, `env_f1_vs_energy.png`, `env_scaling.png`, `env_power_by_hardware.png`. Tables in `results/env/`. Numbers below cover 70 logged runs across Parts A, B and C1 and the shared feature cache.
+Figures: `figures/env_energy_by_stage.png`, `env_energy_by_model.png`, `env_f1_vs_energy.png`, `env_rounds_hardware.png`, `env_scaling.png`, `env_power_by_hardware.png`. Tables in `results/env/`. The written section is [environmental_impact.md](environmental_impact.md). Numbers below cover all 140 logged runs: both final rounds, the C1 search and indicator probes, and the feature cache.
 
-- **Activity:** 70 runs (56 final, 11 debug, 3 exploratory, 0 failed), 539 completed epochs and 843.4 s total runtime.
-- **Energy:** 32.46 Wh logged, 6.72 gCO₂e at 207.05 gCO₂e/kWh (UK DESNZ 2024 annual average).
-- **By stage:** final training 60.6%, development 14.9%, C1 12.7% and feature cache 11.9%. Evaluation is part of each final run.
-- **Measurement:** 13 C1 rows have CodeCarbon metadata and a one-second measurement interval. The report infers the method for the 57 earlier rows by checking them against the fallback formula.
-- **Four measurement outliers.** Implied power: `B-hum-textcnn-s0-final-01` 3,009 W; `B-hum-textcnn-w-s0-dbg-01` 2,160 W; `B-hum-fusion-textcnn-s0-final-01` 768 W; `B-hum-textcnn-s1-final-01` 446 W. All four readings remain in the logged total. For sensitivity, substituting median power for the same model and hardware gives **21.54–32.46 Wh** and **3.23–9.74 gCO₂e**, using the assumed 150–300 gCO₂e/kWh range.
+- **Activity:** 140 runs (111 final, 18 exploratory, 11 debug, 0 failed), 1,082 completed epochs and 1,356.3 s total runtime. 128 runs stopped early.
+- **Energy:** 48.62 Wh logged, 10.07 gCO₂e at 207.05 gCO₂e/kWh (UK DESNZ 2024 annual average).
+- **By stage:** final training 60.9%, Part C 20.6%, development 9.9%, feature cache 7.9%, evaluation (indicator probes) 0.6%.
+- **Superseded first round:** the 55 `-final-01` runs (46 A/B, 9 C1) cost 22.77 Wh, 47% of the total. The 55 `-final-02` runs are a planned one-device replication for hardware control. Without the first round, the planned study costs 25.85 Wh.
+- **Measurement:** all 140 values come from CodeCarbon. 83 rows have metadata (1 s sampling); the 57 earlier rows fail the fallback-formula check, so they were measured too.
+- **Four measurement outliers** (all early Part B runs): `B-hum-textcnn-s0-final-01` 3,009 W; `B-hum-textcnn-w-s0-dbg-01` 2,160 W; `B-hum-fusion-textcnn-s0-final-01` 768 W; `B-hum-textcnn-s1-final-01` 446 W. They total 12.0 Wh and remain in the logged total. Substituting median power for the same model and hardware gives **37.71–48.62 Wh** and **5.66–14.59 gCO₂e** at 150–300 gCO₂e/kWh.
 - **Measurement window:** the tracker window is longer than the logged runtime (smoke test: 0.81 s against 0.1 s), which inflates very short runs. This is a plausible contributor to the outliers.
-- **Wasted-compute ratio:** 0 (no failed runs, all exploratory runs logged). Debug runs are 17.4% of training energy; one repeat was `A-inf-textcnn-s0-dbg-02`.
+- **Repeatability:** the five models that ran on the same RTX 4060 in both rounds used 1–7% different energy. The same text models on different GPUs differed 0.8–2.4×.
+- **Wasted-compute ratio:** 0 (no failed runs, all exploratory runs logged). Debug runs are 11.1% of training energy.
 - **Why `A-inf-textcnn-s0-dbg-02` was rerun (Ashraya):** a deliberate determinism check, not an accidental repeat. Before any final run, TextCNN seed 0 was rerun with unchanged code on the same RTX 5060 laptop GPU, to confirm that `set_seed` with deterministic cuDNN reproduces training exactly. Its full per-epoch history (training loss, validation loss, validation macro-F1 and accuracy) matched `-dbg-01` exactly, which is our evidence that seeded runs repeat on one machine. Cost: 6.6 s, 0.15 Wh.
-- **Performance vs cost:** image-only reaches 0.807 (A) and 0.617 (B, weighted) macro-F1 for 0.004–0.006 Wh per run, 20–60× less than any text or fusion run. B weighted TextCNN fusion has the best F1 and is not dominated within Part B. Energy comparisons cross five machines (M4 Pro CPU, AMD CPU, RTX 4060/5060/5070 laptop GPUs), so per-model differences mix model cost with hardware.
-- **Scaling (fixed cost = majority-baseline run, about 0.015 Wh per run):** 10× ≈ 315 Wh / 65 gCO₂e and 100× ≈ 3.15 kWh / 651 gCO₂e. These scenarios assume the same epochs and run count. Use `--epoch-ratio` and `--run-ratio` to vary them.
-- **Mitigation already taken:** the shared ResNet18 cache (3.9 Wh once, instead of re-encoding 18,082 images in every image run), early stopping with patience 3, debug runs before finals, checkpoint reuse.
-- **Mitigation to propose:** run the tracker for longer measurement windows, or batch short runs, to avoid outliers; use one machine for final runs so energy is comparable.
+- **Performance vs cost (one-device round):** A fusion (TextCNN) adds 5.2 F1 points over image-only for 0.06 Wh more per run; fusion BiLSTM costs 47% more for +0.3 points. B weighted TextCNN fusion has the best F1 (0.740) at 0.218 Wh and dominates all text-only and BiLSTM models. The C1 variants tie on both F1 and energy. Image-only used 19–33× less energy on the M4 Pro CPU (first round) than on the RTX 4060.
+- **Scaling** (planned single round, fixed cost = majority run 0.005 Wh per run): 10× ≈ 0.255 kWh / 53 gCO₂e; 100× ≈ 2.54 kWh / 0.53 kgCO₂e; 100× with 2× configurations ≈ 4.70 kWh / 0.97 kgCO₂e. Storage grows from 132 MB to 0.7 GB and 6.3 GB.
+- **Unlogged analysis scripts:** measured once with CodeCarbon (0.50 Wh, 31.9 s, AMD CPU) in `results/env/unlogged_analysis.csv`, outside the ledger.
+- **Mitigation taken:** the shared ResNet18 cache (3.86 Wh once, reused by 90 runs; about 204 Wh avoided), early stopping (8.3 of 20 epochs on average), debug runs before finals, checkpoint reuse, one-device finals (taken late).
+- **Mitigation to propose:** fix the hardware and 1 s sampling before the first final run; run tiny heads (image-only, majority) on CPU.
 
 ## Part C1 — missing modalities
 
@@ -157,15 +184,16 @@ The experiment tests whether modality dropout improves TextCNN fusion under miss
 
 ### Validation-only tuning
 
-The two-epoch debug run `C-inf-fusion-moddrop-s0-dbg-01` exercised the training and artifact outputs at `p=0.30`. The following seed-0 exploratory runs used the shared epoch limit and patience. Each score is the mean validation macro-F1 across the five fixed conditions at that run's selected epoch.
+We compared four modality-dropout probabilities across seeds 0, 1 and 2 on Eric's RTX 4060 laptop. The expanded search reused the original three seed-0 runs and added nine exploratory runs in the locked Python 3.13.5 CUDA environment. We selected the checkpoint for each run by mean validation macro-F1 over the five fixed conditions, then averaged that score across seeds for each probability. [Per-run scores and selected epochs](../results/C/informative/p_search.csv).
 
-| Experiment ID | p | Selected epoch | Complete | Image 25% | Image 50% | Text 25% | Text 50% | Mean |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `C-inf-fusion-moddrop-s0-exp-01` | 0.15 | 1 | 0.8263 | 0.8088 | 0.7848 | 0.8153 | 0.7998 | 0.8070 |
-| `C-inf-fusion-moddrop-s0-exp-02` | 0.30 | 4 | 0.8293 | 0.8152 | 0.7937 | 0.8156 | 0.8081 | 0.8124 |
-| `C-inf-fusion-moddrop-s0-exp-03` | 0.50 | 2 | 0.8428 | 0.8308 | 0.8097 | 0.8302 | 0.8164 | **0.8260** |
+| Dropout probability | Seed 0 | Seed 1 | Seed 2 | Mean validation macro-F1 |
+|---:|---:|---:|---:|---:|
+| 0.15 | 0.8070 | 0.8228 | 0.8149 | 0.8149 |
+| 0.30 | 0.8124 | 0.8337 | 0.8157 | 0.8206 |
+| 0.50 | 0.8260 | 0.8263 | 0.8216 | **0.8246** |
+| 0.70 | 0.8087 | 0.8250 | 0.8193 | 0.8177 |
 
-Both dropout variants use `p=0.50` in the final comparison. The search used a single seed and three candidate rates, so the result identifies the strongest candidate in this grid under the chosen validation protocol.
+`p=0.50` had the highest mean validation score in this grid. It is the rate used by both dropout variants in the final comparison below.
 
 ### Final comparison
 
@@ -181,16 +209,14 @@ Compared with simple fusion, modality dropout with indicators gains 0.0101 macro
 
 The baseline saw both availability indicators fixed at 1 during training. Predictions when an indicator switches to 0 reflect behaviour outside those training conditions, even though the missing representation is correctly zeroed. The baseline versus dropout comparison tests exposure to that joint change in representations and indicators during training.
 
-The [per-seed table](../results/C/informative/runs.csv), [summary](../results/C/informative/summary.csv), [robustness figure](../figures/C_informative_macro_f1_by_condition.png) and [five-condition predictions and metrics](../results/C/informative/) support the comparison. The nine final runs used the same RTX 4060 Laptop GPU. The tracker and its metadata record all 13 C1 runs, including the four validation-only runs. CodeCarbon 3.3.2 sampled every second and reported a combined 0.00411339 kWh for these runs. The original A/B tracker rows are preserved.
+The [per-seed table](../results/C/informative/runs.csv), [summary](../results/C/informative/summary.csv), [robustness figure](../figures/C_informative_macro_f1_by_condition.png) and [five-condition predictions and metrics](../results/C/informative/) describe the `-final-02` runs on Eric's RTX 4060 laptop. The tracker includes both rounds, the expanded tuning grid and the evaluation probes.
 
 Each confusion-matrix figure shows the five test conditions for the seed selected by median five-condition validation macro-F1. All three selected runs use seed 0. [Simple fusion](../figures/C_informative_fusion_cm_test_median.png), [modality dropout](../figures/C_informative_fusion_moddrop_cm_test_median.png), [dropout without indicators](../figures/C_informative_fusion_moddrop_noind_cm_test_median.png).
 
+### Indicator probe
+
+We evaluated the six new checkpoints that use indicators under each missing condition on dev and test. We changed the two classifier inputs to `1` while keeping the actual missing representations at zero. On the test set, agreement ranged from 99.54% to 100% across all examples and from 98.44% to 100% among the masked examples. The test macro-F1 change ranged from −0.0019 to +0.0010. This supports the interpretation that the learned decisions rely little on the explicit indicators under the tested conditions. The probe varies only the indicators, so it cannot establish which properties of the remaining representations explain those decisions. [All 48 comparisons](../results/C/informative/indicator_probe.csv).
+
 ### Checkpoint handoff
 
-The following files are from the best epoch of each variant's median-validation seed. All three uploads were confirmed on 7 December 2026 in [Team4_CrisisMMD / checkpoints on Google Drive](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN). Download the individual `.pt` files into the local `checkpoints/` directory and compare their SHA-256 checksums with the table below.
-
-| Checkpoint | Seed | Epoch | Mean validation macro-F1 | SHA-256 |
-|---|---:|---:|---:|---|
-| `C-inf-fusion-s0-final-01.pt` | 0 | 3 | 0.8179234036 | `3f81857eb70efef593a98d5d4177aed27e3548da1e903c526c98250804bcb088` |
-| `C-inf-fusion-moddrop-s0-final-01.pt` | 0 | 2 | 0.8259702803 | `569e7849489a7237ec8e2014148a0abd492f59e2d8e03d8043dcd01599a67c38` |
-| `C-inf-fusion-moddrop-noind-s0-final-01.pt` | 0 | 2 | 0.8187385500 | `f79ac47d0f4422c5b163046b9cb04d3301967efee8d54a5ebcb758bbabbfc770` |
+The selected `-final-02` C1 files use the best epoch of each variant's median-validation seed, which is seed 0 for all three variants. Filenames and SHA-256 values are in the [checkpoint manifest](../configs/checkpoints.json). All three passed strict local restoration. The new files are ready for transfer to the team Drive.

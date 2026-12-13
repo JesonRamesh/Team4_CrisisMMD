@@ -40,7 +40,7 @@ python -m src.report_figures
 
 The audit exits nonzero on inconsistencies and writes `results/repro/audit.json`. It checks model/seed coverage; 182 CSVs' IDs, labels, probabilities and argmax; all-class macro/weighted F1, accuracy, per-class counts and confusion matrices; best validation epoch; C1 fixed masks; unique environmental IDs and run coverage; and the committed A/B/C `runs.csv`/`summary.csv` tables, including sample SD and median-validation seed selection. With official TSVs available it also checks exact row membership/order and regenerates masks in memory to validate the committed mask.
 
-Expected complete delivery: **55 result records = 54 learned runs + one deterministic majority result**, **182 prediction CSVs**, **six aggregate tables**, **70 historical environmental records**. The ledger also contains debug/search/cache runs and therefore has more rows than the final-result set. Audit success proves saved-artifact consistency. It does not prove fresh checkpoint inference, successful CPU retraining, or perfect historical energy accounting.
+Expected complete delivery: **55 one-device result records = 54 learned runs + one deterministic majority result**, **182 prediction CSVs**, **six aggregate tables**, and **140 environmental records**. The ledger includes all 70 original records, nine additional search runs, 55 formal reruns and six indicator probes. The audit checks saved-artifact consistency. Checkpoint restoration and the C1 probe have separate records.
 
 `src.report_figures` creates seven vector PDFs and seven PNGs in `figures/report/`, with source CSVs, [English captions](../results/report/captions.md) and an input/output fingerprint manifest in `results/report/`. See the [figure catalogue](report_figures.md). Existing team summaries/figures can separately be rebuilt from saved results:
 
@@ -55,7 +55,7 @@ These commands perform no inference and do not add tracker rows. Material verifi
 
 ## 3. Level B: restore and evaluate selected checkpoints
 
-[configs/checkpoints.json](../configs/checkpoints.json) maps each of 18 learned model variants to its median-validation seed, best epoch, original metrics, filename and SHA-256. The coursework requires a selected checkpoint for each compulsory task; this broader manifest also supports the team's per-model handoff convention. On 8 December 2026 all 18 files in the supplied Drive-download archive matched these selections and passed strict restoration against the paired final metrics. The nine previously recorded hashes were unchanged; the other nine fingerprints now identify the supplied bytes, rather than independently establishing their original training provenance. All 18 are available for subsequent inference checks.
+[configs/checkpoints.json](../configs/checkpoints.json) maps each of 18 learned model variants to its median-validation seed, best epoch, paired metrics, filename and SHA-256. On 12 December 2026 the 18 selected `-final-02` files were hashed and strictly restored from the local rerun outputs. Transfer to the team Drive is pending. The original files and their manifest are documented in the `results-five-machines` tag.
 
 Repeat the file and restoration checks after downloading:
 
@@ -67,17 +67,17 @@ python -m src.verify_checkpoints --archive "C:/path/to/checkpoints.zip" --featur
 
 This writes `results/repro/checkpoint_inventory.json` and exits nonzero on missing/mismatched files, metadata or states. It does not run a forward pass, generate predictions or append an experiment row.
 
-Download original `.pt` files from the [team Drive checkpoints folder](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN) into `checkpoints/`. The default command below verifies the file SHA, restores the architecture/vocabulary on CPU and checks the paired metadata; it performs no forward pass:
+Place the selected `.pt` files in `checkpoints/` after the handoff. The default command below verifies the file SHA, restores the architecture/vocabulary on CPU and checks the paired metadata; it performs no forward pass. [Team Drive checkpoints folder](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN).
 
 ```powershell
-python -m src.evaluate_checkpoint --checkpoint checkpoints/A-inf-fusion-textcnn-s0-final-01.pt --metrics results/A/informative/fusion_textcnn/seed0/metrics.json --sha256 b81284dca2f22d90e3e6f72a99c656f632698b206badfc0307d9dfbe05fd1c76
+python -m src.evaluate_checkpoint --checkpoint checkpoints/A-inf-fusion-textcnn-s0-final-02.pt --metrics results/A/informative/fusion_textcnn/seed0/metrics.json --sha256 6886f0da40bc77628d4446f6f4faba2e24c255c4fcbd36a60060059da3584ca2
 ```
 
 After separately agreeing a fresh experiment ID, add `--execute --exp-id <approved-id>` and use an isolated output root:
 
 ```powershell
 $env:CRISISMMD_OUTPUT_ROOT = "reproductions/checkpoint-cpu-review"
-python -m src.evaluate_checkpoint --checkpoint checkpoints/A-inf-fusion-textcnn-s0-final-01.pt --metrics results/A/informative/fusion_textcnn/seed0/metrics.json --sha256 b81284dca2f22d90e3e6f72a99c656f632698b206badfc0307d9dfbe05fd1c76 --device cpu --execute --exp-id <approved-id>
+python -m src.evaluate_checkpoint --checkpoint checkpoints/A-inf-fusion-textcnn-s0-final-02.pt --metrics results/A/informative/fusion_textcnn/seed0/metrics.json --sha256 6886f0da40bc77628d4446f6f4faba2e24c255c4fcbd36a60060059da3584ca2 --device cpu --execute --exp-id <approved-id>
 Remove-Item Env:CRISISMMD_OUTPUT_ROOT
 ```
 
@@ -95,7 +95,7 @@ Actual inference appends a new `EnvRun` record under the separate output root; `
 python scripts/reproduce.py --device cpu --suffix 02 --output-root reproductions/cpu-final-02 --plan-json reproductions/cpu-final-02-plan.json
 ```
 
-The default only prints/saves a plan. It includes the A majority baseline; every A learned model at seeds 0/1/2; B's five architectures with ordinary and weighted CE at all three seeds; and C1 baseline/dropout/ablation at all three seeds: **55 commands**. Use `--parts A`, `--parts B` or `--parts C` to scope a plan. `--device cuda` changes the device but retains the same configurations. `configs/reproduction.json` gives portable argument arrays; the runtime plan also captures the actual Python executable and output root.
+The default only prints/saves a plan. It includes the A majority baseline; every A learned model at seeds 0/1/2; B's five architectures with ordinary and weighted CE at all three seeds; and C1 baseline/dropout/ablation at all three seeds: **55 commands**. Use `--parts A`, `--parts B` or `--parts C` to scope a plan, and choose an unused `--suffix` for any new execution. `--device cuda` changes the device while retaining the model configurations. `configs/reproduction.json` records portable versions of the commands used for the one-device result set, along with Python, PyTorch and CUDA versions.
 
 The common budget is Adam, learning rate 0.001, batch size 64, maximum 20 epochs and patience 3. Embeddings are 128-d, text length 64, vocabulary min frequency 2; each task fits its own vocabulary. B class weights are computed from training labels only. Fusion keeps the same 512→256 image projection and 128-unit MLP while swapping the text encoder. C1 fixes the already validation-selected `p=0.50`; this final-run recipe does **not** repeat the original three-rate validation search. The original search scores and all four validation-only run records remain in the notes/ledger.
 
@@ -107,7 +107,7 @@ The runtime/energy entries saved with a full run cover its training and final ev
 
 The revision includes a fresh Windows CPU environment installation, saved-result audit, input checks, synthetic contract tests and figure rebuild. The [verification record](../results/repro/verification.json) identifies exactly what was executed. Model execution is governed by the README's experiment-ID approval rule; a printed plan, synthetic model test or successful checkpoint restoration must not be described as a completed fresh training experiment.
 
-Historical training used Apple M4 Pro CPU, AMD CPU and NVIDIA RTX 4060/5060/5070 Laptop GPUs; per-run device/RAM information is retained in `env_tracker.csv`. Do not compare their training times or energy as if measured on one controlled machine. The existing random-seed settings cover Python, NumPy, Torch and cuDNN options, but do not guarantee bitwise identity across versions, hardware or CPU/GPU kernels. [PyTorch's reproducibility guidance](https://docs.pytorch.org/docs/stable/notes/randomness.html) explicitly describes these limits.
+The reported `-final-02` set used Eric's RTX 4060 Windows laptop, with the deterministic majority baseline on its CPU and all learned configurations on its GPU. The original rounds used Apple M4 Pro CPU, AMD CPU and NVIDIA RTX 4060/5060/5070 Laptop GPUs. Per-run device/RAM information in `env_tracker.csv` retains both rounds. The seed settings cover Python, NumPy, Torch and cuDNN. Results can vary across versions, hardware and CPU/GPU kernels. [PyTorch's reproducibility guidance](https://docs.pytorch.org/docs/stable/notes/randomness.html).
 
 | Device recorded in original ledger | CPU threads | Recorded system RAM |
 |---|---:|---:|

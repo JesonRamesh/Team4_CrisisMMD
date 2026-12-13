@@ -2,7 +2,7 @@
   "model": "majority",
   "task": "informative",
   "part": "A",
-  "experiment_id": "A-inf-majority-s0-final-01",
+  "experiment_id": "A-inf-majority-s0-final-02",
   "seed": null,
   "majority_class": "informative",
   "train_class_counts": {
@@ -11,7 +11,7 @@
   },
   "trainable_params": 0,
   "selected_epoch": null,
-  "train_time_s": 0.012800500029698014,
+  "train_time_s": 0.0016207000001031702,
   "dev": {
     "n": 1573,
     "accuracy": 0.6713286713286714,

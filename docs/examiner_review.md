@@ -20,10 +20,10 @@ The brief does not ask for a written report, so we follow the deliverables. The 
 | 3 | README had no citations, licences or AI-use statement | New README section "Citations, licences and AI use" | **Done**; each member must confirm the AI-use wording against Moodle |
 | 4 | `team_plan.md` owners did not match who did the work | WP1-b → Eric, WP3/WP4 → Ted, with a note | **Done** |
 | 5 | No home for the required environmental section | `docs/environmental_impact.md`: six subsections, guidance Tables 1 and 2, scaling, uncertainty, mitigation | **Done** (Jeson) |
-| 6 | C1 dropout rate chosen at the edge of the grid (0.50 of 0.15/0.30/0.50), with one seed | Wider grid with 3 seeds, on Eric's RTX 4060 | **Open: Eric** |
-| 7 | C1 ablation explanation (indicators add nothing because zeroing already signals missingness) was untested | Indicator probe on the C1 checkpoints | **Open: Eric** |
-| 8 | `A-inf-textcnn-s0-dbg-02` repeats `-dbg-01` exactly; the reason is not recorded | Planned determinism check (same code, seed and GPU; identical per-epoch history). Recorded in `report_notes.md` (Environmental impact) and `environmental_impact.md` (Repeated run) | **Done** (Ashraya) |
-| 9 | Training time and energy come from five machines | **Team decision (2026-12-10): rerun every final run on one device.** Instructions in [One-device rerun](#one-device-rerun) below | **Open: whole team** |
+| 6 | C1 dropout rate chosen at the edge of the grid (0.50 of 0.15/0.30/0.50), with one seed | [Four probabilities across three seeds](../results/C/informative/p_search.csv) on Eric's RTX 4060. The validation mean selected `p=0.50` again (0.8246 macro-F1). | **Done** (Eric) |
+| 7 | C1 ablation explanation (indicators add nothing because zeroing already signals missingness) was untested | [Indicator probe](../results/C/informative/indicator_probe.csv) on six `-final-02` checkpoints. Test predictions agreed on 99.54–100% of examples when both indicators were forced to available. | **Done** (Eric) |
+| 8 | `A-inf-textcnn-s0-dbg-02` repeats `-dbg-01` exactly; the reason is not recorded | Planned determinism check (same code, seed and GPU; identical per-epoch history). Recorded in `report_notes.md` (Environmental impact) and `environmental_impact.md` (Computational activity, Reruns) | **Done** (Ashraya) |
+| 9 | Training time and energy come from five machines | The 55 `-final-02` runs completed on Eric's laptop. The [audit](../results/repro/audit.json) passed for all 182 prediction CSVs. Both rounds remain in the 140-run ledger. | **Rerun done**. Environmental section, notes and video section 6 updated to the 140-run ledger (Ashraya, 2026-12-13). Drive handoff and Part A/B note/video updates are pending. |
 
 ## What the bootstrap shows
 
@@ -94,7 +94,7 @@ Each interval is the 95% CI of the seed-averaged macro-F1 difference (B minus A)
 
 **Decision (2026-12-10):** all final training is rerun on one machine, so that training time and energy compare directly across models. The current results (trained on five machines) are kept in Git history and in the tracker. The rerun becomes the reported result set.
 
-**Device:** fill in the agreed machine here: `__________`. We suggest Eric's RTX 4060 laptop, because the C1 search (item 6) already runs there and the whole rerun takes a few minutes on a GPU. Whatever we pick, every step below must run on that same machine.
+**Device:** Eric's Windows laptop with an RTX 4060 Laptop GPU. The deterministic majority baseline runs on the same laptop's CPU.
 
 ### What gets rerun
 
@@ -178,10 +178,10 @@ python -m src.env_report --ci-range 150 300
 |---|---|---|
 | Upload the 18 new selected checkpoints to Drive, then `python -m src.verify_checkpoints` | Ted | `configs/checkpoints.json`, `results/repro/` |
 | Six Part A fusion help/fail cases: check they still hold, or pick new ones from the new median runs | Ted | `results/A/informative/fusion_error_analysis.md` |
-| Four Part B errors: check they still hold, or pick and inspect new ones (look at the JPGs) | Ashraya | `docs/report_notes.md` |
+| Four Part B errors: check they still hold, or pick and inspect new ones (look at the JPGs). **Done** (2026-12-13): cases 1–2 hold; cases 3–4 replaced by rerun errors with the same failure types; second JPG check of the two new cases pending | Ashraya | `docs/report_notes.md` |
 | Indicator probe (item 7) on the new C1 checkpoints | Eric | `results/C/informative/indicator_probe.csv` |
-| Environmental section: the `-01` finals stay in the boundary as a superseded first round; report the rerun as a planned replication for hardware control and include its energy | Jeson | `docs/environmental_impact.md`, `src/env_report.py` |
-| All numbers in the notes and the video script (search for the old values, and the ⚠ lines) | Everyone | `docs/report_notes.md`, `docs/video_script.md` |
+| Environmental section: the `-01` finals stay in the boundary as a superseded first round; report the rerun as a planned replication for hardware control and include its energy. **Done** (Ashraya, with Jeson's agreement, 2026-12-13) | Jeson | `docs/environmental_impact.md`, `src/env_report.py` |
+| All numbers in the notes and the video script (search for the old values, and the ⚠ lines). Environmental parts done | Everyone | `docs/report_notes.md`, `docs/video_script.md` |
 | README hardware statement: one device for all finals; the earlier runs are listed for transparency | Ted | `README.md`, `docs/reproducibility.md` |
 
 **9. Commit.**

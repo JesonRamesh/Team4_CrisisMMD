@@ -1,5 +1,7 @@
 # Part A Fusion Error Analysis
 
+These examples describe the initial `-final-01` round. Recheck each case against the median-validation selections for `-final-02` before using it to discuss the one-device results.
+
 These six test examples use the median-validation runs selected before test inspection: `fusion_bilstm` seed 0, `image_only` seed 0, and text-only `bilstm` seed 0. The first three are cases where fusion is correct while both single-modality models are wrong. The final three are cases where fusion is wrong while both single-modality models are correct. Probabilities are for the `informative` class.
 
 ## Fusion helps

@@ -15,10 +15,10 @@ class BiasedEncoder(nn.Module):
         return inputs + 1
 
 
-def fusion_inputs(model, batch):
+def fusion_inputs(model, batch, **kwargs):
     captured = []
     with model.classifier.register_forward_pre_hook(lambda _, args: captured.append(args[0])):
-        output = model(batch)
+        output = model(batch, **kwargs)
     assert output.shape == (len(batch["image"]), 2)
     return captured[0]
 
@@ -39,6 +39,10 @@ def test_masks_after_encoding():
         ).eval()
         actual = fusion_inputs(model, batch)
         torch.testing.assert_close(actual, expected if use_indicators else expected[:, :4])
+        if use_indicators:
+            forced = fusion_inputs(model, batch, force_available_indicators=True)
+            torch.testing.assert_close(forced[:, :4], expected[:, :4])
+            torch.testing.assert_close(forced[:, 4:], torch.ones(2, 2))
 
 
 def test_dropout_is_training_only_and_never_drops_both():
