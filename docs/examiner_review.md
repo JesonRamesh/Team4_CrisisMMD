@@ -178,7 +178,7 @@ python -m src.env_report --ci-range 150 300
 |---|---|---|
 | Upload the 18 new selected checkpoints to Drive, then `python -m src.verify_checkpoints` | Ted | `configs/checkpoints.json`, `results/repro/` |
 | Six Part A fusion help/fail cases: check they still hold, or pick new ones from the new median runs | Ted | `results/A/informative/fusion_error_analysis.md` |
-| Four Part B errors: check they still hold, or pick and inspect new ones (look at the JPGs) | Ashraya | `docs/report_notes.md` |
+| Four Part B errors: check they still hold, or pick and inspect new ones (look at the JPGs). **Done** (2026-12-13): cases 1–2 hold; cases 3–4 replaced by rerun errors with the same failure types; second JPG check of the two new cases pending | Ashraya | `docs/report_notes.md` |
 | Indicator probe (item 7) on the new C1 checkpoints | Eric | `results/C/informative/indicator_probe.csv` |
 | Environmental section: the `-01` finals stay in the boundary as a superseded first round; report the rerun as a planned replication for hardware control and include its energy. **Done** (Ashraya, with Jeson's agreement, 2026-12-13) | Jeson | `docs/environmental_impact.md`, `src/env_report.py` |
 | All numbers in the notes and the video script (search for the old values, and the ⚠ lines). Environmental parts done | Everyone | `docs/report_notes.md`, `docs/video_script.md` |
