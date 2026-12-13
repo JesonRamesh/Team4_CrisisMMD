@@ -59,23 +59,24 @@ Measured on 2026-12-13 with a local LuaLaTeX build, references and appendix incl
 - The current draft is **13 pages** with the red TODO notes shown, and 11 pages with them hidden.
 - A test build that replaced every TODO with text of the word counts below, and filled the
   six-case table, came to **15 pages**, with about 0.7 of the last page free.
-- The same test with about 500 more words in total still fit in 15 pages; with about 700
-  more it went to 16. Treat the budgets below as targets and the total of about 3,400 words
-  as the hard ceiling.
+- Part A was then written at 590 words with a confusion-count table, which used part of the
+  spare space. Retested: with the remaining sections at the budgets below, the report is still
+  15 pages; about 300 more words still fit, and 500 more go to 16. Treat the budgets as
+  targets and about 300 words over them in total as the ceiling.
 
 | Section | New text to write | Floats in the section |
 |---|---:|---|
 | Abstract | ~170 words | |
 | Introduction | written | |
 | Setup | ~300 words (450 in total with the existing text) | none |
-| Part A (with six cases) | ~430 words, plus the six table rows | results, published, six-case tables |
+| Part A (with six cases) | written (590 words) | results, confusion, published, six-case tables |
 | Part B (with four errors) | ~580 words | results and per-class tables, confusion figure |
 | Part C1 | ~535 words | condition table |
 | Environmental impact | written; keep as is | 3 tables, 2 figures, 3 appendix figures |
 | Reproducibility | ~220 words | none |
 | Limitations and conclusion | ~220 words | none |
 | Contributions, AI use, licences | ~235 words | none |
-| **Total new text** | **~2,900 words** (ceiling ~3,400) | |
+| **Total new text still to write** | **~2,250 words** (ceiling ~2,550) | |
 
 To fit, five figures outside the environmental section were cut (`figures/report/01` to `05`;
 their numbers are all in tables, and they can still be used in the video), the split-size

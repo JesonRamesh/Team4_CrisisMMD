@@ -82,6 +82,29 @@ def part_a():
     ])
 
 
+
+def part_a_confusion():
+    """Test confusion counts for each model's median-validation run (the brief's confusion matrix)."""
+    s = pd.read_csv(RESULTS / "A/informative/summary.csv").set_index("model").loc[A_ORDER]
+    rows = []
+    for model, r in s.iterrows():
+        sub = "" if model == "majority" else f"seed{int(r.cm_seed)}/"
+        d = pd.read_csv(RESULTS / f"A/informative/{model}/{sub}predictions_test.csv")
+        cm = pd.crosstab(d.label, d.pred).reindex(index=["informative", "not_informative"],
+                                                   columns=["informative", "not_informative"], fill_value=0)
+        seed = "--" if model == "majority" else str(int(r.cm_seed))
+        rows.append(f"{NAMES[model]} & {seed} & {cm.iloc[0, 0]:,} & {cm.iloc[0, 1]:,} & "
+                    f"{cm.iloc[1, 1]:,} & {cm.iloc[1, 0]:,} \\\\")
+    n_inf, n_not = (d.label == "informative").sum(), (d.label == "not_informative").sum()
+    write("part_a_confusion.tex", [
+        r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
+        f" & & \\multicolumn{{2}}{{c}}{{Informative ({n_inf:,})}} & \\multicolumn{{2}}{{c}}{{Not informative ({n_not:,})}} \\\\",
+        r"\cmidrule(lr){3-4}\cmidrule(l){5-6}",
+        r"Model & Seed & Correct & Missed & Correct & False alarm \\",
+        r"\midrule", *rows, r"\bottomrule", r"\end{tabular}",
+    ])
+
+
 def part_b():
     s = pd.read_csv(RESULTS / "B/humanitarian/summary.csv").set_index("model")
     keys = [(m, w) for m in B_ORDER for w in (m, f"{m}_weighted")]
@@ -216,6 +239,7 @@ def environment():
 
 if __name__ == "__main__":
     part_a()
+    part_a_confusion()
     part_b()
     part_c()
     published()
