@@ -4,6 +4,8 @@ Integrated CrisisMMD coursework implementation for Parts A, B and C1. The reposi
 
 **Delivery status and group report/video work:** see [docs/team_plan.md](docs/team_plan.md). Reproduction commands and report figures are linked below.
 
+The reported `-final-02` results come from one Windows laptop. The 54 learned configurations used its RTX 4060 Laptop GPU, and the deterministic majority baseline used its CPU. The original five-machine results are available under the [`results-five-machines` tag](https://github.com/JesonRamesh/Team4_CrisisMMD/tree/results-five-machines). Both rounds count toward the environmental totals.
+
 ## Reproduce the submitted results
 
 Start with the [reproducibility guide](docs/reproducibility.md), [marking evidence map](docs/marking_evidence.md) and [report figure catalogue](docs/report_figures.md). The reference environment is Python 3.13.5 with [pinned dependencies](requirements-lock.txt); this is the environment verified for this revision, not a reconstruction of every teammate's historical training environment.
@@ -19,7 +21,7 @@ The audit recomputes metrics from 182 saved prediction CSVs and checks 55 final 
 
 For selected-checkpoint inference, see `python -m src.evaluate_checkpoint --help` and the [checkpoint manifest](configs/checkpoints.json). For full CPU retraining, `python scripts/reproduce.py` prints the complete 55-run plan; it does not execute it. Actual model runs require fresh approved experiment IDs and a separate output root, as described in the guide.
 
-All 18 selected checkpoint files supplied on 8 December 2026 have SHA-256 values and passed strict restoration against their paired original metrics. After downloading them into `checkpoints/`, repeat the asset check with `python -m src.verify_checkpoints`. The [inventory](results/repro/checkpoint_inventory.json) distinguishes this check from fresh model inference. Weights and the shared feature cache remain external Git dependencies.
+All 18 selected `-final-02` checkpoints have SHA-256 values and passed strict local restoration against their paired metrics. Their transfer to the team Drive is pending. After receiving the files, place them in `checkpoints/` and run `python -m src.verify_checkpoints`. The [inventory](results/repro/checkpoint_inventory.json) records the restoration checks. Weights and the shared feature cache are distributed separately.
 
 The [hardware table](docs/reproducibility.md#5-verification-claims-and-limitations) distinguishes the five original execution devices; the [verification record](results/repro/verification.json) identifies the current CPU checks. See [attribution and submission](docs/reproducibility.md#6-attribution-and-submission) for data/model references, licence responsibilities and the code/results packaging command.
 
@@ -238,31 +240,31 @@ Every run is logged to `env_tracker.csv` automatically. Experiment IDs must be u
 
 The text-only, image-only and fusion runners use the same command pattern. Run each final learned-model variant with `--seed 0`, `--seed 1` and `--seed 2`, updating the `--exp-id` to match the model and seed. Some example IDs are already recorded; check `env_tracker.csv` and use a new final suffix for a repeat. All three runners select an available CUDA GPU automatically and otherwise use CPU; append `--device cpu` to run on CPU. Fusion uses the same shared defaults: Adam, learning rate `1e-3`, batch size 64, at most 20 epochs and early-stopping patience 3. Replace only `--encoder textcnn` with `--encoder bilstm` for the fusion architecture comparison.
 
-**Current Part A results:** `results/A/informative/summary.csv` holds the majority baseline plus every learned model (3 seeds each). Test macro-F1 is `0.7899 +/- 0.0067` for text-only TextCNN, `0.7923 +/- 0.0072` for text-only BiLSTM, `0.8069 +/- 0.0071` for image-only, `0.8566 +/- 0.0078` for Fusion TextCNN, and `0.8597 +/- 0.0057` for Fusion BiLSTM.
+**Current Part A results:** `results/A/informative/summary.csv` holds the majority baseline plus every learned model (3 seeds each). Test macro-F1 is `0.7937 +/- 0.0039` for text-only TextCNN, `0.7923 +/- 0.0072` for text-only BiLSTM, `0.8044 +/- 0.0050` for image-only, `0.8566 +/- 0.0078` for Fusion TextCNN, and `0.8597 +/- 0.0057` for Fusion BiLSTM.
 
 **Current Part B results:** `results/B/humanitarian/summary.csv` (3 seeds each, test set):
 
 | Model | Macro-F1 | Weighted-F1 | Accuracy | affected_individuals correct (/9) | Checkpoint (median validation) |
 |---|---|---|---|---|---|
-| Image-only | 0.5805 ± 0.0046 | 0.7607 ± 0.0017 | 0.7707 ± 0.0010 | 0, 0, 0 | `B-hum-image-s2-final-01.pt` |
-| Image-only, weighted | 0.6165 ± 0.0017 | 0.7313 ± 0.0027 | 0.7190 ± 0.0040 | 8, 7, 5 | `B-hum-image-w-s2-final-01.pt` |
-| Text-only TextCNN | 0.5456 ± 0.0392 | 0.7120 ± 0.0117 | 0.7211 ± 0.0087 | 0, 2, 0 | `B-hum-textcnn-s0-final-01.pt` |
-| Text-only TextCNN, weighted | 0.5718 ± 0.0159 | 0.7114 ± 0.0089 | 0.7106 ± 0.0063 | 1, 3, 2 | `B-hum-textcnn-w-s0-final-01.pt` |
-| Text-only BiLSTM | 0.5640 ± 0.0272 | 0.7145 ± 0.0072 | 0.7180 ± 0.0058 | 0, 1, 2 | `B-hum-bilstm-s2-final-01.pt` |
-| Text-only BiLSTM, weighted | 0.5805 ± 0.0116 | 0.7037 ± 0.0067 | 0.6998 ± 0.0058 | 2, 3, 2 | `B-hum-bilstm-w-s2-final-01.pt` |
-| Fusion TextCNN | 0.6678 ± 0.0511 | 0.8192 ± 0.0016 | 0.8234 ± 0.0022 | 3, 0, 0 | `B-hum-fusion-textcnn-s0-final-01.pt` |
-| Fusion TextCNN, weighted | 0.7185 ± 0.0048 | 0.8164 ± 0.0092 | 0.8157 ± 0.0100 | 4, 3, 4 | `B-hum-fusion-textcnn-w-s0-final-01.pt` |
-| Fusion BiLSTM | 0.6587 ± 0.0331 | 0.7985 ± 0.0116 | 0.8010 ± 0.0121 | 2, 3, 0 | `B-hum-fusion-bilstm-s1-final-01.pt` |
-| Fusion BiLSTM, weighted | 0.6881 ± 0.0304 | 0.8109 ± 0.0082 | 0.8101 ± 0.0100 | 2, 3, 3 | `B-hum-fusion-bilstm-w-s2-final-01.pt` |
+| Image-only | 0.5881 ± 0.0026 | 0.7694 ± 0.0028 | 0.7766 ± 0.0006 | 0, 0, 0 | `B-hum-image-s1-final-02.pt` |
+| Image-only, weighted | 0.6294 ± 0.0131 | 0.7402 ± 0.0048 | 0.7309 ± 0.0054 | 8, 7, 8 | `B-hum-image-w-s1-final-02.pt` |
+| Text-only TextCNN | 0.5737 ± 0.0073 | 0.7133 ± 0.0065 | 0.7201 ± 0.0088 | 1, 2, 1 | `B-hum-textcnn-s1-final-02.pt` |
+| Text-only TextCNN, weighted | 0.5692 ± 0.0167 | 0.7122 ± 0.0103 | 0.7131 ± 0.0100 | 1, 3, 2 | `B-hum-textcnn-w-s0-final-02.pt` |
+| Text-only BiLSTM | 0.5716 ± 0.0187 | 0.7134 ± 0.0067 | 0.7162 ± 0.0048 | 1, 1, 2 | `B-hum-bilstm-s0-final-02.pt` |
+| Text-only BiLSTM, weighted | 0.5823 ± 0.0108 | 0.7039 ± 0.0066 | 0.7002 ± 0.0060 | 2, 3, 2 | `B-hum-bilstm-w-s2-final-02.pt` |
+| Fusion TextCNN | 0.6329 ± 0.0064 | 0.8105 ± 0.0054 | 0.8154 ± 0.0060 | 0, 0, 0 | `B-hum-fusion-textcnn-s1-final-02.pt` |
+| Fusion TextCNN, weighted | 0.7405 ± 0.0260 | 0.8295 ± 0.0065 | 0.8290 ± 0.0081 | 4, 4, 5 | `B-hum-fusion-textcnn-w-s0-final-02.pt` |
+| Fusion BiLSTM | 0.6582 ± 0.0263 | 0.7969 ± 0.0049 | 0.7990 ± 0.0046 | 0, 3, 2 | `B-hum-fusion-bilstm-s0-final-02.pt` |
+| Fusion BiLSTM, weighted | 0.7017 ± 0.0279 | 0.8100 ± 0.0112 | 0.8101 ± 0.0112 | 2, 3, 4 | `B-hum-fusion-bilstm-w-s2-final-02.pt` |
 
-**Fusion handoff:** [TextCNN fusion results](results/A/informative/fusion_textcnn/), [BiLSTM fusion results](results/A/informative/fusion_bilstm/) and the [six-case error analysis](results/A/informative/fusion_error_analysis.md) accompany the shared source and result formats. The recorded fusion runs used an NVIDIA GeForce RTX 4060 Laptop GPU, an Intel processor with 32 logical threads and approximately 17 GB RAM; cross-hardware training times should be interpreted with that context.
+**Fusion handoff:** [TextCNN fusion results](results/A/informative/fusion_textcnn/) and [BiLSTM fusion results](results/A/informative/fusion_bilstm/) come from the one-device rerun. The [original six-case error analysis](results/A/informative/fusion_error_analysis.md) uses the first-round checkpoint selections and is pending revalidation against the new selections.
 
 **Selected Part A fusion checkpoints:** provide one checkpoint for each fusion variant, following the existing per-model text/image handoff and experiment-ID filenames. Use each variant's median-validation run (the `cm_seed` in `summary.csv`), then retain that run's best-validation epoch. This keeps the delivered checkpoints aligned with the confusion-matrix runs.
 
 | Model | Checkpoint | Seed | Selected epoch | Validation macro-F1 |
 |---|---|---|---|---|
-| Fusion TextCNN | `A-inf-fusion-textcnn-s0-final-01.pt` | 0 | 1 | 0.8411893418 |
-| Fusion BiLSTM | `A-inf-fusion-bilstm-s0-final-01.pt` | 0 | 2 | 0.8478592615 |
+| Fusion TextCNN | `A-inf-fusion-textcnn-s0-final-02.pt` | 0 | 1 | 0.8411893418 |
+| Fusion BiLSTM | `A-inf-fusion-bilstm-s0-final-02.pt` | 0 | 2 | 0.8478592615 |
 
 The configurations and scores are in the matching [TextCNN metrics](results/A/informative/fusion_textcnn/seed0/metrics.json) and [BiLSTM metrics](results/A/informative/fusion_bilstm/seed0/metrics.json). Checkpoint selection uses validation scores only; the test-set mean and standard deviation still include all three seeds for each variant.
 
@@ -272,7 +274,7 @@ Both files are prepared for upload to the `checkpoints` subfolder of the [team D
 
 Image-only, text-only (TextCNN and BiLSTM), and fusion (both text encoders) are complete for Part B, each with ordinary and class-weighted cross-entropy. All runners use `--loss {ce,weighted}` and the shared training and evaluation interface.
 
-Text and image are strong on different classes (test F1, plain loss): text leads on `rescue_volunteering_or_donation_effort` (0.65–0.67 vs 0.55 for image), image leads on `infrastructure_and_utility_damage` (0.75 vs 0.53–0.55) and `other_relevant_information`. Weighting gives text a smaller macro-F1 gain (+0.02–0.03) and fewer extra `affected_individuals` hits (1–3/9) than image (5–8/9), but halves the text models' seed variance.
+The effect of weighting varies by architecture. Weighted image-only gains about 0.041 test macro-F1 and correctly predicts 7–8 of the nine `affected_individuals` cases per seed, with a drop in overall accuracy. The text-only changes are smaller, from about −0.004 for TextCNN to +0.011 for BiLSTM. Per-class scores for each seed are in [Part B runs](results/B/humanitarian/runs.csv).
 
 **Imbalance method (team choice): class-weighted cross-entropy.** Part B asks for ordinary cross-entropy versus one imbalance intervention, with the fusion architecture and training budget held fixed. Applying the same intervention to text-only, image-only and fusion lets us compare how each modality handles the rare class.
 
@@ -302,7 +304,7 @@ python -m src.aggregate --part B --task humanitarian
 
 These IDs are already used; increase the final suffix for a new run and retain its environmental log. Fusion's cached ResNet18 vectors are loaded from `features/resnet18_imagenet1k_v1.pt`; no feature extraction is required. The four selected fusion checkpoints are local in `checkpoints/drive_handoff/PartB_fusion/`, one per architecture/loss variant. Their median-validation seeds are 0, 0, 1 and 2 in table order. Upload those four `.pt` files separately to the `checkpoints` subfolder of the [team Drive folder](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN); Git ignores them, and Drive availability has not been independently verified. The test confusion matrices are in `figures/B_humanitarian_fusion_*_cm_test_median.png`.
 
-**Observed imbalance trade-off.** Ordinary cross-entropy finds some `affected_individuals` cases in fusion, unlike image-only, but its count varies across seeds. Weighting raises TextCNN fusion macro-F1 by 0.0508 and its rare-class correct count from 3/0/0 to 4/3/4, while average accuracy falls by 0.0077 and `not_humanitarian` F1 falls from 0.861 to 0.848. BiLSTM fusion macro-F1 rises by 0.0294 with weighting, while accuracy rises by 0.0091. The test rare class has only nine examples, so interpret these differences with that sample size. Per-class and four-error notes are in [docs/report_notes.md](docs/report_notes.md).
+**Observed imbalance trade-off.** In the one-device results, weighting raises TextCNN fusion macro-F1 from 0.6329 to 0.7405 and its rare-class correct count from 0/0/0 to 4/4/5. BiLSTM fusion macro-F1 increases from 0.6582 to 0.7017. Both fusion variants also improve mean accuracy. The test rare class has nine examples. [Paired bootstrap comparisons](results/stats/bootstrap_tests.csv).
 
 ## Part C1: masks and evaluation harness
 
@@ -371,7 +373,7 @@ The hypothesis is that training with modality dropout improves robustness when a
 
 Dropout chooses image and text with equal probability conditional on dropping, and never drops both. It affects training only. At evaluation all three variants use the same committed masks. The checkpoint for each seed is selected by mean validation macro-F1 across all five conditions, with patience 3.
 
-Before running any of the commands below, agree on the experiment IDs with the team. Run the validation-only search at seed 0 and select the highest five-condition validation mean, breaking an exact tie in favour of the lower `p`. The same selected probability is used for all seeds of both dropout variants. Use the Part A agreed-label TSVs and the team ResNet18 cache. Append `--device cpu` for CPU execution.
+Before running any of the commands below, agree on fresh experiment IDs with the team. The exploratory commands show the original three seed-0 runs. The [expanded validation search](results/C/informative/p_search.csv) compared four probabilities across seeds 0, 1 and 2, choosing the highest mean five-condition validation macro-F1, with the lower `p` breaking an exact tie. The same selected probability is used for all seeds of both dropout variants. Use the Part A agreed-label TSVs and the team ResNet18 cache. Append `--device cpu` for CPU execution.
 
 ```powershell
 python -m src.run_missing --model fusion_moddrop --modality-dropout 0.15 --seed 0 --run-type exploratory --exp-id C-inf-fusion-moddrop-s0-exp-01

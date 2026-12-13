@@ -1,7 +1,7 @@
-stage,runs,runtime_s,energy_kwh,emissions_kgco2e,share,notes
-Development,9,49.800000000000004,0.00482611353,0.000999247313,0.14868840117239077,9 debug
-Final training,46,377.7,0.01965806991,0.004070203494,0.6056482026134564,11 models
-Evaluation,0,0.0,0.0,0.0,0.0,included in final training rows (each run trains and evaluates in one process)
-Part C extension,13,126.8,0.004113393999999999,0.0008516781000000001,0.12673012631182445,3 models
-Artefact production,2,289.09999999999997,0.0038603244,0.00079927964,0.11893326990232836,ResNet18 feature cache
-Total,70,843.3999999999999,0.03245790184,0.006720408546999999,1.0,
+stage,runs,runtime_s,energy_kwh,emissions_kgco2e,share,superseded_runs,superseded_energy_kwh,notes
+Development,9,49.800000000000004,0.00482611353,0.000999247313,0.09925610967865581,0,0.0,9 debug
+Final training,92,704.8000000000001,0.02963114214,0.006135128274,0.6094079378509109,46,0.01965806991,46 superseded first-round runs (five machines) + 46 reported one-device runs
+Evaluation,6,7.699999999999999,0.0002827908,5.855187e-05,0.00581600795058686,0,0.0,6 inference-only indicator-probe runs; evaluation inside each training run is counted with that run
+Part C extension,31,304.90000000000003,0.010022465,0.0020751513000000004,0.20612670611801562,9,0.003111531,"9 superseded + 9 reported finals, 12 dropout-rate search, 1 debug"
+Artefact production,2,289.09999999999997,0.0038603244,0.00079927964,0.0793932384018308,0,0.0,"ResNet18 feature cache (1 debug, 1 final); checkpoint and prediction saving is inside each run"
+Total,140,1356.3,0.048622835870000006,0.010067358396999999,1.0,55,0.02276960091,

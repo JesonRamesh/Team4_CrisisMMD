@@ -56,11 +56,11 @@ class Report:
         self.sources.mkdir(parents=True, exist_ok=True)
 
     def read_json(self, path):
-        self.inputs[str(path.relative_to(config.ROOT)) if path.is_relative_to(config.ROOT) else str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.inputs[path.relative_to(config.ROOT).as_posix() if path.is_relative_to(config.ROOT) else str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
         return json.loads(path.read_text())
 
     def read_predictions(self, path):
-        self.inputs[str(path.relative_to(config.ROOT)) if path.is_relative_to(config.ROOT) else str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.inputs[path.relative_to(config.ROOT).as_posix() if path.is_relative_to(config.ROOT) else str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
         return pd.read_csv(path, dtype=str, keep_default_na=False)
 
     def runs(self, part, task, model):

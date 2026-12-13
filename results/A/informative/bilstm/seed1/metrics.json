@@ -2,10 +2,13 @@
   "model": "bilstm",
   "task": "informative",
   "part": "A",
-  "experiment_id": "A-inf-bilstm-s1-final-01",
+  "experiment_id": "A-inf-bilstm-s1-final-02",
   "run_type": "final",
   "seed": 1,
   "config": {
+    "encoder": "bilstm",
+    "loss": "ce",
+    "class_weights": null,
     "lr": 0.001,
     "dropout": 0.5,
     "min_freq": 2,
@@ -23,48 +26,48 @@
   "selected_epoch": 3,
   "epochs_run": 6,
   "early_stopped": true,
-  "train_time_s": 8.35253299982287,
+  "train_time_s": 6.823061999999936,
   "val_macro_f1": 0.7962551804786064,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 0.5108617879640447,
-      "dev_loss": 0.4433084726333618,
+      "train_loss": 0.5108618542479049,
+      "dev_loss": 0.44330835342407227,
       "dev_macro_f1": 0.7399015857837278,
       "dev_accuracy": 0.7889383343928799
     },
     {
       "epoch": 2,
-      "train_loss": 0.371686810202126,
-      "dev_loss": 0.4077908992767334,
+      "train_loss": 0.371686439159177,
+      "dev_loss": 0.40779000520706177,
       "dev_macro_f1": 0.7885902088174126,
       "dev_accuracy": 0.8150031786395423
     },
     {
       "epoch": 3,
-      "train_loss": 0.2701617269307754,
-      "dev_loss": 0.4223491847515106,
+      "train_loss": 0.270162368782851,
+      "dev_loss": 0.42235493659973145,
       "dev_macro_f1": 0.7962551804786064,
       "dev_accuracy": 0.8200890019071837
     },
     {
       "epoch": 4,
-      "train_loss": 0.18871114886237883,
-      "dev_loss": 0.49830442667007446,
+      "train_loss": 0.18871245990382074,
+      "dev_loss": 0.4983038604259491,
       "dev_macro_f1": 0.7801448709819033,
       "dev_accuracy": 0.810553083280356
     },
     {
       "epoch": 5,
-      "train_loss": 0.12514925598931087,
-      "dev_loss": 0.5737825632095337,
+      "train_loss": 0.12515113889016835,
+      "dev_loss": 0.5737971067428589,
       "dev_macro_f1": 0.7908968405717928,
       "dev_accuracy": 0.8143674507310871
     },
     {
       "epoch": 6,
-      "train_loss": 0.06553590037477204,
-      "dev_loss": 0.6843957304954529,
+      "train_loss": 0.06557981149408333,
+      "dev_loss": 0.6839614510536194,
       "dev_macro_f1": 0.7871951597483047,
       "dev_accuracy": 0.8099173553719008
     }

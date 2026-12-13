@@ -1,25 +1,25 @@
 encoder,seed,group,n,fusion_correct,fusion_accuracy
-textcnn,0,Both correct,1067,1048,0.9821930647
-textcnn,0,Text only correct,185,121,0.6540540541
-textcnn,0,Image only correct,216,169,0.7824074074
-textcnn,0,Neither correct,66,4,0.06060606061
-textcnn,1,Both correct,1051,1032,0.9819219791
-textcnn,1,Text only correct,210,158,0.7523809524
-textcnn,1,Image only correct,210,140,0.6666666667
-textcnn,1,Neither correct,63,5,0.07936507937
-textcnn,2,Both correct,1053,1039,0.9867046534
-textcnn,2,Text only correct,199,141,0.7085427136
-textcnn,2,Image only correct,220,170,0.7727272727
-textcnn,2,Neither correct,62,6,0.09677419355
-bilstm,0,Both correct,1070,1043,0.9747663551
-bilstm,0,Text only correct,188,123,0.6542553191
-bilstm,0,Image only correct,213,155,0.7276995305
-bilstm,0,Neither correct,63,9,0.1428571429
-bilstm,1,Both correct,1039,1019,0.9807507218
-bilstm,1,Text only correct,204,162,0.7941176471
-bilstm,1,Image only correct,222,160,0.7207207207
-bilstm,1,Neither correct,69,13,0.1884057971
-bilstm,2,Both correct,1083,1071,0.9889196676
-bilstm,2,Text only correct,189,129,0.6825396825
-bilstm,2,Image only correct,190,138,0.7263157895
-bilstm,2,Neither correct,72,7,0.09722222222
+textcnn,0,Both correct,1075,1059,0.9851162791
+textcnn,0,Text only correct,191,123,0.6439790576
+textcnn,0,Image only correct,194,152,0.7835051546
+textcnn,0,Neither correct,74,8,0.1081081081
+textcnn,1,Both correct,1066,1043,0.978424015
+textcnn,1,Text only correct,199,146,0.7336683417
+textcnn,1,Image only correct,213,142,0.6666666667
+textcnn,1,Neither correct,56,4,0.07142857143
+textcnn,2,Both correct,1052,1040,0.9885931559
+textcnn,2,Text only correct,193,134,0.6943005181
+textcnn,2,Image only correct,221,175,0.7918552036
+textcnn,2,Neither correct,68,7,0.1029411765
+bilstm,0,Both correct,1059,1034,0.9763928234
+bilstm,0,Text only correct,199,132,0.6633165829
+bilstm,0,Image only correct,210,155,0.7380952381
+bilstm,0,Neither correct,66,9,0.1363636364
+bilstm,1,Both correct,1052,1029,0.9781368821
+bilstm,1,Text only correct,191,152,0.7958115183
+bilstm,1,Image only correct,227,163,0.718061674
+bilstm,1,Neither correct,64,10,0.15625
+bilstm,2,Both correct,1086,1070,0.985267035
+bilstm,2,Text only correct,186,130,0.6989247312
+bilstm,2,Image only correct,187,133,0.7112299465
+bilstm,2,Neither correct,75,12,0.16

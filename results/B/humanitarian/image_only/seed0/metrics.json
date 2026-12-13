@@ -2,10 +2,12 @@
   "model": "image_only",
   "task": "humanitarian",
   "part": "B",
-  "experiment_id": "B-hum-image-s0-final-01",
+  "experiment_id": "B-hum-image-s0-final-02",
   "run_type": "final",
   "seed": 0,
   "config": {
+    "loss": "ce",
+    "class_weights": null,
     "lr": 0.001,
     "dropout": 0.5,
     "image_feature_dim": 512,
@@ -16,48 +18,97 @@
     "patience": 3,
     "optimizer": "Adam"
   },
-  "device": "cpu",
+  "device": "cuda",
   "trainable_params": 132613,
-  "selected_epoch": 1,
-  "epochs_run": 4,
+  "selected_epoch": 8,
+  "epochs_run": 11,
   "early_stopped": true,
-  "train_time_s": 0.2889312499992229,
-  "val_macro_f1": 0.5654688429268581,
+  "train_time_s": 2.5279300000001967,
+  "val_macro_f1": 0.5904004358836801,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 0.8028303758404514,
-      "dev_loss": 0.6795983910560608,
-      "dev_macro_f1": 0.5654688429268581,
-      "dev_accuracy": 0.7424849699398798
+      "train_loss": 0.8030365886269463,
+      "dev_loss": 0.6735737323760986,
+      "dev_macro_f1": 0.567710082144428,
+      "dev_accuracy": 0.7444889779559118
     },
     {
       "epoch": 2,
-      "train_loss": 0.6299023083172474,
-      "dev_loss": 0.6730726361274719,
-      "dev_macro_f1": 0.5514658447149657,
-      "dev_accuracy": 0.7394789579158316
+      "train_loss": 0.6285963100115147,
+      "dev_loss": 0.6735459566116333,
+      "dev_macro_f1": 0.5475935500441089,
+      "dev_accuracy": 0.7444889779559118
     },
     {
       "epoch": 3,
-      "train_loss": 0.5988152527046328,
-      "dev_loss": 0.638424813747406,
-      "dev_macro_f1": 0.5645818798990797,
-      "dev_accuracy": 0.750501002004008
+      "train_loss": 0.6057379227271471,
+      "dev_loss": 0.6409909129142761,
+      "dev_macro_f1": 0.5845013117965884,
+      "dev_accuracy": 0.7555110220440882
     },
     {
       "epoch": 4,
-      "train_loss": 0.5727082991421009,
-      "dev_loss": 0.6701391935348511,
-      "dev_macro_f1": 0.560219225521171,
-      "dev_accuracy": 0.7464929859719439
+      "train_loss": 0.5775199138841869,
+      "dev_loss": 0.6672806143760681,
+      "dev_macro_f1": 0.5448407002382256,
+      "dev_accuracy": 0.7394789579158316
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5600852111255348,
+      "dev_loss": 0.653253972530365,
+      "dev_macro_f1": 0.5787098060154705,
+      "dev_accuracy": 0.750501002004008
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5407872457851431,
+      "dev_loss": 0.6476609110832214,
+      "dev_macro_f1": 0.5879518385707392,
+      "dev_accuracy": 0.7645290581162325
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5281194474838778,
+      "dev_loss": 0.6632324457168579,
+      "dev_macro_f1": 0.5770580121367406,
+      "dev_accuracy": 0.7565130260521042
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5140273158471645,
+      "dev_loss": 0.6326650381088257,
+      "dev_macro_f1": 0.5904004358836801,
+      "dev_accuracy": 0.7665330661322646
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5057131685912511,
+      "dev_loss": 0.6632564663887024,
+      "dev_macro_f1": 0.5550987126603979,
+      "dev_accuracy": 0.7565130260521042
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.4973937637989637,
+      "dev_loss": 0.6752365827560425,
+      "dev_macro_f1": 0.5816300779579618,
+      "dev_accuracy": 0.7625250501002004
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.4704698439696004,
+      "dev_loss": 0.662159264087677,
+      "dev_macro_f1": 0.5840879492245061,
+      "dev_accuracy": 0.750501002004008
     }
   ],
   "dev": {
     "n": 998,
-    "accuracy": 0.7424849699398798,
-    "macro_f1": 0.5654688429268581,
-    "weighted_f1": 0.7366117433564955,
+    "accuracy": 0.7665330661322646,
+    "macro_f1": 0.5904004358836801,
+    "weighted_f1": 0.762018132048382,
     "per_class": {
       "affected_individuals": {
         "precision": 0.0,
@@ -67,32 +118,32 @@
         "correct": 0
       },
       "infrastructure_and_utility_damage": {
-        "precision": 0.6263736263736264,
-        "recall": 0.7125,
-        "f1": 0.6666666666666666,
+        "precision": 0.6704545454545454,
+        "recall": 0.7375,
+        "f1": 0.7023809523809523,
         "support": 80,
-        "correct": 57
+        "correct": 59
       },
       "rescue_volunteering_or_donation_effort": {
-        "precision": 0.7256637168141593,
-        "recall": 0.5503355704697986,
-        "f1": 0.6259541984732825,
+        "precision": 0.7185185185185186,
+        "recall": 0.6510067114093959,
+        "f1": 0.6830985915492958,
         "support": 149,
-        "correct": 82
+        "correct": 97
       },
       "other_relevant_information": {
-        "precision": 0.7564102564102564,
-        "recall": 0.7405857740585774,
-        "f1": 0.7484143763213531,
+        "precision": 0.7847533632286996,
+        "recall": 0.7322175732217573,
+        "f1": 0.7575757575757576,
         "support": 239,
-        "correct": 177
+        "correct": 175
       },
       "not_humanitarian": {
-        "precision": 0.7589285714285714,
-        "recall": 0.8157389635316699,
-        "f1": 0.786308973172988,
+        "precision": 0.7862318840579711,
+        "recall": 0.8330134357005758,
+        "f1": 0.8089468779123952,
         "support": 521,
-        "correct": 425
+        "correct": 434
       }
     },
     "labels": [
@@ -105,46 +156,46 @@
     "confusion_matrix": [
       [
         0,
+        1,
+        6,
         0,
-        4,
-        0,
-        5
+        2
       ],
       [
         0,
-        57,
+        59,
         4,
         2,
-        17
+        15
       ],
       [
         0,
-        8,
-        82,
-        3,
-        56
+        7,
+        97,
+        1,
+        44
       ],
       [
         0,
-        3,
+        5,
         2,
-        177,
+        175,
         57
       ],
       [
         0,
-        23,
-        21,
-        52,
-        425
+        16,
+        26,
+        45,
+        434
       ]
     ]
   },
   "test": {
     "n": 955,
-    "accuracy": 0.7717277486910995,
-    "macro_f1": 0.5832886628492588,
-    "weighted_f1": 0.7624175131287277,
+    "accuracy": 0.7769633507853403,
+    "macro_f1": 0.5905917345707176,
+    "weighted_f1": 0.771516531086789,
     "per_class": {
       "affected_individuals": {
         "precision": 0.0,
@@ -154,32 +205,32 @@
         "correct": 0
       },
       "infrastructure_and_utility_damage": {
-        "precision": 0.6914893617021277,
-        "recall": 0.8024691358024691,
-        "f1": 0.7428571428571429,
+        "precision": 0.75,
+        "recall": 0.7407407407407407,
+        "f1": 0.7453416149068323,
         "support": 81,
-        "correct": 65
+        "correct": 60
       },
       "rescue_volunteering_or_donation_effort": {
-        "precision": 0.7375,
-        "recall": 0.46825396825396826,
-        "f1": 0.5728155339805825,
+        "precision": 0.6086956521739131,
+        "recall": 0.5555555555555556,
+        "f1": 0.5809128630705395,
         "support": 126,
-        "correct": 59
+        "correct": 70
       },
       "other_relevant_information": {
-        "precision": 0.7947598253275109,
+        "precision": 0.8387096774193549,
         "recall": 0.774468085106383,
-        "f1": 0.7844827586206896,
+        "f1": 0.8053097345132744,
         "support": 235,
         "correct": 182
       },
       "not_humanitarian": {
-        "precision": 0.7807971014492754,
-        "recall": 0.8551587301587301,
-        "f1": 0.8162878787878788,
+        "precision": 0.7918968692449355,
+        "recall": 0.8531746031746031,
+        "f1": 0.8213944603629417,
         "support": 504,
-        "correct": 431
+        "correct": 430
       }
     },
     "labels": [
@@ -193,37 +244,37 @@
       [
         0,
         0,
-        4,
-        0,
-        5
-      ],
-      [
-        0,
-        65,
-        3,
-        2,
-        11
-      ],
-      [
-        0,
-        4,
-        59,
         6,
-        57
+        0,
+        3
       ],
       [
         0,
+        60,
         4,
         1,
+        16
+      ],
+      [
+        0,
+        5,
+        70,
+        5,
+        46
+      ],
+      [
+        0,
+        3,
+        2,
         182,
         48
       ],
       [
         0,
-        21,
-        13,
-        39,
-        431
+        12,
+        33,
+        29,
+        430
       ]
     ]
   }

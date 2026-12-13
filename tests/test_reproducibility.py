@@ -33,6 +33,16 @@ class ReproducibilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             reproduce.make_plan(suffix="test")
 
+    def test_c1_selected_rate_updates_only_dropout_variants(self):
+        original = reproduce.make_plan()
+        revised = reproduce.make_plan(c1_p=0.7)
+        self.assertEqual([r["experiment_id"] for r in original], [r["experiment_id"] for r in revised])
+        changed = [r for before, r in zip(original, revised) if before != r]
+        self.assertEqual(len(changed), 6)
+        for run in changed:
+            argv = run["argv"]
+            self.assertEqual(argv[argv.index("--modality-dropout") + 1], "0.7")
+
     def test_all_commands_parse_without_execution(self):
         for run in reproduce.make_plan():
             module = importlib.import_module(run["argv"][2])

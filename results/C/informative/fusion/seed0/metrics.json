@@ -2,7 +2,7 @@
   "model": "fusion",
   "task": "informative",
   "part": "C",
-  "experiment_id": "C-inf-fusion-s0-final-01",
+  "experiment_id": "C-inf-fusion-s0-final-02",
   "seed": 0,
   "run_type": "final",
   "device": "cuda",
@@ -32,7 +32,7 @@
   "selected_epoch": 3,
   "epochs_run": 6,
   "early_stopped": true,
-  "train_time_s": 6.827174500000183,
+  "train_time_s": 6.595239100000072,
   "val_macro_f1": 0.8179234035855696,
   "history": [
     {
