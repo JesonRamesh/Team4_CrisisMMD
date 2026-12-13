@@ -52,7 +52,7 @@ The Part A and Part B sections below still use first-round numbers; section 6 (e
 ## 4. Part B: five classes and imbalance (Ashraya, then Ted, 120 s)
 
 **Ashraya:**
-> Part B is much harder because the classes are very imbalanced. The affected_individuals class has only nine test examples. With ordinary cross-entropy, our models almost never predict it: TextCNN fusion gets on average one of the nine right.
+> Part B is much harder because the classes are very imbalanced. The affected_individuals class has only nine test examples. With ordinary cross-entropy, our models almost never predict it: TextCNN fusion gets none of the nine right, in any seed.
 >
 > Our intervention is class-weighted cross-entropy. The weights are n over C times n_c, computed from training labels only, so affected_individuals gets a weight of about 17 and not_humanitarian about 0.38. Everything else stays fixed: same architecture, same budget, same seeds.
 
@@ -61,9 +61,9 @@ The Part A and Part B sections below still use first-round numbers; section 6 (e
 >
 > There is a trade-off. Accuracy and weighted-F1 barely move or fall slightly, because the common classes lose a little. On the rare class, weighted fusion gets 3.7 of 9 right on average instead of 1. Image-only weighted gets 6.7 of 9, but at the cost of accuracy on the common classes. With only nine examples, one prediction changes recall by 11 points, so we report counts, not just F1.
 >
-> One error shows the risk. A tweet about getting food to citizens in Puerto Rico shows a military vehicle loaded with boxes. Text-only and image-only both correctly say rescue and donation, but weighted fusion says not_humanitarian. Even when both branches agree, the fused decision can fail.
+> One error shows the risk. A Florida university tweets that it is not a drop-off site for donations, with a campus photo under its mascot logo. Text-only and image-only both correctly say not humanitarian, but weighted fusion says rescue and donation with 92% confidence. Even when both branches agree, the fused decision can fail.
 
-**Visual:** `02_part_b_weighting.png`; `03_part_b_rare_class.png`; the Humvee image with the four predictions.
+**Visual:** `02_part_b_weighting.png`; `03_part_b_rare_class.png`; the FIU image (`909417096026759168_0`) with the four predictions.
 
 ## 5. Part C1: missing modalities (Eric, 105 s)
 
