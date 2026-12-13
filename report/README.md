@@ -66,7 +66,7 @@ Measured on 2026-12-13 with a local LuaLaTeX build, references and appendix incl
 
 | Section | New text to write | Floats in the section |
 |---|---:|---|
-| Abstract | ~170 words | |
+| Abstract | written (200 words) | |
 | Introduction | written | |
 | Setup | ~300 words (450 in total with the existing text) | none |
 | Part A (with six cases) | written (590 words) | results, confusion, published, six-case tables |
@@ -76,7 +76,7 @@ Measured on 2026-12-13 with a local LuaLaTeX build, references and appendix incl
 | Reproducibility | ~220 words | none |
 | Limitations and conclusion | ~220 words | none |
 | Contributions, AI use, licences | ~235 words | none |
-| **Total new text still to write** | **~2,250 words** (ceiling ~2,550) | |
+| **Total new text still to write** | **~2,080 words** (ceiling ~2,380) | |
 
 To fit, five figures outside the environmental section were cut (`figures/report/01` to `05`;
 their numbers are all in tables, and they can still be used in the video), the split-size
