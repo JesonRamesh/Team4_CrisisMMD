@@ -1,0 +1,156 @@
+%% Team 4 CrisisMMD coursework report.
+%% ACM acmart template, single-column acmsmall format, laid out as in the official sample
+%% samples/acmsmall.tex from acmart v2.22 (acmart.cls and ACM-Reference-Format.bst are
+%% copied into this folder from that release). Limit: 15 pages. Build notes in README.md.
+%%
+%% ACM template rules this file follows:
+%% - Do not modify margins, typeface sizes, line spacing or list definitions, and do not
+%%   use \vspace. If the report runs long, cut text.
+%% - Do not load font packages (lmodern, times, ...). acmart already loads booktabs,
+%%   graphicx, xcolor, natbib, amsmath and hyperref.
+%% - Abstract, CCS concepts and keywords come before \maketitle.
+%% - Each author is defined separately; no line breaks in the title.
+%% - Table captions above the table, figure captions below; every figure has alt text.
+%% - Sections up to \subsubsection stay numbered; no bold text used as a heading.
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The tagged file should start with the metadata commands (as in the ACM sample).
+%% Needs a recent TeX distribution: on Overleaf use TeX Live 2025 and LuaLaTeX.
+\DocumentMetadata{
+ pdfversion=2.0,pdfstandard=ua-2,
+ testphase=latest,
+ tagging=on,
+ tagging-setup={math/setup=mathml-SE},
+ lang = en
+ }
+%%
+%% acmsmall is ACM's single-column format. nonacm: this is coursework, not an ACM
+%% publication, so no ACM rights block, journal footer or reference strip is printed.
+\documentclass[acmsmall,nonacm]{acmart}
+
+%% Rights management: none for coursework (the ACM sample has placeholder values here).
+\setcopyright{none}
+\settopmatter{printacmref=false}
+
+\graphicspath{{../figures/}{../figures/report/}}
+
+%% Tables. Numeric tables use natural-width columns (l, r), which never wrap and are
+%% kept narrow by make_tables.py. Tables with free text use tabularx at
+%% \linewidth, where column Y is a ragged-right text column that takes the space left.
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+%% Writing aids. Change \showtodostrue to \showtodosfalse before submission; search the
+%% sources for \todo and \pending first so nothing is left unwritten.
+%% \todo{...}    work still to do (red, hidden when \showtodosfalse).
+%% \pending{...} a number to recheck after the one-device rerun is merged (blue while
+%%               drafting, plain text when \showtodosfalse).
+\newif\ifshowtodos
+\showtodostrue
+\DeclareRobustCommand{\todo}[1]{\ifshowtodos\textcolor{red}{[TODO: #1]}\fi}
+\DeclareRobustCommand{\pending}[1]{\ifshowtodos\textcolor{blue}{#1}\else#1\fi}
+%% Class names and file paths in typewriter type that may break at "_" and "/", so long
+%% names such as rescue_volunteering_or_donation_effort never run into the margin.
+\DeclareRobustCommand{\cls}[1]{\nolinkurl{#1}}
+\DeclareRobustCommand{\file}[1]{\nolinkurl{#1}}
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+%% The optional argument is the short title used in the page headers.
+\title[Multimodal Classification of Disaster Tweets]{Multimodal Classification of Disaster Tweets on CrisisMMD: Text, Image and Fusion Models, Class Imbalance and Missing Modalities}
+
+%% One \author per member (ACM rule); the four share one affiliation, which follows the
+%% last author. TODO: full names and emails; confirm on Moodle whether the report is
+%% named or anonymised.
+\author{Jeson [Surname]}
+\email{[email]}
+\author{Ashraya [Surname]}
+\email{[email]}
+\author{Ted [Surname]}
+\email{[email]}
+\author{Eric [Full Name]}
+\email{[email]}
+\affiliation{%
+  \institution{University College London}
+  \city{London}
+  \country{United Kingdom}
+}
+
+%% Short author list for the page headers.
+\renewcommand{\shortauthors}{Team 4}
+
+%% The abstract is a short summary of the work to be presented in the article.
+\input{sections/00_abstract}
+
+%% CCS concepts are required for articles over two pages. Generated from the 2012 ACM CCS;
+%% check or regenerate them at https://dl.acm.org/ccs/ccs.cfm.
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10010147.10010257.10010293.10010294</concept_id>
+  <concept_desc>Computing methodologies~Neural networks</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010178.10010179</concept_id>
+  <concept_desc>Computing methodologies~Natural language processing</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010178.10010224</concept_id>
+  <concept_desc>Computing methodologies~Computer vision</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Neural networks}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+\ccsdesc[300]{Computing methodologies~Computer vision}
+
+%% Keywords, separated by commas.
+\keywords{multimodal learning, crisis informatics, CrisisMMD, class imbalance, missing modalities, Green AI}
+
+%% The ACM sample's \received dates are for journal articles and are left out here.
+
+%% This command processes the author and affiliation and title information and builds
+%% the first part of the formatted document.
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_setup}
+\input{sections/03_part_a}
+\input{sections/04_part_b}
+\input{sections/05_part_c}
+\input{sections/06_environment}
+\input{sections/07_reproducibility}
+\input{sections/08_conclusion}
+\input{sections/09_statements}
+
+%% Acknowledgments go in the acks environment, before the references (ACM sample).
+\begin{acks}
+\todo{Optional: thanks to the module staff, or remove this environment.}
+\end{acks}
+
+%% The next two lines define the bibliography style and the bibliography file.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+%% Appendices come after the references and are lettered. Check on Moodle whether they
+%% count toward the 15-page limit.
+\appendix
+\input{sections/appendix}
+
+\end{document}

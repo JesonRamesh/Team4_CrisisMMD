@@ -1,0 +1,33 @@
+% Owner: TODO (suggested: Eric, who built and ran C1; Ashraya for masks).
+\section{Part C1: Missing Modalities}
+\label{sec:part-c}
+
+\subsection{Hypothesis}
+\todo{State it before the results: training fusion with modality dropout makes it more robust to missing inputs without a meaningful loss on complete inputs~\cite{neverova2016moddrop}.}
+
+\subsection{Design and controls}
+\todo{Baseline: simple fusion (Part A, TextCNN) with availability indicators, trained on complete inputs. Proposed: identical model trained with modality dropout (each training example loses its image or its text with probability $p$, never both). Ablation: the proposed model without the two indicators. All variants zero the missing encoder output.}
+\todo{Masks: seeded and committed (SHA-256 in the README), stratified by label, identical for every model and seed; nested, so the 25\% set is a subset of the 50\% set. Conditions: complete, image 25/50\%, text 25/50\%.}
+\todo{Tuning: $p\in\{0.15, 0.30, 0.50\}$ on seed 0, scored by mean validation macro-F1 over the five conditions; $p=0.50$ selected. Checkpoints selected the same way, with patience 3. Test conditions used only for final evaluation. Acknowledge that $0.50$ is the edge of the grid and that only one seed was searched.}
+
+\subsection{Results}
+
+\begin{table}[tbp]
+\centering
+\caption{C1 test macro-F1 by condition (Part A test set, 1,534 examples), mean $\pm$ SD over seeds 0/1/2. Baseline: simple fusion with availability indicators; Dropout: the same model trained with modality dropout ($p=0.5$); Ablation: dropout without the indicators. All models share identical fixed masks. Best per condition in bold; most differences are within one SD (bootstrap intervals in Section~\ref{sec:part-c}).}
+\label{tab:part-c}
+\input{tables/part_c}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth, alt={Line plot of test macro-F1 across five conditions (complete, 25 and 50 percent images missing, 25 and 50 percent text missing) for the baseline, dropout and ablation models; scores fall as more input is missing.}]{05_c1_robustness.pdf}
+\caption{C1 test macro-F1 under each missing-modality condition (mean $\pm$ SD). \todo{caption}}
+\label{fig:part-c}
+\end{figure}
+
+\todo{Table~\ref{tab:part-c}, Fig.~\ref{fig:part-c}: dropout gains about 1 point at 50\% image missing, loses about 0.4 at 50\% text missing and changes complete-input F1 by $-0.2$. So the hypothesis is partly supported: robustness improves where images are missing, at no meaningful cost on complete inputs.}
+
+\subsection{Ablation and interpretation}
+\todo{Removing the indicators does not hurt (mean 0.831 vs.\ 0.829). One explanation to test, not assert: because the missing representation is zeroed, the classifier can already detect missingness from the zero vector, so the indicators add little information. In the baseline the indicators are always 1 during training, so it cannot learn to use them.}
+\todo{Limitations: three seeds, one mask per condition, one-seed $p$ search at the grid edge. Differences are descriptive, not statistically established. The brief credits a well-justified experiment even when the change does not win.}

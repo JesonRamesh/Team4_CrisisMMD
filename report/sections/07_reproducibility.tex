@@ -1,0 +1,6 @@
+% Owner: TODO (suggested: Ted, who built the reproducibility tooling).
+\section{Reproducibility}
+\label{sec:repro}
+\todo{Point to the README and docs/reproducibility.md: environment (Python version, requirements-lock.txt), data preparation, the exact CPU command for every run (scripts/reproduce.py), seeds and configurations, hardware, and where the 18 selected checkpoints can be downloaded (with SHA-256 in configs/checkpoints.json).}
+\todo{State exactly which verification level was reached: saved-artefact audit (55 final records, 182 prediction files); checkpoint file and strict-restoration checks; whether any checkpoint inference or clean CPU retraining was run. Do not claim more than was done.}
+\todo{Note that identical seeds do not give bitwise-identical results across operating systems, PyTorch versions or CPU/GPU backends.}

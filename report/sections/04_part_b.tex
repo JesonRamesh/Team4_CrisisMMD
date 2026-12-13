@@ -1,0 +1,50 @@
+% Owner: TODO.
+\section{Part B: Five-Class Humanitarian Categories}
+\label{sec:part-b}
+
+\begin{table}[tbp]
+\centering
+\caption{Part B test results (955 examples), mean $\pm$ SD over seeds 0/1/2. Weighted CE uses balanced weights $n/(C\,n_c)$ computed from training labels only. Accuracy and W-F1 (weighted-F1) are means; all SDs are in \file{results/B/humanitarian/summary.csv}. ``Affected/9'' is the number of the nine \cls{affected_individuals} test examples classified correctly. Architecture and budget are fixed within each pair.}
+\label{tab:part-b}
+\input{tables/part_b}
+\end{table}
+
+\subsection{Imbalance intervention}
+\todo{Describe the training class distribution and the five weights (\cls{affected_individuals} 17.26, infrastructure 2.00, rescue 1.34, other 0.96, not humanitarian 0.38). Explain why the weights come from training labels only.}
+
+\subsection{Results}
+\todo{Table~\ref{tab:part-b} and Fig.~\ref{fig:part-b-weighting}: weighting raises macro-F1 for every architecture; the best model is weighted TextCNN fusion. Accuracy and weighted-F1 change little or fall slightly: the common/rare-class trade-off.}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth, alt={Bar chart of the change in test macro-F1, accuracy and per-class F1 when switching from ordinary to weighted cross-entropy for each of the five Part B architectures.}]{02_part_b_weighting.pdf}
+\caption{Effect of class weighting (weighted minus CE, seed-paired). \todo{caption}}
+\label{fig:part-b-weighting}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Part B per-class test F1, mean over seeds 0/1/2 (SDs in \file{results/B/humanitarian/summary.csv}). Affected: \cls{affected_individuals}; Infra.: \cls{infrastructure_and_utility_damage}; Rescue: \cls{rescue_volunteering_or_donation_effort}; Other: \cls{other_relevant_information}; Not hum.: \cls{not_humanitarian}.}
+\label{tab:part-b-per-class}
+\input{tables/part_b_per_class}
+\end{table}
+
+\subsection{Common vs.\ rare classes}
+\todo{Use Table~\ref{tab:part-b-per-class} and Fig.~\ref{fig:part-b-rare}: report correct counts out of nine, not only F1. With nine examples, one prediction changes recall by 11 points, so state the uncertainty. Image-only weighted reaches 6.7/9 but loses accuracy on common classes.}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth, alt={Left: test class supports, with affected individuals at nine examples. Right: number of affected-individuals examples classified correctly per seed, with and without class weighting.}]{03_part_b_rare_class.pdf}
+\caption{Class supports and \cls{affected_individuals} correct out of nine per seed. \todo{caption}}
+\label{fig:part-b-rare}
+\end{figure}
+
+\subsection{Error analysis}
+\todo{At least four errors (brief requirement) from the median-validation confusion matrices (Fig.~\ref{fig:part-b-confusion}). For each: gold vs.\ predicted, what the text and image show, and a cautious explanation. Re-check the four images in \file{data_image/} before writing (WP4).}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth, alt={Two row-normalised confusion matrices for TextCNN fusion, ordinary and weighted loss; weighting moves predictions toward the rare affected-individuals class.}]{06_part_b_confusion.pdf}
+\caption{Row-normalised test confusion matrices for TextCNN fusion with ordinary and weighted CE (median-validation runs). \todo{caption}}
+\label{fig:part-b-confusion}
+\end{figure}
