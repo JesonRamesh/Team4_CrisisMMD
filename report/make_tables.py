@@ -196,7 +196,7 @@ def environment():
                         f"{1e6 * r.emissions_kgco2e_per_run:.1f} & {r.f1_per_kwh:,.0f} & {interpretation(r)} \\\\")
     write("env_model.tex", [
         r"\begin{tabularx}{\linewidth}{@{}lrrrrY@{}}", r"\toprule",
-        r"Model & Macro-F1 & Wh/run & mgCO$_2$e & F1/kWh & Interpretation \\",
+        r"Model & \thead{Macro-\\F1} & \thead{Wh/\\run} & \thead{mg\\CO$_2$e} & \thead{F1/\\kWh} & Interpretation \\",
         r"\midrule", *rows, r"\bottomrule", r"\end{tabularx}",
     ])
 

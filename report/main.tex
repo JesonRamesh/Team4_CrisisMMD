@@ -49,6 +49,8 @@
 %% \linewidth, where column Y is a ragged-right text column that takes the space left.
 \usepackage{tabularx}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+%% Two-line right-aligned column head, for narrow numeric columns.
+\newcommand{\thead}[1]{\begin{tabular}[b]{@{}r@{}}#1\end{tabular}}
 
 %% Writing aids. Change \showtodostrue to \showtodosfalse before submission; search the
 %% sources for \todo first so nothing is left unwritten.

@@ -8,7 +8,7 @@ The report uses ACM's official `acmart` template in the single-column **`acmsmal
 1. Upload the `report/` folder, including `acmart.cls` and `ACM-Reference-Format.bst`, and the repo's `figures/` folder, keeping `figures/` one level above `main.tex`. If you change that layout, change `\graphicspath` in `main.tex`.
 2. Under Menu, set **Compiler: LuaLaTeX** and **TeX Live version: 2025**. The ACM sample starts with `\DocumentMetadata` (tagged, accessible PDF), which needs a recent TeX version. If an older version fails on it, comment that block out; everything else still builds.
 
-**Local:** from `report/`, run `latexmk -lualatex main.tex`. This needs TeX Live 2025 or MacTeX.
+**Local:** from `report/`, run `latexmk -lualatex main.tex`. This needs TeX Live 2025 or later. On macOS, a small TinyTeX install in `~/Library/TinyTeX` works; add `~/Library/TinyTeX/bin/universal-darwin` to `PATH` first.
 
 ## ACM template rules we must keep
 
@@ -54,26 +54,32 @@ The report uses ACM's official `acmart` template in the single-column **`acmsmal
 
 ## Page budget (15 pages, single column)
 
-The first full render came to 20 pages, with most sections still unwritten. To fit, five
-figures outside the environmental section were cut (`figures/report/01`, `02`, `03`, `04`
-and `05`; their numbers are all in tables, and they can still be used in the video), the
-split-size table became a sentence, and the introduction was shortened. The environmental
-section is kept whole. Write each section to its budget below; at about 550 words per page,
-a budget of 1 page with no floats is about 550 words.
+Measured on 2026-12-13 with a local LuaLaTeX build, references and appendix included:
 
-| Section | Pages | Floats in the section | Text |
-|---|---:|---|---:|
-| Title, abstract, introduction | 1.5 | none | ~650 words |
-| Setup | 1 | none | ~450 words |
-| Part A (with six cases) | 1.5 | results, published, six-case tables | ~450 words |
-| Part B (with four errors) | 2 | results and per-class tables, confusion figure | ~600 words |
-| Part C1 | 1.25 | condition table | ~550 words |
-| Environmental impact | 3.75 | 3 tables, 2 figures (as written) | ~1,000 words |
-| Reproducibility, conclusion, statements | 1.25 | none | ~650 words |
-| References | 1 | | |
-| Appendix (3 environmental figures) | 1 | | |
-| **Total** | **14.25** | | |
+- The current draft is **13 pages** with the red TODO notes shown, and 11 pages with them hidden.
+- A test build that replaced every TODO with text of the word counts below, and filled the
+  six-case table, came to **15 pages**, with about 0.7 of the last page free.
+- The same test with about 500 more words in total still fit in 15 pages; with about 700
+  more it went to 16. Treat the budgets below as targets and the total of about 3,400 words
+  as the hard ceiling.
 
-If the render still runs over, cut in this order: the appendix figures (if appendices count
-toward the limit), the published-accuracy table (fold its six numbers into the Part A text),
-then text in Parts A to C. Do not add a figure without removing one.
+| Section | New text to write | Floats in the section |
+|---|---:|---|
+| Abstract | ~170 words | |
+| Introduction | written | |
+| Setup | ~300 words (450 in total with the existing text) | none |
+| Part A (with six cases) | ~430 words, plus the six table rows | results, published, six-case tables |
+| Part B (with four errors) | ~580 words | results and per-class tables, confusion figure |
+| Part C1 | ~535 words | condition table |
+| Environmental impact | written; keep as is | 3 tables, 2 figures, 3 appendix figures |
+| Reproducibility | ~220 words | none |
+| Limitations and conclusion | ~220 words | none |
+| Contributions, AI use, licences | ~235 words | none |
+| **Total new text** | **~2,900 words** (ceiling ~3,400) | |
+
+To fit, five figures outside the environmental section were cut (`figures/report/01` to `05`;
+their numbers are all in tables, and they can still be used in the video), the split-size
+table became a sentence, and the introduction was shortened. The environmental section is
+kept whole. Do not add a figure without removing one. If the render still runs over, cut in
+this order: the appendix figures (if appendices count toward the limit), the
+published-accuracy table (fold its six numbers into the Part A text), then text in Parts A to C.
