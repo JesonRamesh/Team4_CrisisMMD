@@ -1,4 +1,7 @@
 % Owner: TODO.
+% Budget: about 2 pages including two tables and the confusion figure, so about 600 words.
+% Cut for space: figures/report/02_part_b_weighting and 03_part_b_rare_class (the two Part B tables
+% carry the same numbers; use them in the video).
 \section{Part B: Five-Class Humanitarian Categories}
 \label{sec:part-b}
 
@@ -13,14 +16,7 @@
 \todo{Describe the training class distribution and the five weights (\cls{affected_individuals} 17.26, infrastructure 2.00, rescue 1.34, other 0.96, not humanitarian 0.38). Explain why the weights come from training labels only.}
 
 \subsection{Results}
-\todo{Table~\ref{tab:part-b} and Fig.~\ref{fig:part-b-weighting}: weighting raises macro-F1 significantly for image-only and both fusion models, but not for the two text-only models (TextCNN falls slightly; bootstrap in \file{results/stats/bootstrap_tests.csv}). The best model is weighted TextCNN fusion (0.740), whose accuracy also rises. Image-only loses accuracy under weighting: the common/rare-class trade-off.}
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth, alt={Bar chart of the change in test macro-F1, accuracy and per-class F1 when switching from ordinary to weighted cross-entropy for each of the five Part B architectures.}]{02_part_b_weighting.pdf}
-\caption{Effect of class weighting (weighted minus CE, seed-paired). \todo{caption}}
-\label{fig:part-b-weighting}
-\end{figure}
+\todo{Table~\ref{tab:part-b}: weighting raises macro-F1 significantly for image-only and both fusion models, but not for the two text-only models (TextCNN falls slightly; bootstrap in \file{results/stats/bootstrap_tests.csv}). The best model is weighted TextCNN fusion (0.740), whose accuracy also rises. Image-only loses accuracy under weighting: the common/rare-class trade-off.}
 
 \begin{table}[tbp]
 \centering
@@ -30,17 +26,10 @@
 \end{table}
 
 \subsection{Common vs.\ rare classes}
-\todo{Use Table~\ref{tab:part-b-per-class} and Fig.~\ref{fig:part-b-rare}: report correct counts out of nine, not only F1. With nine examples, one prediction changes recall by 11 points, so state the uncertainty. Image-only weighted reaches 7.7/9 but loses accuracy on common classes.}
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth, alt={Left: test class supports, with affected individuals at nine examples. Right: number of affected-individuals examples classified correctly per seed, with and without class weighting.}]{03_part_b_rare_class.pdf}
-\caption{Class supports and \cls{affected_individuals} correct out of nine per seed. \todo{caption}}
-\label{fig:part-b-rare}
-\end{figure}
+\todo{Use Table~\ref{tab:part-b-per-class} and the Affected/9 column of Table~\ref{tab:part-b}: report correct counts out of nine, not only F1. With nine examples, one prediction changes recall by 11 points, so state the uncertainty. Image-only weighted reaches 7.7/9 but loses accuracy on common classes.}
 
 \subsection{Error analysis}
-\todo{At least four errors (brief requirement) from the median-validation confusion matrices (Fig.~\ref{fig:part-b-confusion}). For each: gold vs.\ predicted, what the text and image show, and a cautious explanation. Use the four cases rechecked against the one-device rerun in \file{docs/report_notes.md} (cases 3 and 4 were replaced; a second check of their images is still pending).}
+\todo{At least four errors (brief requirement) from the median-validation confusion matrices (Fig.~\ref{fig:part-b-confusion}). For each, in two or three sentences: gold vs.\ predicted, what the text and image show, and a cautious explanation. Use the four cases rechecked against the one-device rerun in \file{docs/report_notes.md} (cases 3 and 4 were replaced; a second check of their images is still pending).}
 
 \begin{figure}[tbp]
 \centering

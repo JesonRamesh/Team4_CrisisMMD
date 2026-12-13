@@ -52,15 +52,28 @@ The report uses ACM's official `acmart` template in the single-column **`acmsmal
 | `07_reproducibility.tex` | Reproducibility | Ted |
 | `09_statements.tex` | Contributions, AI use, licences | Everyone |
 
-## Rough page budget (15 pages, single column)
+## Page budget (15 pages, single column)
 
-| Section | Pages (single column) |
-|---|---:|
-| Title, abstract, introduction | 1.5 |
-| Setup | 1.5 |
-| Part A (with six cases) | 2.5 |
-| Part B (with four errors) | 2.5 |
-| Part C1 | 2 |
-| Environmental impact (500–800 words plus tables and figures) | 2.5 |
-| Reproducibility, conclusion, statements | 1 |
-| References | 1 |
+The first full render came to 20 pages, with most sections still unwritten. To fit, five
+figures outside the environmental section were cut (`figures/report/01`, `02`, `03`, `04`
+and `05`; their numbers are all in tables, and they can still be used in the video), the
+split-size table became a sentence, and the introduction was shortened. The environmental
+section is kept whole. Write each section to its budget below; at about 550 words per page,
+a budget of 1 page with no floats is about 550 words.
+
+| Section | Pages | Floats in the section | Text |
+|---|---:|---|---:|
+| Title, abstract, introduction | 1.5 | none | ~650 words |
+| Setup | 1 | none | ~450 words |
+| Part A (with six cases) | 1.5 | results, published, six-case tables | ~450 words |
+| Part B (with four errors) | 2 | results and per-class tables, confusion figure | ~600 words |
+| Part C1 | 1.25 | condition table | ~550 words |
+| Environmental impact | 3.75 | 3 tables, 2 figures (as written) | ~1,000 words |
+| Reproducibility, conclusion, statements | 1.25 | none | ~650 words |
+| References | 1 | | |
+| Appendix (3 environmental figures) | 1 | | |
+| **Total** | **14.25** | | |
+
+If the render still runs over, cut in this order: the appendix figures (if appendices count
+toward the limit), the published-accuracy table (fold its six numbers into the Part A text),
+then text in Parts A to C. Do not add a figure without removing one.

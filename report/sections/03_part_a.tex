@@ -1,4 +1,7 @@
 % Owner: TODO (suggested: Jeson image-only, Ashraya text/baseline, Ted fusion).
+% Budget: about 1.5 pages including three tables, so about 450 words of text.
+% Cut for space: figures/report/01_part_a_comparison and 04_part_a_complementarity
+% (the results table and the six cases carry the same evidence; use them in the video).
 \section{Part A: Binary Informativeness}
 \label{sec:part-a}
 
@@ -10,14 +13,7 @@
 \end{table}
 
 \subsection{Model comparison}
-\todo{Read Table~\ref{tab:part-a} and Fig.~\ref{fig:part-a}: majority baseline vs.\ unimodal vs.\ fusion. Fusion gains about 5 macro-F1 points over the best unimodal model. Image-only beats both text models with roughly 10\% of their parameters.}
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth, alt={Dot plot of test macro-F1 and accuracy for the six Part A models; fusion models score highest, the majority baseline lowest, and published accuracies are shown as hollow diamonds.}]{01_part_a_comparison.pdf}
-\caption{Part A test macro-F1 and accuracy (mean $\pm$ SD, seeds 0/1/2). \todo{Shorten the caption from results/report/captions.md.}}
-\label{fig:part-a}
-\end{figure}
+\todo{Read Table~\ref{tab:part-a}: majority baseline vs.\ unimodal vs.\ fusion. Give the median-validation fusion confusion matrix (brief requirement) as four counts in one sentence, not a figure. Fusion gains about 5 macro-F1 points over the best unimodal model. Image-only beats both text models with roughly 10\% of their parameters.}
 
 \subsection{Encoder swap: TextCNN vs.\ BiLSTM}
 \todo{Fusion (TextCNN) vs.\ Fusion (BiLSTM): the difference is within one SD, but BiLSTM costs more parameters and time. Discuss the precision/recall trade-off (BiLSTM fusion has higher precision and lower recall).}
@@ -33,7 +29,7 @@
 \end{table}
 
 \subsection{Where fusion helps and fails}
-\todo{Six examples (brief requirement), drawn from \file{results/A/informative/fusion_error_analysis.md}: three where fusion corrects a unimodal error and three where it fails. Use Table~\ref{tab:part-a-cases}. Support with the complementarity grid (Fig.~\ref{fig:complementarity}).}
+\todo{Six examples (brief requirement), drawn from \file{results/A/informative/fusion_error_analysis.md}: three where fusion corrects a unimodal error and three where it fails. Use Table~\ref{tab:part-a-cases}; keep each discussion to two sentences.}
 
 \begin{table}[tbp]
 \centering
@@ -55,10 +51,3 @@
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth, alt={Grid of fusion accuracy for test examples grouped by whether text-only and image-only were correct; fusion is most accurate when both are correct and recovers part of the cases where only one is correct.}]{04_part_a_complementarity.pdf}
-\caption{Fusion accuracy conditioned on text-only and image-only correctness (Part A test, mean over seeds). \todo{caption}}
-\label{fig:complementarity}
-\end{figure}
