@@ -1,75 +1,82 @@
-% Owner: Jeson. Required title and six subsections (guidance Section 7). 500-800 words excluding tables.
-% Numbers: python -m src.env_report --ci-range 150 300; docs/report_notes.md "Environmental impact".
+% Owner: Ashraya. Content from docs/environmental_impact.md (commit f07e4c1), with the six
+% subsections required by the guidance (Section 7). About 800 words excluding tables.
+% Numbers: python -m src.env_report --ci-range 150 300, then python report/make_tables.py.
+% Figures for energy by stage, scaling and power by hardware are in the appendix.
 \section{Environmental Impact of Model Development}
 \label{sec:environment}
 
 \subsection{Boundary and method}
-\todo{Included: every model-development, final, Part C and artefact-production run (70 logged runs), from the first debug run to the final results, plus the ResNet18 feature cache because the group generated it. Excluded: dataset download, embodied carbon, monitors and lighting, report writing, plotting and audit scripts that train no model. Evaluation runs inside each final run, so it is included in final training.}
-\todo{Method: CodeCarbon~\cite{codecarbon} 3.3.2 in process mode around each run; 1\,s sampling for C1 runs; fallback engineering estimate otherwise; the method for each run is recorded in \file{env_tracker_meta.jsonl}. Carbon intensity: 207.05\,gCO$_2$e/kWh (UK annual average~\cite{desnz2024}), with sensitivity range 150--300. Operational emissions only~\cite{lacoste2019quantifying,strubell2019energy}.}
+The boundary covers all 140 logged runs for Parts A, B and C1 and the ResNet18 feature cache. It includes both rounds of final runs: a first round spread over five machines, and the one-device replication on an RTX 4060 laptop GPU that produced the reported results. Every run used the full splits except the 128-image debug run of the feature cache. We exclude the dataset download, embodied carbon, and work on the report and video. Seven analysis scripts that train no model were measured once (0.50\,Wh, 1\% of the total) and are reported separately in \file{results/env/unlogged_analysis.csv}.
+
+CodeCarbon~\cite{codecarbon} 3.3.2 tracks each run separately in process mode. All values are measured. This includes the 57 runs logged before the metadata file was added: their values do not match the fallback formula, so they are CodeCarbon readings and not estimates. Emissions are $C = E \times I$ with $I = 207.05$\,gCO$_2$e/kWh, the UK annual average~\cite{desnz2024}. Because this average is not specific to the time of each run, we also report a range of 150--300\,gCO$_2$e/kWh. We report operational emissions only~\cite{lacoste2019quantifying,strubell2019energy}.
 
 \subsection{Computational activity}
-\todo{70 runs: 56 final, 11 debug, 3 exploratory, 0 failed; 539 epochs; 843\,s total runtime. Five machines (Fig.~\ref{fig:env-power}). Explain the rerun A-inf-textcnn-s0-dbg-02.}
+The ledger holds 140 runs, none of which failed. The 111 final runs are 55 superseded first-round runs, their 55 one-device replications and the feature cache. The 18 exploratory runs are the C1 dropout-rate search (12) and the C1 indicator probes (6). The 11 debug runs are nine Part A and B pipeline checks, one C1 check and one feature-cache check. Together they completed 1,082 epochs in 1,356\,s of runtime, and 128 runs stopped early. Each \file{-final-02} run repeats a \file{-final-01} run on one device, to remove hardware as a confound. \file{A-inf-textcnn-s0-dbg-02} was a planned determinism check. The reason for every rerun is recorded in \file{results/env/runs.csv}.
 
-\subsection{Energy and emissions}
+\subsection{Energy and emissions results}
 
 \begin{table}[tbp]
 \centering
-\caption{Computational impact by workflow stage (guidance Table~1): runtime in seconds, energy in Wh, operational emissions in gCO$_2$e. Measured total at 207.05\,gCO$_2$e/kWh. Evaluation is included in the final-training rows.}
+\caption{Computational impact by workflow stage (guidance Table~1), all 140 runs. Energy in Wh; emissions at 207.05\,gCO$_2$e/kWh. Superseded is the energy (Wh) of first-round runs that the one-device rerun replaced. Evaluation counts the six indicator-probe runs; evaluation inside a training run is counted with that run. Artefact production is the ResNet18 feature cache, computed on a CPU.}
 \label{tab:env-stage}
 \input{tables/env_stage}
 \end{table}
 
-\todo{Table~\ref{tab:env-stage}, Fig.~\ref{fig:env-stage}: total 32.46\,Wh, 6.72\,gCO$_2$e; final training is the largest contributor (60.6\%). The four outlier readings (implied power 446--3,009\,W) are kept in the total; adjusting them gives 21.5--32.5\,Wh and 3.2--9.7\,gCO$_2$e over 150--300\,gCO$_2$e/kWh.}
+The study used 48.62\,Wh and emitted 10.07\,gCO$_2$e (Table~\ref{tab:env-stage}; Fig.~\ref{fig:env-stage} in the appendix). Final training is the largest stage at 60.9\%, and two thirds of it is the superseded first round. That round cost 22.77\,Wh across all stages, 47\% of the total. It is the largest avoidable item: the planned study alone needed 25.85\,Wh.
 
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=0.8\linewidth, alt={Bar chart of energy by workflow stage; final training is the largest share, followed by development, Part C and the feature cache.}]{env_energy_by_stage.png}
-\caption{Energy by workflow stage. \todo{caption}}
-\label{fig:env-stage}
-\end{figure}
+The total carries three sources of uncertainty. First, four early Part B runs imply a power draw of 446--3,009\,W, which a laptop cannot reach (Fig.~\ref{fig:env-power} in the appendix). The likely cause is 15\,s sampling on runs that lasted 5--11\,s. These runs total 12.0\,Wh, and we keep them unedited. Replacing them with the median power of the same model and hardware gives 37.7--48.6\,Wh. Second, the carbon-intensity range turns this into 5.7--14.6\,gCO$_2$e. Third, the same models rerun on the same GPU differed by only 1--7\% in energy, so repeat measurements are stable.
 
 \subsection{Relationship with model performance}
 
 \begin{table}[tbp]
 \centering
-\caption{Model performance and environmental cost (guidance Table~2). Macro-F1 is mean test macro-F1 (Part C: mean over five conditions). Wh/run is mean energy per final run; gCO$_2$e is the total over all seeds; (w) marks weighted cross-entropy. All learned models use three seeds; the majority baseline is one deterministic run. ``Dominated'' means another model in the same part reaches higher macro-F1 for less energy per run; $^\dagger$ marks a dominating model trained on different hardware, so that comparison mixes model and machine. Outlier runs have an implied power above 300\,W (Fig.~\ref{fig:env-power}) and are kept in the totals.}
+\caption{Model performance and environmental cost (guidance Table~2) for the reported one-device runs (RTX 4060 laptop GPU; the majority baseline ran on an Intel CPU). Macro-F1 is the mean test macro-F1 over seeds 0, 1 and 2 (Part C: mean over the five missing-modality conditions); Wh/run and mgCO$_2$e are means per run. All learned models use three seeds; the majority baseline is one deterministic run. (w) marks weighted cross-entropy. ``Dominated'' means another model in the same part is no more expensive and no worse. ``No gain'' means less than 0.5 macro-F1 points above the named model. SDs and marginal costs are in \file{results/env/model_summary.csv}.}
 \label{tab:env-model}
 \input{tables/env_model}
 \end{table}
 
-\todo{Table~\ref{tab:env-model}, Fig.~\ref{fig:env-f1}: image-only gives the best F1/kWh by far (cached features). Fusion costs more but buys about 5 points (A) and 10 points (B). Report marginal carbon cost against the baseline. Do not rank models across machines without saying so.}
-
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\linewidth, alt={Scatter plots of test macro-F1 against energy per run for Parts A, B and C, with marker shape showing the hardware; image-only models sit at very low energy.}]{env_f1_vs_energy.png}
-\caption{Test macro-F1 against energy per run, by part and hardware. \todo{caption}}
+\includegraphics[width=\linewidth, alt={Three scatter plots, one per part, of test macro-F1 against energy per run with error bars. In Part A the fusion models sit highest at about 0.86 and the majority baseline lowest. In Part B weighted TextCNN fusion is highest at 0.74 for about 0.22 Wh. In Part C the three variants overlap.}]{env_f1_vs_energy.png}
+\caption{Test macro-F1 against energy per run for the reported one-device runs (mean $\pm$ SD over seeds 0, 1 and 2). Parts A and B use a logarithmic energy axis.}
 \label{fig:env-f1}
 \end{figure}
 
+Table~\ref{tab:env-model} and Fig.~\ref{fig:env-f1} relate cost to performance. In Part~A, fusion earns its extra compute: TextCNN fusion adds 5.2 macro-F1 points over image-only (95\% CI 3.5 to 7.0) for 0.06\,Wh more per run. Replacing TextCNN with BiLSTM inside fusion costs 47\% more energy for 0.3 points (CI $-0.6$ to 1.2). In Part~B, class weighting is almost free: it adds 10.8 points to TextCNN fusion (CI 4.8 to 15.2) for 0.02\,Wh more per run, and no text-only model improves on image-only. In C1 the three variants are within seed noise on both macro-F1 and energy, so the extension produced evidence about robustness rather than higher accuracy.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.65\linewidth, alt={Dumbbell chart with one row per model, comparing energy per run in the first round, on the machine named at the right, with the one-device rerun on an RTX 4060 laptop GPU. Image-only rows move from about 0.005 Wh on an Apple M4 Pro CPU to about 0.1 Wh on the GPU; GPU rows move much less, except the Part B rows with outliers.}]{env_rounds_hardware.png}
+\caption{Energy per run for the same models and seeds in the first round (machine named at right) and in the one-device rerun. Two Part B rows include the outlier runs.}
+\label{fig:env-rounds}
+\end{figure}
+
+Hardware matters as much as architecture (Fig.~\ref{fig:env-rounds}). Image-only used 19--33 times more energy on the RTX 4060 than on an Apple M4 Pro CPU, because the GPU's baseline power dominates a job of 2--5\,s. Text models differed by a factor of 0.8--2.4 across GPUs. The CPU ratio is only indicative, because CodeCarbon measures differently on macOS.
+
 \subsection{Scaling analysis}
+We estimate the energy for a dataset $s = N_\text{new}/N$ times larger as
+\[
+E_\text{new} = F\,R_\text{new} + s\,E_\text{features} + s\,\frac{H_\text{new}}{H}\,\frac{R_\text{new}}{R}\,E_\text{training},
+\]
+where $F$ is the fixed energy per run, $R$ the number of runs and $H$ the number of epochs. We scale the planned single round (85 runs, 25.85\,Wh), so the superseded round is not projected. The fixed cost is 0.005\,Wh per run, taken from the majority baseline, which trains nothing; it does not grow with the data. Feature extraction (3.86\,Wh) is data-dependent and grows with $s$. Training (21.58\,Wh) is experiment-dependent and grows with $s$, $H$ and $R$. Storage also grows: features, masks and predictions with $s$, and checkpoints with the number of configurations, from 132\,MB today to 6.3\,GB at 100 times the data.
 
 \begin{table}[tbp]
 \centering
-\caption{10$\times$ and 100$\times$ dataset scenarios. Fixed cost (one majority-baseline run per run) is not scaled; training and feature extraction scale linearly; epochs and run count unchanged. The 68 runs exclude the two cache runs, which are counted as data-dependent feature extraction.}
+\caption{Projected energy for larger datasets. Fixed, Features, Training and Total in Wh; emissions in gCO$_2$e at 207.05\,gCO$_2$e/kWh. Measured is the full ledger; the projections scale the planned single round (85 runs) with the same epochs, runs and hardware. The last row doubles the number of model configurations, with features still extracted once. Emission ranges at 150--300\,gCO$_2$e/kWh and storage are in \file{results/env/scaling.csv}.}
 \label{tab:env-scaling}
 \input{tables/env_scaling}
 \end{table}
 
-\todo{Explain the fixed, data-dependent and experiment-dependent components (guidance Section 6). Discuss how a larger search ($S$ seeds $\times$ $K$ configurations) multiplies cost: $E_\text{search}\propto N H S K$. Fig.~\ref{fig:env-scaling}.}
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=0.7\linewidth, alt={Stacked bars of estimated energy at 1x, 10x and 100x data, split into fixed and data-dependent parts; data-dependent energy dominates.}]{env_scaling.png}
-\caption{Scaling scenarios split into fixed and data-dependent energy. \todo{caption}}
-\label{fig:env-scaling}
-\end{figure}
+Table~\ref{tab:env-scaling} and Fig.~\ref{fig:env-scaling} (appendix) give the estimates: 0.25\,kWh at 10 times the data and 2.54\,kWh (0.38--0.76\,kgCO$_2$e) at 100 times. Three assumptions limit them. Hardware is unchanged, so feature extraction stays on the CPU (386\,Wh at 100 times). Epochs are held constant, which is likely an upper bound because early stopping often triggers sooner on more data. Finally, the cost of a search grows as $N H S K$ for $S$ seeds and $K$ configurations: doubling the configurations at 100 times the data raises the energy to 4.70\,kWh. The search budget should therefore be fixed before the data grows.
 
 \subsection{Mitigation and reflection}
-\todo{At least two actions, evaluated: (1) the shared ResNet18 cache (3.9\,Wh once instead of re-encoding 18,082 images per image run); (2) early stopping with patience 3 and debug runs before finals (0 failed runs, wasted-compute ratio 0); (3) proposed: one machine for all final runs, and 1\,s sampling from the start. Answer the guidance's closing prompt: which design decision gave the largest reduction while keeping the experiments valid?}
+We took four actions and propose a fifth.
+\begin{enumerate}
+\item \emph{Shared frozen-feature cache (taken).} The ResNet18 features were computed once (3.86\,Wh) and reused by 90 runs. Re-encoding the images in every run would have cost about 204\,Wh, 4.2 times the whole ledger.
+\item \emph{Early stopping on validation macro-F1 (taken).} Runs averaged 8.3 of 20 epochs, and the test set played no part in selection.
+\item \emph{Debug runs before final runs (taken).} Debug runs used 11\% of the training energy, and no run failed, so the wasted-compute ratio is 0.
+\item \emph{Fixing the hardware before the first final round (taken late).} The one-device rerun was needed for valid comparisons. Planning it from the start would have saved 22.77\,Wh (15.4\,Wh without the outliers), about half our footprint. Sampling every second from the start would have prevented the outliers.
+\item \emph{Running small heads on a CPU (proposed).} Image-only runs used 19--33 times less energy on a CPU than on the GPU.
+\end{enumerate}
 
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=0.8\linewidth, alt={Strip plot of implied power per run grouped by hardware; four Part B runs lie far above the 300 watt threshold.}]{env_power_by_hardware.png}
-\caption{Implied power per run by hardware; the four flagged outliers lie above 300\,W. \todo{caption}}
-\label{fig:env-power}
-\end{figure}
+The design decision that gave the largest reduction while keeping the experiments valid was the frozen feature cache. It saved about four times our measured footprint and kept the image inputs identical across every model, seed and part. Our largest avoidable cost came from a process choice: fixing the hardware late.

@@ -31,12 +31,12 @@ The report uses ACM's official `acmart` template in the single-column **`acmsmal
 
 - **Tables are generated.** Run `python report/make_tables.py` from the repo root after any change to `results/`. Never edit `tables/*.tex` by hand, so every number matches the result files.
 - **One file per section** in `sections/`, so we can edit in parallel without merge conflicts.
-- **`\todo{...}`** marks work left to do (shown in red). **`\pending{...}`** marks a number taken from the one-device rerun that must be checked against the regenerated tables (shown in blue). Before submission, search for both and set `\showtodosfalse` in `main.tex`.
+- **`\todo{...}`** marks work left to do (shown in red). Before submission, search for `\todo` and set `\showtodosfalse` in `main.tex`.
 - **Literature values** (Ofli et al.) stay separate from our runs and are compared by accuracy only.
 - **Class names** go in `\cls{affected_individuals}` so underscores print correctly.
 - **Tables fit the single-column width at normal font size.** Numeric tables use natural-width `l`/`r` columns, so cells never wrap. Tables with free text (the Part A cases, the environmental model table) use `tabularx` at `\linewidth` with the wrapping `Y` column from `main.tex`. SDs are shown for the headline metric only; every SD is in the summary CSVs. Don't add a column without checking the PDF.
 - **Figures** from `figures/report/` are set at `\linewidth`, because they are drawn 7.2 in wide and smaller widths make their labels hard to read. Floats use `[tbp]`.
-- **After merging Eric's one-device rerun** (`feature/one-device-rerun`), rerun `make_tables.py` and update every number in the text.
+- **Reported results are the one-device rerun** (merged into main on 2026-12-13). The first five-machine round is superseded and appears only in the environmental section.
 
 ## Sections and suggested owners
 
@@ -48,7 +48,7 @@ The report uses ACM's official `acmart` template in the single-column **`acmsmal
 | `03_part_a.tex` | Part A and six fusion cases | Jeson, Ashraya, Ted |
 | `04_part_b.tex` | Part B, imbalance, four errors | Jeson, Ashraya, Ted |
 | `05_part_c.tex` | Part C1 | Eric, Ashraya |
-| `06_environment.tex` | Environmental Impact of Model Development | Jeson |
+| `06_environment.tex` | Environmental Impact of Model Development | Ashraya (drafted) |
 | `07_reproducibility.tex` | Reproducibility | Ted |
 | `09_statements.tex` | Contributions, AI use, licences | Everyone |
 

@@ -1,3 +1,27 @@
-% Optional; check whether appendices count toward any page limit on Moodle.
+% Optional; check whether appendices count toward any page limit on Moodle. If they do,
+% drop these figures first: the tables in Section 6 carry the same numbers.
 \section{Additional Results}
-\todo{Optional: per-seed tables (results/*/runs.csv), the Part A confusion matrices, learning curves, and the full C1 condition table with validation scores.}
+\todo{Optional: per-seed tables (\file{results/*/runs.csv}), the Part A confusion matrices, learning curves, and the full C1 condition table with validation scores.}
+
+\subsection{Environmental impact}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\linewidth, alt={Horizontal bars for five stages. Final training is longest at 29.63 Wh, of which about two thirds is hatched as the superseded first round. Part C is 10.02 Wh with a smaller hatched part, development 4.83 Wh, artefact production 3.86 Wh and evaluation 0.28 Wh.}]{env_energy_by_stage.png}
+\caption{Energy by workflow stage for all 140 runs. Hatched segments are first-round runs that the one-device rerun superseded.}
+\label{fig:env-stage}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth, alt={Left: bars on a logarithmic axis rising from 25.9 Wh for the planned round to 254.8 Wh at 10 times and 2.54 kWh at 100 times the data, and 4.70 kWh with twice the configurations. Right: stacked shares in which training is 83 to 92 percent of each scenario and feature extraction most of the rest.}]{env_scaling.png}
+\caption{Projected energy for larger datasets (left, with emissions and their 150--300\,gCO$_2$e/kWh range) and the share of fixed, feature-extraction and training energy in each scenario (right).}
+\label{fig:env-scaling}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\linewidth, alt={Strip plot of implied power per run for four machines. Almost all GPU runs lie between about 70 and 230 W and the CPU runs near zero; four runs on the RTX 5060 and 5070 laptop GPUs lie between 446 and 3,009 W, beyond a dashed line at 300 W.}]{env_power_by_hardware.png}
+\caption{Implied average power per run (energy divided by runtime) by hardware. The four runs above the 300\,W threshold are the measurement outliers discussed in Section~\ref{sec:environment}.}
+\label{fig:env-power}
+\end{figure}

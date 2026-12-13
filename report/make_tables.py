@@ -29,7 +29,7 @@ NAMES = {
     "fusion_bilstm": "Fusion (BiLSTM)",
     "fusion": "C1 baseline",
     "fusion_moddrop": "C1 dropout",
-    "fusion_moddrop_noind": "C1 ablation",
+    "fusion_moddrop_noind": "C1 no indicators",
 }
 A_ORDER = ["majority", "textcnn", "bilstm", "image_only", "fusion_textcnn", "fusion_bilstm"]
 B_ORDER = ["textcnn", "bilstm", "image_only", "fusion_textcnn", "fusion_bilstm"]
@@ -149,58 +149,67 @@ def published():
 
 
 def interpretation(r):
-    """Shorten src.env_report's note to fit the table: "Dominated by X", with a dagger when X
-    ran on different hardware and the number of energy outlier runs (both explained in the caption)."""
-    note = r.interpretation.removeprefix("environmentally ")
-    if note.startswith("not dominated"):
-        text = "Not dominated"
-    else:
-        by = note.removeprefix("dominated by ").split(" (")[0].split(";")[0]
-        text = "Dominated by " + pretty(by) + (r"$^\dagger$" if "(different hardware)" in note else "")
+    """Shorten src.env_report's note to fit the table's text column."""
+    if r.model == "majority":
+        return "Reference"
+    parts = []
+    for piece in r.interpretation.split("; "):
+        piece = piece.removeprefix("environmentally ")
+        piece = piece.replace("no gain of 0.5+ F1 points over", "no gain over")
+        for key in ("dominated by ", "no gain over ", "better and cheaper than "):
+            if piece.startswith(key):
+                piece = key + pretty(piece.removeprefix(key))
+        parts.append(piece)
+    text = "; ".join(parts)
     if r.outlier_runs:
         text += f"; {r.outlier_runs} outlier run" + ("s" if r.outlier_runs > 1 else "")
-    return text
+    return text[0].upper() + text[1:]
 
 
 def environment():
     st = pd.read_csv(RESULTS / "env/stage_summary.csv")
     rows = []
     for r in st.itertuples():
-        line = (f"{r.stage} & {r.runs} & {r.runtime_s:.1f} & {1000 * r.energy_kwh:.2f} & "
-                f"{1000 * r.emissions_kgco2e:.2f} & {100 * r.share:.1f}\\% \\\\")
+        old = "--" if r.superseded_energy_kwh == 0 else f"{1000 * r.superseded_energy_kwh:.2f}"
+        line = (f"{r.stage} & {r.runs} & {r.runtime_s:,.1f} & {1000 * r.energy_kwh:.2f} & "
+                f"{1000 * r.emissions_kgco2e:.2f} & {100 * r.share:.1f}\\% & {old} \\\\")
         if r.stage == "Total":
             rows.append(r"\midrule")
             line = r"\textbf{Total} & " + line.split(" & ", 1)[1]
         rows.append(line)
     write("env_stage.tex", [
-        r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
-        r"Stage & Runs & Time (s) & Wh & gCO$_2$e & Share \\",
+        r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule",
+        r"Stage & Runs & Time (s) & Wh & gCO$_2$e & Share & Superseded \\",
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}",
     ])
 
     ms = pd.read_csv(RESULTS / "env/model_summary.csv")
-    rows, last = [], None
-    for r in ms.itertuples():
-        if r.part != last:
-            if last is not None:
-                rows.append(r"\midrule")
-            rows.append(f"\\multicolumn{{6}}{{@{{}}l}}{{\\textit{{Part {r.part}}}}} \\\\")
-        last = r.part
-        rows.append(f"{pretty(r.model)} & {r.test_macro_f1:.3f} & {1000 * r.energy_kwh_per_run:.3f} & "
-                    f"{1000 * r.emissions_kgco2e_total:.3f} & {r.f1_per_kwh:,.0f} & {interpretation(r)} \\\\")
+    order = {"A": A_ORDER, "B": [k for m in B_ORDER for k in (m, f"{m}_weighted")], "C": C_ORDER}
+    rows = []
+    for part, models in order.items():
+        if rows:
+            rows.append(r"\midrule")
+        rows.append(f"\\multicolumn{{6}}{{@{{}}l}}{{\\textit{{Part {part}}}}} \\\\")
+        sub = ms[ms.part == part].set_index("model").loc[models].reset_index()
+        for r in sub.itertuples():
+            rows.append(f"{pretty(r.model)} & {r.test_macro_f1:.3f} & {1000 * r.energy_kwh_per_run:.3f} & "
+                        f"{1e6 * r.emissions_kgco2e_per_run:.1f} & {r.f1_per_kwh:,.0f} & {interpretation(r)} \\\\")
     write("env_model.tex", [
         r"\begin{tabularx}{\linewidth}{@{}lrrrrY@{}}", r"\toprule",
-        r"Model & Macro-F1 & Wh/run & gCO$_2$e & F1/kWh & Interpretation \\",
+        r"Model & Macro-F1 & Wh/run & mgCO$_2$e & F1/kWh & Interpretation \\",
         r"\midrule", *rows, r"\bottomrule", r"\end{tabularx}",
     ])
 
     sc = pd.read_csv(RESULTS / "env/scaling.csv")
-    rows = [f"{r.scenario} & {r.dataset.replace('x', TIMES)} & {r.runs} & {1000 * r.fixed_kwh:.2f} & "
-            f"{1000 * r.data_dependent_kwh:.1f} & {r.energy_kwh:.4f} & {r.emissions_kgco2e:.4f} \\\\"
+    names = {"Measured": "Measured", "Planned single round": "Planned round", "Medium scale": "10$\\times$ data",
+             "Large scale": "100$\\times$ data", "Large scale, 2x configurations": "100$\\times$, 2$\\times$ configs"}
+    rows = [f"{names[r.scenario]} & {r.runs} & {1000 * r.fixed_kwh:.2f} & {1000 * r.feature_extraction_kwh:,.1f} & "
+            f"{1000 * r.training_kwh:,.1f} & {1000 * r.energy_kwh:,.1f} & {1000 * r.emissions_kgco2e:,.1f} \\\\"
             for r in sc.itertuples()]
+    rows.insert(2, r"\midrule")
     write("env_scaling.tex", [
-        r"\begin{tabular}{@{}llrrrrr@{}}", r"\toprule",
-        r"Scenario & Data & Runs & Fixed (Wh) & Data (Wh) & kWh & kgCO$_2$e \\",
+        r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule",
+        r"Scenario & Runs & Fixed & Features & Training & Total & gCO$_2$e \\",
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}",
     ])
 

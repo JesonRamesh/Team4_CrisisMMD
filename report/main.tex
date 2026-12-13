@@ -51,14 +51,10 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 %% Writing aids. Change \showtodostrue to \showtodosfalse before submission; search the
-%% sources for \todo and \pending first so nothing is left unwritten.
-%% \todo{...}    work still to do (red, hidden when \showtodosfalse).
-%% \pending{...} a number to recheck after the one-device rerun is merged (blue while
-%%               drafting, plain text when \showtodosfalse).
+%% sources for \todo first so nothing is left unwritten.
 \newif\ifshowtodos
 \showtodostrue
 \DeclareRobustCommand{\todo}[1]{\ifshowtodos\textcolor{red}{[TODO: #1]}\fi}
-\DeclareRobustCommand{\pending}[1]{\ifshowtodos\textcolor{blue}{#1}\else#1\fi}
 %% Class names and file paths in typewriter type that may break at "_" and "/", so long
 %% names such as rescue_volunteering_or_donation_effort never run into the margin.
 \DeclareRobustCommand{\cls}[1]{\nolinkurl{#1}}
