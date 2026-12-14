@@ -1,138 +1,106 @@
-# Video script (target 9 minutes)
+# CrisisMMD video script
 
-Brief: an 8–10 minute group video covering design, comparisons, imbalance, the extension, limitations and each member's contribution. The plan below is about 1,350 spoken words, roughly 9 minutes at a normal pace. Each speaker presents the work they did, which covers the contribution requirement naturally. The final slide repeats it explicitly.
+**Target duration:** 9:45. The video uses the 25 numbered static screens. The quoted paragraphs are the English narration. Speaker names, timings and screen numbers are recording cues.
 
-The Part A and Part B sections below still use first-round numbers; section 6 (environmental impact) is updated to the 140-run ledger. Before recording, refresh the others from the one-device results, the [paired bootstrap table](../results/stats/bootstrap_tests.csv) and the [environmental summary](../results/env/summary.json). Format: **± means mean ± standard deviation over seeds 0, 1 and 2.**
+Results come from the final one-device runs. Reported means and standard deviations use seeds 0, 1 and 2. See [the paired bootstrap results](../results/stats/bootstrap_tests.csv) for confidence intervals.
 
-| # | Section | Speaker | Time | Slide / visual |
+| # | Section | Speaker | Time | Screens |
 |---|---|---|---|---|
-| 1 | Introduction and task | Jeson | 0:00–0:45 | Title; one example tweet + image pair |
-| 2 | Data and shared design | Ashraya | 0:45–2:00 | Split table; pipeline diagram |
-| 3 | Part A results | Jeson, Ted | 2:00–3:45 | `figures/report/01_part_a_comparison.png`; two fusion cases |
-| 4 | Part B and imbalance | Ashraya, Ted | 3:45–5:45 | `02_part_b_weighting.png`, `03_part_b_rare_class.png`, one error example |
-| 5 | Part C1 missing modalities | Eric | 5:45–7:30 | `05_c1_robustness.png`; bootstrap table |
-| 6 | Environmental impact | Jeson | 7:30–8:30 | `figures/env_energy_by_stage.png`, `env_rounds_hardware.png` |
-| 7 | Reproducibility, limitations, contributions | Ted, all | 8:30–9:30 | README screenshot; contributions slide |
+| 1 | Introduction | Jeson | 0:00–0:20 | 01 |
+| 2 | Data and model design | Ashraya | 0:20–1:10 | 02–03 |
+| 3 | Part A: informativeness | Jeson, then Ted | 1:10–3:05 | 04–08 |
+| 4 | Part B: humanitarian classification | Ashraya, Ted, Ashraya, Ted | 3:05–5:45 | 09–15 |
+| 5 | Part C1: missing modalities | Eric | 5:45–7:40 | 16–20 |
+| 6 | Environmental impact | Jeson | 7:40–8:30 | 21–22 |
+| 7 | Reproducibility, limitations and contributions | Ted, then all | 8:30–9:45 | 23–25 |
 
----
+## 1. Introduction (Jeson)
 
-## 1. Introduction (Jeson, 45 s)
+> A disaster post can convey different information through its text and image. In this example, the image shows boxes on a vehicle, and the text explains that food is being delivered. We use CrisisMMD to study when these two sources help a classifier and what happens when one is missing.
 
-> During disasters, people post thousands of tweets with images. Responders need to know quickly which posts are useful and what kind of help they describe. We built and compared models that classify these posts using the text, the image, or both, on the CrisisMMD dataset.
+**Visual:** Screen 01 shows the aid-delivery photograph.
+
+## 2. Data and model design (Ashraya)
+
+> Part A asks whether a post is informative. Part B assigns it to one of five humanitarian categories. For each task, every model uses the same official splits. We train on the training set, use validation to select checkpoints and settings, and report the final comparison on the test set.
 >
-> We completed both compulsory tasks: Part A, whether a post is informative, and Part B, five humanitarian categories. We also completed research extension C1: how well fusion models cope when the image or the text is missing.
+> The image models reuse features from a frozen ResNet18. For text, we compare a TextCNN with a BiLSTM. The fusion models concatenate the text and projected image vectors before passing them to a small classifier. We use the same training budget for the learned models and run each configuration with three seeds.
 
-## 2. Data and shared design (Ashraya, 75 s)
+**Visual:** Screens 02–03 show the official splits and shared architecture.
 
-> We used CrisisMMD version 2 with the official agreed-label splits: 9,601 training, 1,573 validation and 1,534 test pairs for Part A, and 6,126, 998 and 955 for Part B. Every model sees exactly the same examples.
->
-> To keep the comparison fair, every model shares one design:
-> - **Images:** an ImageNet-pretrained ResNet18, frozen, with its 512-dimensional features cached once and reused by every run.
-> - **Text:** 128-dimensional embeddings with either a TextCNN or a one-layer BiLSTM. The vocabulary is built from training data only, with a 64-token limit.
-> - **Fusion:** the text and image vectors are concatenated, followed by a small MLP.
->
-> All models train with Adam, batch size 64 and at most 20 epochs. We keep the epoch with the best validation macro-F1, with early-stopping patience 3. The test set is only touched once, for final evaluation. Every learned model is trained with seeds 0, 1 and 2, and we report mean and standard deviation. Confusion matrices come from the run with the median validation score, chosen before looking at test results.
+## 3. Part A: informativeness (Jeson, then Ted)
 
-**Visual:** split table; a simple diagram of text encoder + image encoder → concatenate → MLP.
+**Jeson · Screen 04**
+> The majority baseline scores 0.402 macro-F1, and the text models reach about 0.79. The image-only model reaches 0.804. Combining text and image raises the score to about 0.86 with either text encoder, suggesting that the two inputs contribute complementary information.
 
-## 3. Part A: informative vs not informative (Jeson, then Ted, 105 s)
+**Ted · Screens 05–08**
+> TextCNN fusion gains 5.2 macro-F1 points over image-only, with a 95 percent interval of 3.5 to 7.0 points. Switching to BiLSTM adds only 0.3 points, and the interval includes zero. The BiLSTM variant also uses 47 percent more energy per run on the same laptop.
+>
+> In one seed, exactly one of the two single models is correct on 385 test pairs. Fusion gets most of those pairs right. It also recovers eight examples that both single models miss.
+>
+> The examples show both sides of that result. For the earthquake event page, fusion matches the dataset label while both single models classify the post as informative. For the story about birds displaced by wildfire smoke, the two single models are correct and fusion misses it.
+>
+> Our ordinary fusion reaches 87.6 percent accuracy in Part A and 81.5 percent in Part B. The published comparison provides context because it uses different encoders and preprocessing.
 
-**Jeson:**
-> The majority-class baseline gets 0.40 macro-F1, so it is useless here. The text models reach about 0.79: TextCNN 0.790 and BiLSTM 0.792. The image-only model reaches 0.807 with just 132,000 trainable parameters, roughly an eighth of a text model, because the heavy lifting is done by the frozen ResNet features.
+**Visual:** Scores and energy costs, overlap of correct predictions, two Part A cases, and published accuracy.
 
-**Ted:**
-> Fusion is the clear winner. TextCNN fusion reaches 0.857 ± 0.008, and a paired bootstrap on the test set puts its gain over image-only at 5 points, with a 95% interval of 3.2 to 6.7 points. Swapping the fusion text encoder for a BiLSTM, with the image branch and classifier unchanged, gives 0.860. That difference is not significant, and BiLSTM fusion costs more parameters and about half as much energy again.
->
-> Against the published results of Ofli et al., we compare accuracy only, as the brief asks: our fusion reaches 87.6% against their 84.4%. Their setup differs (VGG16 and pretrained word vectors), so this is context, not a controlled comparison.
->
-> Fusion does not just vote between the two branches. In one case, a seismogram image with an earthquake link, both single models said informative, but fusion correctly said not informative: the combination looks like general science content. It can also go wrong. For a tweet about birds displaced by wildfire smoke, both single models were right, but fusion rejected it, probably because it is an unusual kind of disaster information. We documented six such cases.
+## 4. Part B: humanitarian classification (Ashraya and Ted)
 
-**Visual:** `01_part_a_comparison.png`, then the two case images side by side with the three predictions.
+**Ashraya · Screen 09**
+> Part B has just nine test examples of affected individuals. The training data is also imbalanced, so we use class-weighted cross-entropy to give rarer classes more influence. Within each model family, we compare it with ordinary cross-entropy using the same architecture, training budget and seeds.
 
-## 4. Part B: five classes and imbalance (Ashraya, then Ted, 120 s)
+**Ted · Screens 10–12**
+> TextCNN fusion gains the most from weighting. Its mean macro-F1 rises from 0.633 to 0.740. Both fusion models improve, with paired confidence intervals above zero. The effect varies by model. Text-only TextCNN falls slightly, from 0.574 to 0.569.
+>
+> TextCNN fusion improves in all three runs, but by different amounts. Its standard deviation increases from 0.006 to 0.026. The biggest class-level gain is for affected individuals, with smaller gains for damage and rescue. Weighted image-only also improves on the rare class but loses F1 on the largest class.
 
-**Ashraya:**
-> Part B is much harder because the classes are very imbalanced. The affected_individuals class has only nine test examples. With ordinary cross-entropy, our models almost never predict it: TextCNN fusion gets none of the nine right, in any seed.
+**Ashraya · Screens 13–14**
+> Ordinary TextCNN fusion gets none of the nine affected-individual examples right in any run. With weighting, the counts rise to four, four and five, or 4.3 on average. Weighted image-only averages 7.7, with more false positives and lower overall accuracy than ordinary image-only. With only nine examples, one prediction moves recall by about eleven percentage points.
 >
-> Our intervention is class-weighted cross-entropy. The weights are n over C times n_c, computed from training labels only, so affected_individuals gets a weight of about 17 and not_humanitarian about 0.38. Everything else stays fixed: same architecture, same budget, same seeds.
+> The confusion matrices show where the errors go. Before weighting, most affected-individual examples are classified as rescue or not humanitarian. After weighting, TextCNN fusion assigns nearly half of them to the correct class.
 
-**Ted:**
-> Weighting raises macro-F1 for every architecture. The best model, weighted TextCNN fusion, goes from 0.668 to 0.719. It also becomes much more stable: the seed standard deviation drops from 0.051 to 0.005. The bootstrap confirms the gain for both fusion models. For the single-modality models the gain points the same way but is not conclusive.
->
-> There is a trade-off. Accuracy and weighted-F1 barely move or fall slightly, because the common classes lose a little. On the rare class, weighted fusion gets 3.7 of 9 right on average instead of 1. Image-only weighted gets 6.7 of 9, but at the cost of accuracy on the common classes. With only nine examples, one prediction changes recall by 11 points, so we report counts, not just F1.
->
-> One error shows the risk. A Florida university tweets that it is not a drop-off site for donations, with a campus photo under its mascot logo. Text-only and image-only both correctly say not humanitarian, but weighted fusion says rescue and donation with 92% confidence. Even when both branches agree, the fused decision can fail.
+**Ted · Screen 15**
+> The FIU notice is one case where weighting changes the decision in the wrong direction. The post says the university is not a donation drop-off site, and the image shows the campus. At seed zero, both weighted single models and ordinary fusion classify it correctly. Weighted fusion assigns 92 percent probability to rescue or donation. The donation wording may contribute to that error.
 
-**Visual:** `02_part_b_weighting.png`; `03_part_b_rare_class.png`; the FIU image (`909417096026759168_0`) with the four predictions.
+**Visual:** Class counts, weighting by model, seed spread, per-class F1, rare-class counts, confusion matrices and the FIU notice.
 
-## 5. Part C1: missing modalities (Eric, 105 s)
+## 5. Part C1: missing modalities (Eric)
 
-> In real feeds, images fail to load and some posts have no useful text. Our hypothesis: training fusion with modality dropout makes it more robust to missing inputs without hurting complete inputs.
+> For the extension, we compare simple fusion, fusion with modality dropout, and dropout without availability indicators. We test complete inputs and cases where 25 or 50 percent of the images or text are missing. All models use the same fixed masks, and we set missing representations to zero after encoding.
 >
-> We used the Part A splits and three models:
-> - the simple fusion baseline with availability indicators
-> - the same model trained with modality dropout, where each training example loses either its image or its text with probability p
-> - an ablation without the availability indicators
+> We compare four dropout rates on validation. A rate of 0.5 gives the best average across the five conditions. During training, dropout removes either the image or the text on roughly half the examples.
 >
-> We tested five conditions: complete inputs, and 25% or 50% of images or texts missing. The masks are fixed and identical for every model and seed. Missing representations are set to zero. We compared four dropout probabilities across three seeds and selected p = 0.50 by validation macro-F1.
+> The strongest result is when half the images are missing. Macro-F1 improves from 0.806 to 0.817. For complete inputs the scores are close, and with missing text the dropout model scores slightly lower.
 >
-> Results:
-> - **Images missing:** dropout helps when half the images are missing, 0.817 against 0.806. The bootstrap interval is just above zero.
-> - **Complete inputs:** no measurable cost, 0.853 against 0.855.
-> - **Text missing:** slightly worse, but within noise.
+> At 50 percent missing images, the estimated gain is about one F1 point and the 95 percent interval runs from 0.03 to 1.99 points. The intervals for complete inputs and missing text include zero. These intervals describe test-set uncertainty for the models we trained.
 >
-> So the hypothesis is partly supported: dropout helps when images are missing, at no cost on complete inputs.
->
-> In the ablation, removing the indicators had no clear effect on macro-F1. In a follow-up probe, we kept the missing representations at zero and forced both indicators to "available". More than 99.5% of test predictions stayed the same, which suggests the trained models relied little on those indicators in these conditions.
->
-> The limitations: three seeds and one mask per condition, so these are small effects that we report with confidence intervals, not as general robustness claims.
+> We also force both availability indicators on while keeping missing features at zero. More than 99.5 percent of predictions stay the same, suggesting that the indicators had little effect in these conditions.
 
-**Visual:** `05_c1_robustness.png`; a small table of the image50/complete/text50 differences with CIs.
+**Visual:** Screens 16–20 show the masks, validation search, test scores, confidence intervals and indicator check.
 
-## 6. Environmental impact (Jeson, 60 s)
+## 6. Environmental impact (Jeson)
 
-> We logged every run with CodeCarbon, 140 in total: debug, exploratory, final, the C1 indicator probes and the feature cache. No runs failed.
+> The 140 logged runs account for 48.6 watt-hours and roughly ten grams of carbon dioxide equivalent. The total includes both the original runs and the one-device replication. Four early readings were unusually high. Adjusting them in a sensitivity analysis gives an estimate of about 38 watt-hours.
 >
-> In total we used 48.6 watt-hours, about 10 grams of CO2-equivalent at the UK average carbon intensity. Final training is the largest stage at 61%, but nearly half of our total, 22.8 watt-hours, is the first round of finals on five machines. We replaced it with a planned rerun on one laptop so that energy and training time compare fairly across models. In hindsight, fixing the hardware first would have halved our footprint.
->
-> Four early Part B readings imply up to 3,000 watts on a laptop, most likely from 15-second sampling on very short runs. We kept them and report a range of 38 to 49 watt-hours.
->
-> The best efficiency decision was the shared frozen feature cache: 3.9 watt-hours once, reused by 90 runs, avoiding about 200 watt-hours of re-encoding, four times our whole footprint.
->
-> Scaling one planned round, 10 times more data costs about a quarter of a kilowatt-hour, and 100 times about 2.5 kilowatt-hours, or 4.7 if we also doubled the configurations searched.
+> We computed the image features once and reused them in 90 runs. We estimate that this avoided about 204 watt-hours of repeated encoding. Under the same assumptions about the planned runs and hardware, scaling to ten times the data would use about a quarter of a kilowatt-hour.
 
-**Visual:** `env_energy_by_stage.png` (superseded round hatched), then `env_rounds_hardware.png`.
+**Visual:** Screens 21–22 show the energy breakdown, feature-cache reuse and scaling estimate.
 
-## 7. Reproducibility, limitations and contributions (Ted, then everyone, 60 s)
+## 7. Reproducibility, limitations and contributions (Ted, then all)
 
-**Ted:**
-> Everything is reproducible from the README:
-> - pinned dependencies
-> - the exact CPU command for every run in `scripts/reproduce.py`
-> - checksummed masks and features
-> - per-example predictions and probabilities
-> - the 18 selected checkpoints on Drive with their hashes
+**Ted · Screens 23–24**
+> The repository contains the configurations, commands and saved predictions behind the results. Our audit covers 55 final records and 182 prediction files. We also verified the hashes and restored all 18 selected checkpoints. The saved predictions can be used to check the metrics and rebuild the figures.
 >
-> An audit script recomputes every metric from the saved predictions.
->
-> The main limitations:
-> - only three seeds
-> - only nine rare-class test examples
-> - the first round of finals ran on five different machines; we reran every final on one laptop for the reported results, which cost extra energy that we report
-> - a frozen image encoder and learned rather than pretrained word embeddings
+> The smaller effects should be read in light of three seeds, nine rare-class examples and one fixed mask per missing-input condition. The clearest results are the benefit of combining modalities in Part A and the gain from weighting TextCNN fusion in Part B.
 
-**Contributions slide; each person says their own line:**
-> **Jeson:** I set up the shared environment and repository, built the image-only models for Parts A and B and the class-weighted loss, and did the environmental logging and analysis.
->
-> **Ashraya:** I built the majority baseline, the text models, the shared training, metrics and aggregation code, and the C1 masks and evaluation harness.
->
-> **Ted:** I built the fusion models for Parts A and B, the reproducibility tooling and report figures, and integrated the final code.
->
-> **Eric:** I built and ran the C1 missing-modality models, the dropout-rate search and the final C1 experiments.
+**Jeson · Screen 25**
+> I set up shared resources, built the image-only models and weighted loss, and analysed environmental impact.
 
-## Recording checklist
+**Ashraya · Screen 25**
+> I built the baselines, text models, shared training and metrics, and the C1 masks and evaluation.
 
-- **Timing:** do a timed read-through; cut words, not content, if it runs past 9:30.
-- **Slides:** show figures from `figures/report/`, not raw tables.
-- **⚠ lines:** update them after Eric's search and probe.
-- **Contributions:** keep them consistent with `docs/team_plan.md`.
+**Ted · Screen 25**
+> I built the fusion models for Parts A and B, prepared the reproducibility tools and figures, and integrated the code.
+
+**Eric · Screen 25**
+> I built the missing-modality models, tuned the dropout rate, and ran the final C1 experiments.
