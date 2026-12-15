@@ -6,7 +6,7 @@
 Writes results/env/ (stage_summary.csv, model_summary.csv, round_comparison.csv, scaling.csv, runs.csv,
 summary.json) and figures/env_*.png. Reads only logged data, so it adds no tracker rows. Re-run after new runs.
 
-Two rounds of final runs are in the ledger: the first (`-final-01`, five machines) is superseded by a planned
+Two rounds of final runs are in the ledger: the first (`-final-01`, four laptops) is superseded by a planned
 one-device replication (`-final-02`, RTX 4060 laptop) that produced the reported results. Both stay inside the
 reporting boundary. Per-model results use the reported round; scaled scenarios model one planned round.
 """
@@ -110,7 +110,7 @@ def load_runs(outlier_w: float) -> pd.DataFrame:
     is_final = (df.run_type == "final") & df.part.isin(["A", "B", "C"])
     df["round"] = np.select([is_final & df.experiment_id.str.endswith("-final-01"),
                              is_final & df.experiment_id.str.endswith("-final-02")],
-                            ["superseded (five machines)", "reported (one device)"], default="")
+                            ["superseded (four laptops)", "reported (one device)"], default="")
     df["rerun_reason"] = df.experiment_id.map(RERUN_REASONS).fillna("")
     df.loc[df["round"].str.startswith("reported"), "rerun_reason"] = (
         "planned replication on one device (hardware control); replaces the -final-01 run")
@@ -135,7 +135,7 @@ def stage_table(df: pd.DataFrame) -> pd.DataFrame:
         elif s == "Artefact production":
             note = "ResNet18 feature cache (1 debug, 1 final); checkpoint and prediction saving is inside each run"
         elif s == "Final training":
-            note = f"{len(old)} superseded first-round runs (five machines) + {len(new)} reported one-device runs"
+            note = f"{len(old)} superseded first-round runs (four laptops) + {len(new)} reported one-device runs"
         else:
             search = g[g.run_type == "exploratory"]
             note = (f"{len(old)} superseded + {len(new)} reported finals, {len(search)} dropout-rate search, "
@@ -309,7 +309,7 @@ def scaling_table(df: pd.DataFrame, fixed_per_run: float, epoch_ratio: float, ru
     same = f"epochs x{epoch_ratio:g}, runs x{run_ratio:g}, same hardware (RTX 4060 laptop for finals)"
     rows = [row("Measured", 1, every, 1, 1, "actual ledger: both final rounds, all debug/exploratory runs"),
             row("Planned single round", 1, planned, 1, 1,
-                "ledger minus the superseded five-machine round; baseline for scaling"),
+                "ledger minus the superseded four-laptop round; baseline for scaling"),
             row("Medium scale", 10, planned, epoch_ratio, run_ratio,
                 f"training and feature extraction x10; {same}; fixed {fixed_per_run:.1e} kWh/run not scaled"),
             row("Large scale", 100, planned, epoch_ratio, run_ratio,
@@ -346,7 +346,7 @@ def plot_stages(stages: pd.DataFrame) -> None:
     fig, ax = plt.subplots(figsize=(8.5, 3.8))
     ax.barh(s.stage, kept, color=VIOLET, height=0.6, label="Runs behind the reported results")
     ax.barh(s.stage, old, left=kept, color=LIGHT, edgecolor=VIOLET, linewidth=0.6, hatch="///", height=0.6,
-            label="Superseded first round (five machines)")
+            label="Superseded first round (four laptops)")
     for y, (e, share, n) in enumerate(zip(s.energy_kwh * 1000, s.share, s.runs)):
         label = f"{e:.2f} Wh  ({share:.0%}, {n} runs)" if n else "no separate runs"
         ax.text(e, y, "  " + label, va="center", fontsize=9, color="#333333")

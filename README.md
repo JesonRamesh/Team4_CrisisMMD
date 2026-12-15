@@ -4,7 +4,7 @@ Integrated CrisisMMD coursework implementation for Parts A, B and C1. The reposi
 
 **Delivery status and group report/video work:** see [docs/team_plan.md](docs/team_plan.md). Reproduction commands and report figures are linked below.
 
-The reported `-final-02` results come from one Windows laptop. The 54 learned configurations used its RTX 4060 Laptop GPU, and the deterministic majority baseline used its CPU. The original five-machine results are available under the [`results-five-machines` tag](https://github.com/JesonRamesh/Team4_CrisisMMD/tree/results-five-machines). Both rounds count toward the environmental totals.
+The reported `-final-02` results come from one Windows laptop. The 54 learned configurations used its RTX 4060 Laptop GPU, and the deterministic majority baseline used its CPU. The original first-round results, trained on the four members' laptops, are available under the [`results-five-machines` tag](https://github.com/JesonRamesh/Team4_CrisisMMD/tree/results-five-machines). Both rounds count toward the environmental totals.
 
 ## Reproduce the submitted results
 
@@ -23,7 +23,7 @@ For selected-checkpoint inference, see `python -m src.evaluate_checkpoint --help
 
 All 18 selected `-final-02` checkpoints have SHA-256 values and passed strict local restoration against their paired metrics. Their transfer to the team Drive is pending. After receiving the files, place them in `checkpoints/` and run `python -m src.verify_checkpoints`. The [inventory](results/repro/checkpoint_inventory.json) records the restoration checks. Weights and the shared feature cache are distributed separately.
 
-The [hardware table](docs/reproducibility.md#5-verification-claims-and-limitations) distinguishes the five original execution devices; the [verification record](results/repro/verification.json) identifies the current CPU checks. See [attribution and submission](docs/reproducibility.md#6-attribution-and-submission) for data/model references, licence responsibilities and the code/results packaging command.
+The [hardware table](docs/reproducibility.md#5-verification-claims-and-limitations) lists the execution devices of the original four laptops; the [verification record](results/repro/verification.json) identifies the current CPU checks. See [attribution and submission](docs/reproducibility.md#6-attribution-and-submission) for data/model references, licence responsibilities and the code/results packaging command.
 
 ## Repository layout
 
@@ -257,7 +257,7 @@ The text-only, image-only and fusion runners use the same command pattern. Run e
 | Fusion BiLSTM | 0.6582 ± 0.0263 | 0.7969 ± 0.0049 | 0.7990 ± 0.0046 | 0, 3, 2 | `B-hum-fusion-bilstm-s0-final-02.pt` |
 | Fusion BiLSTM, weighted | 0.7017 ± 0.0279 | 0.8100 ± 0.0112 | 0.8101 ± 0.0112 | 2, 3, 4 | `B-hum-fusion-bilstm-w-s2-final-02.pt` |
 
-**Fusion handoff:** [TextCNN fusion results](results/A/informative/fusion_textcnn/) and [BiLSTM fusion results](results/A/informative/fusion_bilstm/) come from the one-device rerun. The [original six-case error analysis](results/A/informative/fusion_error_analysis.md) uses the first-round checkpoint selections and is pending revalidation against the new selections.
+**Fusion handoff:** [TextCNN fusion results](results/A/informative/fusion_textcnn/) and [BiLSTM fusion results](results/A/informative/fusion_bilstm/) come from the one-device rerun. The [six-case error analysis](results/A/informative/fusion_error_analysis.md) uses the median-validation runs of the one-device rerun.
 
 **Selected Part A fusion checkpoints:** provide one checkpoint for each fusion variant, following the existing per-model text/image handoff and experiment-ID filenames. Use each variant's median-validation run (the `cm_seed` in `summary.csv`), then retain that run's best-validation epoch. This keeps the delivered checkpoints aligned with the confusion-matrix runs.
 
@@ -302,7 +302,7 @@ foreach ($seed in 0..2) {
 python -m src.aggregate --part B --task humanitarian
 ```
 
-These IDs are already used; increase the final suffix for a new run and retain its environmental log. Fusion's cached ResNet18 vectors are loaded from `features/resnet18_imagenet1k_v1.pt`; no feature extraction is required. The four selected fusion checkpoints are local in `checkpoints/drive_handoff/PartB_fusion/`, one per architecture/loss variant. Their median-validation seeds are 0, 0, 1 and 2 in table order. Upload those four `.pt` files separately to the `checkpoints` subfolder of the [team Drive folder](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN); Git ignores them, and Drive availability has not been independently verified. The test confusion matrices are in `figures/B_humanitarian_fusion_*_cm_test_median.png`.
+These IDs are already used; increase the final suffix for a new run and retain its environmental log. Fusion's cached ResNet18 vectors are loaded from `features/resnet18_imagenet1k_v1.pt`; no feature extraction is required. The four selected `-final-02` fusion checkpoints, one per architecture/loss variant, use median-validation seeds 1, 0, 0 and 2 in table order. Upload those four `.pt` files to the `checkpoints` subfolder of the [team Drive folder](https://drive.google.com/drive/folders/1XVTn41aTaLCrW2QymZhw8sJ1cst_LEBN); Git ignores them. On 2026-12-15 the folder held only the superseded `-final-01` files. The test confusion matrices are in `figures/B_humanitarian_fusion_*_cm_test_median.png`.
 
 **Observed imbalance trade-off.** In the one-device results, weighting raises TextCNN fusion macro-F1 from 0.6329 to 0.7405 and its rare-class correct count from 0/0/0 to 4/4/5. BiLSTM fusion macro-F1 increases from 0.6582 to 0.7017. Both fusion variants also improve mean accuracy. The test rare class has nine examples. [Paired bootstrap comparisons](results/stats/bootstrap_tests.csv).
 
@@ -408,7 +408,7 @@ Paired bootstrap on the saved test predictions (5,000 resamples, seed 2026). No 
 
 > **No code is merged into `main` unless every run behind it (debug, exploratory, final and failed) is logged in `env_tracker.csv` with runtime and energy.** Never delete rows.
 
-`EnvRun` also writes one line per run to `env_tracker_meta.jsonl`: whether energy was measured by CodeCarbon (with CPU/GPU/RAM components and version) or estimated by the fallback (with its assumptions). Commit it with the tracker. Rows logged before this file existed are classified by `env_report` by checking them against the fallback formula. CodeCarbon samples power every second (its 15 s default is longer than most of our runs and produced four implausible readings in Part B).
+`EnvRun` also writes one line per run to `env_tracker_meta.jsonl`: whether energy came from CodeCarbon (with CPU/GPU/RAM components and version) or estimated by the fallback (with its assumptions). Commit it with the tracker. Rows logged before this file existed are classified by `env_report` by checking them against the fallback formula. CodeCarbon samples power every second (its 15 s default is longer than most of our runs and produced four implausible readings in Part B).
 
 **Report tables and graphs:** `python -m src.env_report --ci-range 150 300` reads the tracker (no new rows). It writes `results/env/` (energy by stage, energy and F1 per model, 10× and 100× scaling, wasted-compute ratio, outliers) and `figures/env_*.png`. Re-run it after new runs. Runs whose implied power is above 300 W are flagged as measurement outliers and kept in the totals; `summary.json` gives the total with them replaced as a sensitivity range.
 

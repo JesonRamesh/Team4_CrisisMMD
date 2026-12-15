@@ -12,7 +12,7 @@ The one-device rerun of Parts A, B and C1 completed on 12 December 2026. The sav
 | Evaluation and error analysis | 15 | Audited metrics/predictions; case notes and report figures available for report assembly |
 | Reproducibility | 10 | Tooling, pinned CPU environment, saved-result audit and 18 checkpoint checks delivered; execution scope recorded explicitly |
 | Communication (video) | 5 | At the end: WP5 |
-| Environmental impact section | assessed in the report | Done: [environmental_impact.md](environmental_impact.md) covers all 140 runs (both final rounds), Tables 1 and 2, scaling and mitigation, within the 500–800-word limit |
+| Environmental impact section | assessed in the report | Done: [environmental_impact.md](environmental_impact.md) covers all 140 runs (both final rounds), Tables 1 and 2, scaling and mitigation, close to the suggested 500–800 words |
 
 ## Order
 

@@ -103,4 +103,4 @@ Results come from the final one-device runs. Reported means and standard deviati
 > I built the fusion models for Parts A and B, prepared the reproducibility tools and figures, and integrated the code.
 
 **Eric · Screen 25 · 9:38–9:45 (7 s)**
-> I built the missing-modality models, tuned the dropout rate, and ran the final C1 experiments.
+> I built the missing-modality models, tuned the dropout rate, and reran all final experiments on one laptop.

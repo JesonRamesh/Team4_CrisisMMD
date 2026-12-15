@@ -2,11 +2,11 @@
 
 Points to address when writing the report. Numbers are test-set mean ± sample std over seeds 0/1/2 unless stated.
 
-The Part A and Part B prose below records the original five-machine round; the environmental notes are updated to the 140-run ledger (2026-12-13). For the final report, use the regenerated [Part A results](../results/A/informative/summary.csv), [Part B results](../results/B/humanitarian/summary.csv), [bootstrap comparison](../results/stats/bootstrap_tests.csv) and [environmental summary](../results/env/summary.json). Recheck the original qualitative examples against the newly selected predictions before using them.
+All numbers describe the one-device rerun (`-final-02`), updated on 2026-12-15; the environmental notes cover the full 140-run ledger. The first-round versions of these notes are under the `results-five-machines` tag. Sources: [Part A results](../results/A/informative/summary.csv), [Part B results](../results/B/humanitarian/summary.csv), [bootstrap comparison](../results/stats/bootstrap_tests.csv) and [environmental summary](../results/env/summary.json).
 
-## Part A — status (verified 2026-11-22)
+## Part A
 
-All required Part A outputs exist and were recomputed from `results/A/informative/*/predictions_*.csv`; every reported accuracy and macro-F1 matches.
+Every accuracy and macro-F1 below was recomputed from `results/A/informative/*/predictions_*.csv`.
 
 | Requirement | Location |
 |---|---|
@@ -14,110 +14,85 @@ All required Part A outputs exist and were recomputed from `results/A/informativ
 | Macro-F1, accuracy, informative precision/recall, params, training time | `results/A/informative/summary.csv`, `runs.csv` |
 | Confusion matrices (median-validation run) | `figures/A_informative_*_cm_test_median.png` |
 | Six fusion help/fail cases | `results/A/informative/fusion_error_analysis.md` |
-| Selected checkpoints | Filenames in `README.md`; verify availability in Team Drive `checkpoints/` |
+| Selected checkpoints | `configs/checkpoints.json`; upload to the Team Drive is pending |
 
 | Model | Macro-F1 | Accuracy | Params | Published acc. |
 |---|---|---|---|---|
 | Majority | 0.402 | 67.1% | 0 | – |
-| TextCNN | 0.790 ± 0.007 | 81.8% | 994k | 80.8% |
+| TextCNN | 0.794 ± 0.004 | 82.1% | 994k | 80.8% |
 | BiLSTM | 0.792 ± 0.007 | 82.0% | 1.18M | – |
-| Image-only | 0.807 ± 0.007 | 82.9% | 132k | 83.3% |
+| Image-only | 0.804 ± 0.005 | 83.0% | 132k | 83.3% |
 | Fusion TextCNN | 0.857 ± 0.008 | 87.6% | 1.20M | 84.4% |
-| Fusion BiLSTM | 0.860 ± 0.006 | 87.5% | 1.38M | 84.4% |
+| Fusion BiLSTM | 0.860 ± 0.006 | 87.5% | 1.38M | – |
 
-Median-validation seeds: TextCNN 2; all other learned models 0.
+Median-validation seeds: image-only 1; all other learned models 0.
 
 ## Points to explain
 
-1. **Training time was measured on three machines.** Image-only: Apple M4 Pro CPU. Text-only: RTX 5060 Laptop GPU. Fusion: RTX 4060 Laptop GPU. State the hardware next to every time, or re-time all runs on one machine (this adds tracker rows).
+1. **Training time comes from one machine.** All learned models ran on one RTX 4060 laptop GPU and the majority baseline on its Intel CPU, so times are comparable.
 2. **Fusion projects image features before concatenation.** 512-d ResNet18 features pass through the shared `ImageEncoder` (Linear 512→256, ReLU, Dropout) and are concatenated with the 300-d text vector (556-d), then Linear 128 → classes. The brief says "concatenate image and text features, then use a small MLP"; describe the projection as a design choice.
-3. **Fusion exceeds the published result** (87.5% vs 84.4%) despite smaller encoders (ResNet18 vs VGG16, random-init embeddings vs pretrained word vectors). Discuss differences in preprocessing, training budget and model selection (validation macro-F1, patience 3) rather than claiming a better architecture. Compare literature values by accuracy only.
-4. **Image-only beats text-only** (0.807 vs 0.790/0.792), consistent with Ofli et al. (83.3% image vs 80.8% text).
-5. **Modalities are complementary.** Image-only seed 0 vs TextCNN seed 2 on 1,534 test tweets: both correct 1,058; only image 225; only text 194; both wrong 57.
-6. **TextCNN vs BiLSTM inside fusion** differ by 0.003 macro-F1, within one standard deviation.
-7. **Fusion is not a vote.** Fusion BiLSTM s0 is correct when both single models are wrong in 9 test cases, and wrong when both are correct in 27; it still wins overall on cases where the branches disagree.
-8. **Image-only confusion matrix (seed 0):** informative 913/1,030 correct (P 0.872, R 0.886); not_informative 370/504 (P 0.760, R 0.734).
+3. **Fusion exceeds the published result** (87.6% vs 84.4%) despite smaller encoders (ResNet18 vs VGG16, random-init embeddings vs pretrained word vectors). Discuss differences in preprocessing, training budget and model selection (validation macro-F1, patience 3) rather than claiming a better architecture. Compare literature values by accuracy only.
+4. **Image-only scores slightly above text-only** (0.804 vs 0.794/0.792), but the gap to TextCNN is not significant (95% CI −0.015 to +0.037).
+5. **Modalities are complementary.** At seed 0 on 1,534 test posts, TextCNN and image-only are both correct on 1,075; only image on 194; only text on 191; both wrong on 74. TextCNN fusion is correct on 275 of the 385 posts where exactly one is right, and on 8 of the 74 that both miss ([source](../results/report/04_part_a_complementarity.csv)).
+6. **TextCNN vs BiLSTM inside fusion** differ by 0.003 macro-F1 (95% CI −0.006 to +0.012).
+7. **Fusion is not a vote.** Across the median-validation runs, BiLSTM fusion is correct in 13 of 65 posts that both BiLSTM and image-only get wrong, and wrong in 28 of 1,068 that both get right.
+8. **Image-only confusion matrix (seed 1):** informative 910/1,030 correct (P 0.871, R 0.883); not_informative 369/504 (P 0.755, R 0.732).
 9. **Feature cache:** `features/resnet18_imagenet1k_v1.pt`, 18,082 images, frozen ResNet18 IMAGENET1K_V1 in eval mode, built once in 274 s (0.0038 kWh). Every image-based run reuses it.
 
 ## Part B
 
 Class counts (train / dev / test): affected_individuals 71 / 9 / 9; infrastructure_and_utility_damage 612 / 80 / 81; rescue_volunteering_or_donation_effort 912 / 149 / 126; other_relevant_information 1,279 / 239 / 235; not_humanitarian 3,252 / 521 / 504. The largest class is 46× the smallest in training.
 
-### Image-only, ordinary cross-entropy (complete)
+One imbalance intervention is used for every model: class-weighted cross-entropy with balanced weights `n / (C * n_c)` from training labels (`src/train.py: class_weights`). Weights: affected 17.26, infrastructure 2.00, rescue 1.34, other_relevant 0.96, not_humanitarian 0.38. Everything else is unchanged from the CE runs.
 
-Runs `B-hum-image-s{0,1,2}-final-01`, CPU (Apple M4 Pro), 132,613 params, ~0.4 s training. Median-validation seed 2 (checkpoint `B-hum-image-s2-final-01.pt`, figure `figures/B_humanitarian_image_only_cm_test_median.png`).
+### Image-only, ordinary versus class-weighted cross-entropy
 
-| Metric | Test |
-|---|---|
-| Macro-F1 | 0.581 ± 0.005 |
-| Weighted-F1 | 0.761 ± 0.002 |
-| Accuracy | 77.1% ± 0.1 (published VGG16: 76.8%) |
-
-| Class | F1 | Correct per seed (s0, s1, s2) / support |
-|---|---|---|
-| affected_individuals | 0.000 ± 0.000 | 0, 0, 0 / 9 |
-| infrastructure_and_utility_damage | 0.754 ± 0.021 | 65, 70, 63 / 81 |
-| rescue_volunteering_or_donation_effort | 0.547 ± 0.024 | 59, 57, 55 / 126 |
-| other_relevant_information | 0.783 ± 0.006 | 182, 175, 175 / 235 |
-| not_humanitarian | 0.818 ± 0.002 | 431, 434, 442 / 504 |
-
-Points to explain:
-
-1. **The rare class is never predicted.** affected_individuals is 0/9 in every seed; seed 2 sends 7 of them to rescue_volunteering and 2 to not_humanitarian. The model never outputs this class, so the gap between weighted-F1 (0.76) and macro-F1 (0.58) is mostly this class at F1 = 0.
-2. **Errors collapse toward not_humanitarian.** In seed 2, 60/126 rescue_volunteering and 56/235 other_relevant images are predicted not_humanitarian. Rescue/donation is often a graphic, poster or group photo with little visual disaster content.
-3. **Infrastructure damage is the easiest humanitarian class from pixels** (F1 0.75 from 612 training examples), consistent with damage being visually distinctive.
-4. **The rare class has signal, but the class prior wins.** Using the seed-2 checkpoint, true affected_individuals images get a mean P(affected) of 0.077 on test, against 0.005 for other images (about 15×). Yet it is never the top class: on training data the model predicts it for only 1 of 71 images. This motivates the imbalance intervention instead of a different architecture.
-5. **Accuracy matches the published image model** (77.1% vs 76.8%) while macro-F1 shows the imbalance problem that accuracy hides.
-
-### Image-only, class-weighted cross-entropy (complete)
-
-Team decision: one imbalance intervention for every Part B model, class-weighted cross-entropy with balanced weights `n / (C * n_c)` from training labels (`src/train.py: class_weights`). Part B training weights: affected 17.26, infrastructure 2.00, rescue 1.34, other_relevant 0.96, not_humanitarian 0.38. Everything else is unchanged from the CE runs (architecture, optimiser, budget, seeds, selection rule).
-
-Runs `B-hum-image-w-s{0,1,2}-final-01`; median-validation seed 2 (checkpoint `B-hum-image-w-s2-final-01.pt`, figure `figures/B_humanitarian_image_only_weighted_cm_test_median.png`).
+Runs `B-hum-image-s{0,1,2}-final-02` and `B-hum-image-w-s{0,1,2}-final-02`, 132,613 params. Median-validation seed 1 for both.
 
 | Metric | CE | Weighted |
 |---|---|---|
-| Macro-F1 | 0.581 ± 0.005 | **0.617 ± 0.002** |
-| Weighted-F1 | **0.761 ± 0.002** | 0.731 ± 0.003 |
-| Accuracy | **77.1%** | 71.9% |
-| Validation macro-F1 | 0.577 ± 0.010 | 0.581 ± 0.005 |
+| Macro-F1 | 0.588 ± 0.003 | **0.629 ± 0.013** |
+| Weighted-F1 | **0.769 ± 0.003** | 0.740 ± 0.005 |
+| Accuracy | **77.7%** (published VGG16: 76.8%) | 73.1% |
+| Validation macro-F1 | 0.589 ± 0.003 | 0.583 ± 0.008 |
 
 | Class (test support) | CE F1 / correct per seed | Weighted F1 / correct per seed |
 |---|---|---|
-| affected_individuals (9) | 0.000 / 0, 0, 0 | 0.232 / 8, 7, 5 |
-| infrastructure_and_utility_damage (81) | 0.754 / 65, 70, 63 | 0.744 / 71, 72, 65 |
-| rescue_volunteering_or_donation_effort (126) | 0.547 / 59, 57, 55 | 0.574 / 70, 75, 82 |
-| other_relevant_information (235) | 0.783 / 182, 175, 175 | 0.776 / 175, 182, 189 |
-| not_humanitarian (504) | 0.818 / 431, 434, 442 | 0.757 / 361, 348, 350 |
+| affected_individuals (9) | 0.000 / 0, 0, 0 | 0.288 / 8, 7, 8 |
+| infrastructure_and_utility_damage (81) | 0.748 / 60, 63, 64 | 0.725 / 77, 76, 72 |
+| rescue_volunteering_or_donation_effort (126) | 0.576 / 70, 69, 60 | 0.586 / 70, 78, 61 |
+| other_relevant_information (235) | 0.792 / 182, 169, 168 | 0.775 / 175, 184, 172 |
+| not_humanitarian (504) | 0.824 / 430, 441, 449 | 0.773 / 374, 350, 382 |
 
 Points to explain (common vs rare trade-off):
 
-1. **Weighting trades accuracy for macro-F1.** Macro-F1 +0.036, accuracy −5.2 points, weighted-F1 −0.03. The gain comes from the rare and mid-sized classes; the cost is mostly not_humanitarian recall (0.86 → 0.70).
-2. **The rare class is now found but over-predicted.** affected_individuals recall 0.74 (5–8 of 9 correct) but precision 0.14: in seed 2, 33 images are predicted affected, 5 of them correctly; 18 of the false positives are not_humanitarian. F1 0.23 is still low.
-3. **Validation and test disagree on the rare class.** Only 2–4 of 9 affected images are correct on validation but 5–8 of 9 on test. With 9 examples per split, one image moves recall by 11 points. Report counts, not just F1, and treat the rare-class numbers as high variance.
-4. **Validation macro-F1 barely moves** (0.577 → 0.581) while test macro-F1 improves by 0.036. Do not over-claim; the improvement is consistent across seeds (std 0.002) but partly driven by 9 test images.
+1. **Plain CE never predicts the rare class.** affected_individuals is 0/9 in every seed; seed 1 sends 7 to rescue_volunteering and 2 to not_humanitarian.
+2. **CE errors collapse toward not_humanitarian.** In seed 1, 48/126 rescue_volunteering and 58/235 other_relevant images are predicted not_humanitarian.
+3. **Weighting trades accuracy for macro-F1.** Macro-F1 +0.041 (95% CI +0.001 to +0.079), accuracy −4.6 points, weighted-F1 −0.029. Most of the gain is the rare class; the cost is mostly not_humanitarian recall (0.87 → 0.73).
+4. **The rare class is found but over-predicted.** Recall is 7.7/9 on average, but in seed 1 the model predicts affected_individuals 34 times and only 7 are right; 18 of the false positives are not_humanitarian.
+5. **Validation macro-F1 does not improve** (0.589 → 0.583) while test macro-F1 does. With nine rare examples per split, one image moves recall by 11 points. Report counts, not just F1, and do not over-claim.
 
-### Fusion, ordinary versus class-weighted cross-entropy (complete 2026-11-23)
+### Fusion, ordinary versus class-weighted cross-entropy
 
-All 12 final runs use the official 6,126 / 998 / 955 agreed-label splits, the same shared ResNet18 cache, training-only vocabulary (5,266 tokens), Adam at 1e-3, batch size 64, at most 20 epochs and patience 3. Weighted loss is the only change within each text-encoder pair; its five weights are 17.2563, 2.0020, 1.3434, 0.9579 and 0.3768, calculated from training labels only. The image branch and fusion classifier remain fixed between ordinary and weighted runs. All runs used a local NVIDIA GeForce RTX 5070 Laptop GPU. Training time cannot be directly compared with the teammates' different machines.
+All 12 final runs use the official 6,126 / 998 / 955 agreed-label splits, the same shared ResNet18 cache, training-only vocabulary (5,266 tokens), Adam at 1e-3, batch size 64, at most 20 epochs and patience 3. Weighted loss is the only change within each text-encoder pair. All runs used the RTX 4060 laptop GPU.
 
 | Fusion model | Test macro-F1 | Test weighted-F1 | Test accuracy | affected correct by seed (/9) | Median-validation seed; best epoch |
 |---|---:|---:|---:|---|---|
-| TextCNN, ordinary | 0.6678 ± 0.0511 | 0.8192 ± 0.0016 | 0.8234 ± 0.0022 | 3, 0, 0 | 0; epoch 6 |
-| TextCNN, weighted | **0.7185 ± 0.0048** | 0.8164 ± 0.0092 | 0.8157 ± 0.0100 | 4, 3, 4 | 0; epoch 8 |
-| BiLSTM, ordinary | 0.6587 ± 0.0331 | 0.7985 ± 0.0116 | 0.8010 ± 0.0121 | 2, 3, 0 | 1; epoch 6 |
-| BiLSTM, weighted | 0.6881 ± 0.0304 | 0.8109 ± 0.0082 | 0.8101 ± 0.0100 | 2, 3, 3 | 2; epoch 5 |
+| TextCNN, ordinary | 0.6329 ± 0.0064 | 0.8105 ± 0.0054 | 0.8154 ± 0.0060 | 0, 0, 0 | 1; epoch 8 |
+| TextCNN, weighted | **0.7405 ± 0.0260** | 0.8295 ± 0.0065 | 0.8290 ± 0.0081 | 4, 4, 5 | 0; epoch 6 |
+| BiLSTM, ordinary | 0.6582 ± 0.0263 | 0.7969 ± 0.0049 | 0.7990 ± 0.0046 | 0, 3, 2 | 0; epoch 8 |
+| BiLSTM, weighted | 0.7017 ± 0.0279 | 0.8100 ± 0.0112 | 0.8101 ± 0.0112 | 2, 3, 4 | 2; epoch 5 |
 
 Mean test per-class F1 over three seeds:
 
 | Model | affected | infrastructure | rescue/donation | other relevant | not humanitarian |
 |---|---:|---:|---:|---:|---:|
-| Fusion TextCNN | 0.133 | 0.805 | 0.732 | 0.808 | 0.861 |
-| Fusion TextCNN, weighted | 0.391 | 0.793 | 0.754 | 0.807 | 0.848 |
-| Fusion BiLSTM | 0.204 | 0.741 | 0.723 | 0.781 | 0.846 |
-| Fusion BiLSTM, weighted | 0.269 | 0.791 | 0.729 | 0.804 | 0.847 |
+| Fusion TextCNN | 0.000 | 0.776 | 0.730 | 0.804 | 0.853 |
+| Fusion TextCNN, weighted | 0.441 | 0.818 | 0.769 | 0.815 | 0.860 |
+| Fusion BiLSTM | 0.194 | 0.748 | 0.723 | 0.787 | 0.838 |
+| Fusion BiLSTM, weighted | 0.340 | 0.798 | 0.726 | 0.798 | 0.847 |
 
-Weighting improves TextCNN fusion macro-F1 by 0.0508 and reduces its seed standard deviation from 0.0511 to 0.0048. Average accuracy drops by 0.77 percentage points, and the common `not_humanitarian` F1 drops by 0.013. Weighted BiLSTM fusion improves both macro-F1 (+0.0294) and accuracy (+0.91 points); do not describe every intervention as an accuracy cost. The nine affected test examples make rare-class conclusions sensitive to single cases. Fusion TextCNN's 82.3% ordinary accuracy and 81.6% weighted accuracy can be compared to the published 78.4% fusion accuracy, with different encoders and preprocessing stated; macro-F1 must remain separate from published accuracy.
+Weighting improves TextCNN fusion macro-F1 by 0.108 (95% CI +0.048 to +0.152) and raises its seed standard deviation from 0.006 to 0.026. Mean accuracy also rises, by 1.4 points, and every class F1 improves. Weighted BiLSTM fusion improves macro-F1 by 0.043 (CI +0.016 to +0.069) and accuracy by 1.1 points. For fusion, weighting therefore has no accuracy cost; the trade-off appears in image-only. The nine affected test examples make rare-class conclusions sensitive to single cases. Ordinary TextCNN fusion's 81.5% accuracy can be compared to the published 78.4%, with different encoders and preprocessing stated; macro-F1 must remain separate from published accuracy.
 
 Four concrete errors from the median-validation **weighted TextCNN fusion seed 0** of the one-device rerun (`B-hum-fusion-textcnn-w-s0-final-02`, epoch 6). The ordinary-loss fusion comparison and the separately trained weighted text-only and image-only models below also use seed 0 on the *same official test pairs*. This is a same-seed comparison: ordinary fusion's median-validation seed is now 1. Predictions and probabilities were rechecked against the official TSV and the `-final-02` prediction CSVs on 2026-12-13. Each proposed cause is an interpretation of the evidence, not a measured attention weight or proof of which modality dominated.
 
@@ -152,7 +127,7 @@ The four median-validation test confusion matrices are in `figures/B_humanitaria
 
 Each selected checkpoint is the best epoch of its model's median-validation seed in the rerun: `B-hum-fusion-textcnn-s1-final-02.pt`, `B-hum-fusion-textcnn-w-s0-final-02.pt`, `B-hum-fusion-bilstm-s0-final-02.pt` and `B-hum-fusion-bilstm-w-s2-final-02.pt` ([manifest](../configs/checkpoints.json)). Transfer to the team Drive is pending; these binaries stay out of Git. The first-round `-final-01` checkpoints on Drive are superseded.
 
-**Environmental reporting caveat.** These 12 runs have unique rows in `env_tracker.csv`; `EnvRun` requested CodeCarbon 3.3.2 in `tracking_mode="process"`, and the ledger uses 207.05 gCO₂e/kWh. The first ordinary TextCNN fusion run (`B-hum-fusion-textcnn-s0-final-01`) records 0.00204856 kWh in 9.6 s, equivalent to **768 W** averaged over the logged runtime. The next two ordinary TextCNN runs imply 114 W and 107 W, respectively. The first value is an outlier, not evidence that this model or seed inherently requires seven times the power.
+**Environmental reporting caveat.** This covers the 12 first-round fusion runs (`-final-01`), which have unique rows in `env_tracker.csv`; `EnvRun` requested CodeCarbon 3.3.2 in `tracking_mode="process"`, and the ledger uses 207.05 gCO₂e/kWh. The first ordinary TextCNN fusion run (`B-hum-fusion-textcnn-s0-final-01`) records 0.00204856 kWh in 9.6 s, equivalent to **768 W** averaged over the logged runtime. The next two ordinary TextCNN runs imply 114 W and 107 W, respectively. The first value is an outlier, not evidence that this model or seed inherently requires seven times the power.
 
 **Why the exact cause is unknown.** [CodeCarbon's configuration](https://docs.codecarbon.io/latest/how-to/configuration/) gives a default 15 s measurement interval, longer than this 9.6 s run; its [accuracy guidance](https://docs.codecarbon.io/latest/explanation/accuracy/) warns that short or spiky runs can be sensitive to sampling and startup. In process mode, [GPU power remains device-wide](https://docs.codecarbon.io/3.3/explanation/methodology/), so unrelated GPU activity is another possible contributor. `EnvRun` saves only the total energy, not CPU/GPU/RAM components, backend, sampling trace or whether its own backup estimate was used. Its runtime clock starts after `tracker.start()` and stops before `tracker.stop()`, so the energy and logged-runtime windows may differ. With the *current default* backup settings (`GPU_POWER_W=0`), a 9.6 s estimate would be only about 0.000094 kWh, suggesting that the logged outlier came from CodeCarbon if those settings were unchanged; historical settings and component readings were not retained, so this cannot be proven. Neither startup, GPU sharing nor a tracker/counter error can be singled out as the cause.
 
@@ -166,10 +141,10 @@ Figures: `figures/env_energy_by_stage.png`, `env_energy_by_model.png`, `env_f1_v
 - **Energy:** 48.62 Wh logged, 10.07 gCO₂e at 207.05 gCO₂e/kWh (UK DESNZ 2024 annual average).
 - **By stage:** final training 60.9%, Part C 20.6%, development 9.9%, feature cache 7.9%, evaluation (indicator probes) 0.6%.
 - **Superseded first round:** the 55 `-final-01` runs (46 A/B, 9 C1) cost 22.77 Wh, 47% of the total. The 55 `-final-02` runs are a planned one-device replication for hardware control. Without the first round, the planned study costs 25.85 Wh.
-- **Measurement:** all 140 values come from CodeCarbon. 83 rows have metadata (1 s sampling); the 57 earlier rows fail the fallback-formula check, so they were measured too.
+- **Measurement:** all 140 values come from CodeCarbon, not the fallback formula. 83 rows have metadata (1 s sampling); the 57 earlier rows do not match the formula. GPU power is read from the driver, RAM is a constant 10 W, and CPU power is modelled from load where no hardware counter is available (as on the M4 Pro). The CPU method per machine was not logged.
 - **Four measurement outliers** (all early Part B runs): `B-hum-textcnn-s0-final-01` 3,009 W; `B-hum-textcnn-w-s0-dbg-01` 2,160 W; `B-hum-fusion-textcnn-s0-final-01` 768 W; `B-hum-textcnn-s1-final-01` 446 W. They total 12.0 Wh and remain in the logged total. Substituting median power for the same model and hardware gives **37.71–48.62 Wh** and **5.66–14.59 gCO₂e** at 150–300 gCO₂e/kWh.
 - **Measurement window:** the tracker window is longer than the logged runtime (smoke test: 0.81 s against 0.1 s), which inflates very short runs. This is a plausible contributor to the outliers.
-- **Repeatability:** the five models that ran on the same RTX 4060 in both rounds used 1–7% different energy. The same text models on different GPUs differed 0.8–2.4×.
+- **Repeatability:** the five models that ran on an RTX 4060 laptop in both rounds used 1–7% different energy. The same text models on different GPUs differed 0.8–2.4×.
 - **Wasted-compute ratio:** 0 (no failed runs, all exploratory runs logged). Debug runs are 11.1% of training energy.
 - **Why `A-inf-textcnn-s0-dbg-02` was rerun (Ashraya):** a deliberate determinism check, not an accidental repeat. Before any final run, TextCNN seed 0 was rerun with unchanged code on the same RTX 5060 laptop GPU, to confirm that `set_seed` with deterministic cuDNN reproduces training exactly. Its full per-epoch history (training loss, validation loss, validation macro-F1 and accuracy) matched `-dbg-01` exactly, which is our evidence that seeded runs repeat on one machine. Cost: 6.6 s, 0.15 Wh.
 - **Performance vs cost (one-device round):** A fusion (TextCNN) adds 5.2 F1 points over image-only for 0.06 Wh more per run; fusion BiLSTM costs 47% more for +0.3 points. B weighted TextCNN fusion has the best F1 (0.740) at 0.218 Wh and dominates all text-only and BiLSTM models. The C1 variants tie on both F1 and energy. Image-only used 19–33× less energy on the M4 Pro CPU (first round) than on the RTX 4060.

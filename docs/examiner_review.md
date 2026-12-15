@@ -23,31 +23,32 @@ The brief does not ask for a written report, so we follow the deliverables. The 
 | 6 | C1 dropout rate chosen at the edge of the grid (0.50 of 0.15/0.30/0.50), with one seed | [Four probabilities across three seeds](../results/C/informative/p_search.csv) on Eric's RTX 4060. The validation mean selected `p=0.50` again (0.8246 macro-F1). | **Done** (Eric) |
 | 7 | C1 ablation explanation (indicators add nothing because zeroing already signals missingness) was untested | [Indicator probe](../results/C/informative/indicator_probe.csv) on six `-final-02` checkpoints. Test predictions agreed on 99.54–100% of examples when both indicators were forced to available. | **Done** (Eric) |
 | 8 | `A-inf-textcnn-s0-dbg-02` repeats `-dbg-01` exactly; the reason is not recorded | Planned determinism check (same code, seed and GPU; identical per-epoch history). Recorded in `report_notes.md` (Environmental impact) and `environmental_impact.md` (Computational activity, Reruns) | **Done** (Ashraya) |
-| 9 | Training time and energy come from five machines | The 55 `-final-02` runs completed on Eric's laptop. The [audit](../results/repro/audit.json) passed for all 182 prediction CSVs. Both rounds remain in the 140-run ledger. | **Rerun done**. Environmental section, notes and video section 6 updated to the 140-run ledger (Ashraya, 2026-12-13). Drive handoff and Part A/B note/video updates are pending. |
+| 9 | Training time and energy come from four laptops | The 55 `-final-02` runs completed on Eric's laptop. The [audit](../results/repro/audit.json) passed for all 182 prediction CSVs. Both rounds remain in the 140-run ledger. | **Rerun done**. Environmental section, notes and video section 6 updated to the 140-run ledger (Ashraya, 2026-12-13). Part A/B notes and the Part A cases were updated on 2026-12-15. The Drive handoff is pending. |
 
 ## What the bootstrap shows
 
-Each interval is the 95% CI of the seed-averaged macro-F1 difference (B minus A). It covers test-set sampling for our three trained runs, not variation from training more seeds.
+Values are for the one-device rerun (`results/stats/bootstrap_tests.csv`). Each interval is the 95% CI of the seed-averaged macro-F1 difference (B minus A). It covers test-set sampling for our three trained runs, not variation from training more seeds.
 
 | Comparison | ΔF1 | 95% CI | Seeds where B wins |
 |---|---:|---|---:|
-| A: fusion (TextCNN) vs image-only | +0.050 | +0.032 to +0.067 | 3/3 |
-| A: fusion (TextCNN) vs TextCNN | +0.067 | +0.049 to +0.085 | 3/3 |
+| A: fusion (TextCNN) vs image-only | +0.052 | +0.035 to +0.070 | 3/3 |
+| A: fusion (TextCNN) vs TextCNN | +0.063 | +0.046 to +0.081 | 3/3 |
+| A: image-only vs TextCNN | +0.011 | −0.015 to +0.037 | 3/3 |
 | A: fusion BiLSTM vs fusion TextCNN | +0.003 | −0.006 to +0.012 | 1/3 |
-| B: weighted vs CE, fusion TextCNN | +0.051 | +0.002 to +0.093 | 2/3 |
-| B: weighted vs CE, fusion BiLSTM | +0.029 | +0.004 to +0.055 | 2/3 |
-| B: weighted vs CE, image-only | +0.036 | −0.001 to +0.070 | 3/3 |
-| B: weighted vs CE, TextCNN / BiLSTM | +0.026 / +0.017 | both include 0 | 2/3 |
+| B: weighted vs CE, fusion TextCNN | +0.108 | +0.048 to +0.152 | 3/3 |
+| B: weighted vs CE, fusion BiLSTM | +0.043 | +0.016 to +0.069 | 3/3 |
+| B: weighted vs CE, image-only | +0.041 | +0.001 to +0.079 | 3/3 |
+| B: weighted vs CE, TextCNN / BiLSTM | −0.004 / +0.011 | both include 0 | 2/3 |
 | C: dropout vs baseline, image 50% missing | +0.010 | +0.000 to +0.020 | 2/3 |
 | C: dropout vs baseline, complete | −0.002 | −0.010 to +0.006 | 1/3 |
 | C: dropout vs baseline, text 50% missing | −0.004 | −0.013 to +0.005 | 0/3 |
-| C: no indicators vs dropout, all conditions | +0.001 to +0.005 | all include 0 | – |
+| C: no indicators vs dropout, all conditions | +0.001 to +0.004 | all include 0 | – |
 
 **How to say it in the video:**
 - **Part A:** fusion beats both single modalities clearly. The BiLSTM swap makes no measurable difference.
-- **Part B:** weighting helps both fusion models beyond sampling noise. For the single-modality models the gain is consistent in direction but not conclusive.
+- **Part B:** weighting helps image-only and both fusion models beyond sampling noise (image-only only just). It makes no measurable difference for the text-only models.
 - **Part C:**
-  - Modality dropout gives a small gain only when images are missing, at no measurable cost on complete inputs.
+  - Modality dropout gives a small gain only when half the images are missing, at no measurable cost on complete inputs.
   - Removing the indicators changes nothing measurable.
   - That is partial support for the hypothesis, backed by a test rather than eyeballed means. The brief gives full extension credit for a well-justified negative or partial result.
 
@@ -92,7 +93,7 @@ Each interval is the 95% CI of the seed-averaged macro-F1 difference (B minus A)
 
 ## One-device rerun
 
-**Decision (2026-12-10):** all final training is rerun on one machine, so that training time and energy compare directly across models. The current results (trained on five machines) are kept in Git history and in the tracker. The rerun becomes the reported result set.
+**Decision (2026-12-10):** all final training is rerun on one machine, so that training time and energy compare directly across models. The current results (trained on four laptops) are kept in Git history and in the tracker. The rerun becomes the reported result set.
 
 **Device:** Eric's Windows laptop with an RTX 4060 Laptop GPU. The deterministic majority baseline runs on the same laptop's CPU.
 
@@ -151,7 +152,7 @@ Get-Content reproductions/one-device-02/env_tracker_meta.jsonl | Add-Content env
 ```
 
 **6. Promote the new results.**
-- Tag the old state first, so the five-machine results stay easy to find.
+- Tag the old state first, so the first-round results stay easy to find.
 - Then replace the result folders and the generated figures.
 
 ```powershell

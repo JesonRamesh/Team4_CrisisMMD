@@ -1,6 +1,6 @@
 stage,runs,runtime_s,energy_kwh,emissions_kgco2e,share,superseded_runs,superseded_energy_kwh,notes
 Development,9,49.800000000000004,0.00482611353,0.000999247313,0.09925610967865581,0,0.0,9 debug
-Final training,92,704.8000000000001,0.02963114214,0.006135128274,0.6094079378509109,46,0.01965806991,46 superseded first-round runs (five machines) + 46 reported one-device runs
+Final training,92,704.8000000000001,0.02963114214,0.006135128274,0.6094079378509109,46,0.01965806991,46 superseded first-round runs (four laptops) + 46 reported one-device runs
 Evaluation,6,7.699999999999999,0.0002827908,5.855187e-05,0.00581600795058686,0,0.0,6 inference-only indicator-probe runs; evaluation inside each training run is counted with that run
 Part C extension,31,304.90000000000003,0.010022465,0.0020751513000000004,0.20612670611801562,9,0.003111531,"9 superseded + 9 reported finals, 12 dropout-rate search, 1 debug"
 Artefact production,2,289.09999999999997,0.0038603244,0.00079927964,0.0793932384018308,0,0.0,"ResNet18 feature cache (1 debug, 1 final); checkpoint and prediction saving is inside each run"

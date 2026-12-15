@@ -4,13 +4,13 @@ This section follows the coursework's *Environmental Impact Reporting Guidance* 
 
 ## 1. Boundary and method
 
-**Included:** all 140 logged runs for Parts A, B and C1, plus the ResNet18 feature cache. That covers both final rounds: the five-machine first round and the one-device (RTX 4060) replication behind the reported results. All runs used the full splits, except the 128-image cache debug run.
+**Included:** all 140 logged runs for Parts A, B and C1, including the ResNet18 feature cache. That covers both final rounds: the four-laptop first round and the one-device (RTX 4060) replication behind the reported results. All runs used the full splits, except the 128-image cache debug run.
 
 **Excluded:** dataset download, embodied carbon, and report and video work. Seven analysis scripts that train no model were measured once (0.50 Wh, 1% of the total) and are [reported separately](../results/env/unlogged_analysis.csv).
 
 **Method:**
-- CodeCarbon 3.3.2 (process mode) tracks each run separately through `EnvRun`.
-- All values are measured, including the 57 rows from before the metadata log, which fail the fallback-formula check.
+- CodeCarbon 3.3.2 (process mode) tracks each run separately through `EnvRun`. No run used the fallback formula; the 57 rows from before the metadata log do not match it.
+- The readings are only partly direct measurements. GPU power is read from the driver, RAM is a constant 10 W, and CPU power is modelled from load where no hardware counter is available (as on the Apple M4 Pro). The CPU method per machine was not logged.
 - C = E × I, with I = 207.05 gCO₂e/kWh, the UK annual average (DESNZ 2024). Because it is not time-specific, we also report 150–300 gCO₂e/kWh.
 
 ## 2. Computational activity
@@ -45,13 +45,14 @@ This section follows the coursework's *Environmental Impact Reporting Guidance* 
 
 **Totals and largest contributor:**
 - **Total:** 48.62 Wh and 10.07 gCO₂e.
+- **By model family:** text-only 21.4 Wh, Part A/B fusion 11.9, C1 fusion 10.3, feature cache 3.9, image-only 1.1.
 - **Largest stage:** final training (60.9%). Two-thirds of it is the superseded first round.
 - **Largest avoidable item:** that round cost 22.77 Wh across stages, 47% of the total. The planned study alone needed 25.85 Wh.
 
 **Uncertainty:**
 - **Outliers.** Four early Part B runs imply 446–3,009 W, impossible for a laptop ([power by hardware](../figures/env_power_by_hardware.png)). The likely cause is 15 s sampling on 5–11 s runs. They total 12.0 Wh and are kept unedited.
 - **Range.** Replacing the outliers with the median power of the same model and hardware gives 37.7–48.6 Wh. At 150–300 gCO₂e/kWh, that is 5.7–14.6 gCO₂e.
-- **Repeatability.** Models rerun on the same GPU differed by only 1–7%.
+- **Repeatability.** Models rerun on the same GPU model differed by only 1–7%.
 
 ## 4. Relationship with model performance
 
@@ -89,7 +90,7 @@ C1 macro-F1 averages the five missing-modality conditions. Marginal cost is show
 - **Part A: fusion earns its compute.** It adds 5.2 F1 points over image-only (95% CI +3.5 to +7.0) for 0.06 Wh more per run. Swapping TextCNN for BiLSTM inside fusion costs 47% more energy for +0.3 points (CI −0.6 to +1.2).
 - **Part B: weighting is almost free.** The class-weighted loss adds 10.8 points to TextCNN fusion (CI +4.8 to +15.2) for 0.02 Wh more. No text-only model beats image-only.
 - **C1: no meaningful difference.** The three variants are within seed noise on both F1 and energy. The extension gave robustness evidence, not accuracy.
-- **Hardware rivals architecture.** Image-only used 19–33× more energy on the RTX 4060 than on an M4 Pro CPU, because GPU baseline draw dominates a 2–5 s job. Text models differed by 0.8–2.4× across GPUs. The CPU ratio is indicative, because macOS measurement differs.
+- **Hardware rivals architecture.** Image-only used 19–33× more energy on the RTX 4060 than on an M4 Pro CPU, because GPU baseline draw dominates a 2–5 s job. Text models differed by 0.8–2.4× across GPUs. The CPU ratio is indicative, because CodeCarbon models the M4 Pro's CPU power.
 
 ## 5. Scaling analysis
 

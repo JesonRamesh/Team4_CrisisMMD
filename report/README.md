@@ -36,7 +36,7 @@ The report uses ACM's official `acmart` template in the single-column **`acmsmal
 - **Class names** go in `\cls{affected_individuals}` so underscores print correctly.
 - **Tables fit the single-column width at normal font size.** Numeric tables use natural-width `l`/`r` columns, so cells never wrap. Tables with free text (the Part A cases, the environmental model table) use `tabularx` at `\linewidth` with the wrapping `Y` column from `main.tex`. SDs are shown for the headline metric only; every SD is in the summary CSVs. Don't add a column without checking the PDF.
 - **Figures** from `figures/report/` are set at `\linewidth`, because they are drawn 7.2 in wide and smaller widths make their labels hard to read. Floats use `[tbp]`.
-- **Reported results are the one-device rerun** (merged into main on 2026-12-13). The first five-machine round is superseded and appears only in the environmental section.
+- **Reported results are the one-device rerun** (merged into main on 2026-12-13). The first four-laptop round is superseded and appears only in the environmental section.
 
 ## Sections and suggested owners
 

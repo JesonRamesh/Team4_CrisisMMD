@@ -1,6 +1,7 @@
 % Owner: Jeson (image-only), Ashraya (text, baseline), Ted (fusion). Drafted 2026-12-13.
 % Sources: results/A/informative/summary.csv, results/stats/bootstrap_tests.csv and the
-% median-validation predictions_test.csv files. The six cases were rechecked against the
+% median-validation predictions_test.csv files. Seed-0 overlap counts (385, 275):
+% results/report/04_part_a_complementarity.csv, also used in the video. The six cases were rechecked against the
 % one-device rerun: BiLSTM fusion seed 0, BiLSTM seed 0 and image-only seed 1.
 % Cut for space: figures/report/01_part_a_comparison and 04_part_a_complementarity.
 \section{Part A: Binary Informativeness}
@@ -23,7 +24,7 @@
 \subsection{Model comparison}
 Table~\ref{tab:part-a} compares the six models. The majority baseline labels every post informative, so it reaches 0.671 accuracy but only 0.402 macro-F1. The two text-only models perform almost identically (0.794 and 0.792). Image-only is slightly better at 0.804 with 132k trainable parameters, 13\% of the TextCNN's, because the ResNet18 features are frozen. This gap over TextCNN is not significant (paired bootstrap 95\% CI $-0.015$ to $0.037$).
 
-Fusion gives the clearest gain. TextCNN fusion reaches 0.857 macro-F1, which is 0.052 above image-only (CI 0.035 to 0.070) and 0.063 above TextCNN (CI 0.046 to 0.081), and it is better in all three seeds. Table~\ref{tab:part-a-confusion} shows that it reduces both types of error: its median run misses 68 informative posts and raises 124 false alarms, compared with 92 and 176 for TextCNN and 120 and 135 for image-only. Where exactly one of TextCNN and image-only is correct, fusion is correct in 278 of 387 posts (72\%), so it usually follows the modality that is right.
+Fusion gives the clearest gain. TextCNN fusion reaches 0.857 macro-F1, which is 0.052 above image-only (CI 0.035 to 0.070) and 0.063 above TextCNN (CI 0.046 to 0.081), and it is better in all three seeds. Table~\ref{tab:part-a-confusion} shows that it reduces both types of error: its median run misses 68 informative posts and raises 124 false alarms, compared with 92 and 176 for TextCNN and 120 and 135 for image-only. At seed 0, exactly one of TextCNN and image-only is correct on 385 posts, and fusion is correct on 275 of them (71\%), so it usually follows the modality that is right.
 
 \subsection{Encoder swap: TextCNN vs.\ BiLSTM}
 Replacing TextCNN with BiLSTM inside the fusion model, with the image branch and classifier unchanged, raises macro-F1 from 0.857 to 0.860. The difference is not significant (CI $-0.006$ to $0.012$), and BiLSTM fusion is better in only one of three seeds. The swap does change the balance between error types. BiLSTM fusion has higher informative precision (0.912 against 0.891) but lower recall (0.902 against 0.929), and its median run misses 134 informative posts instead of 68. It also has 15\% more parameters and takes twice as long to train (7.4\,s against 3.7\,s). If a missed informative post costs more than a false alarm, TextCNN fusion is the better choice.

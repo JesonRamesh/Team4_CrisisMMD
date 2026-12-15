@@ -97,7 +97,7 @@ python scripts/reproduce.py --device cpu --suffix 02 --output-root reproductions
 
 The default only prints/saves a plan. It includes the A majority baseline; every A learned model at seeds 0/1/2; B's five architectures with ordinary and weighted CE at all three seeds; and C1 baseline/dropout/ablation at all three seeds: **55 commands**. Use `--parts A`, `--parts B` or `--parts C` to scope a plan, and choose an unused `--suffix` for any new execution. `--device cuda` changes the device while retaining the model configurations. `configs/reproduction.json` records portable versions of the commands used for the one-device result set, along with Python, PyTorch and CUDA versions.
 
-The common budget is Adam, learning rate 0.001, batch size 64, maximum 20 epochs and patience 3. Embeddings are 128-d, text length 64, vocabulary min frequency 2; each task fits its own vocabulary. B class weights are computed from training labels only. Fusion keeps the same 512→256 image projection and 128-unit MLP while swapping the text encoder. C1 fixes the already validation-selected `p=0.50`; this final-run recipe does **not** repeat the original three-rate validation search. The original search scores and all four validation-only run records remain in the notes/ledger.
+The common budget is Adam, learning rate 0.001, batch size 64, maximum 20 epochs and patience 3. Embeddings are 128-d, text length 64, vocabulary min frequency 2; each task fits its own vocabulary. B class weights are computed from training labels only. Fusion keeps the same 512→256 image projection and 128-unit MLP while swapping the text encoder. C1 fixes the already validation-selected `p=0.50`; this final-run recipe does **not** repeat the validation search over four rates and three seeds. The 12 search runs remain in the ledger and in `results/C/informative/p_search.csv`.
 
 Actual execution additionally requires `--execute --approved-ids <json-file>`, where the JSON array contains every individually approved ID exactly once. The script checks inputs, rejects IDs already in the original ledger, requires an empty/new output directory, and directs all new checkpoints/results/figures/logs to that isolated root. It aborts on the first failed subprocess, whose `EnvRun` retains its outcome. A fresh two-digit suffix is required for any repeat. Never run an unreviewed plan merely to demonstrate the script.
 
@@ -117,7 +117,7 @@ The reported `-final-02` set used Eric's RTX 4060 Windows laptop, with the deter
 | RTX 4060 Laptop GPU ×1 with Intel CPU | 32 | 17 GB |
 | RTX 5070 Laptop GPU ×1 with Intel CPU | 20 | 34 GB |
 
-These are the logger's reported thread counts and rounded system-RAM values, not GPU VRAM specifications. Historical package versions were not saved for every run.
+The AMD CPU and the RTX 5060 are in the same laptop, so the five rows are four laptops. These are the logger's reported thread counts and rounded system-RAM values, not GPU VRAM specifications. Historical package versions were not saved for every run.
 
 ## 6. Attribution and submission
 
