@@ -38,7 +38,7 @@ Results come from the final one-device runs. Reported means and standard deviati
 >
 > In one seed, exactly one of the two single models is correct on 385 test pairs. Fusion gets most of those pairs right. It also recovers eight examples that both single models miss.
 >
-> The examples show both sides of that result. For the earthquake event page, fusion matches the dataset label while both single models classify the post as informative. For the story about birds displaced by wildfire smoke, the two single models are correct and fusion misses it.
+> Two examples from the BiLSTM fusion model show both sides. For the earthquake event page, fusion matches the dataset label while both single models classify the post as informative. For the story about birds displaced by wildfire smoke, the two single models are correct and fusion misses it.
 >
 > Our ordinary fusion reaches 87.6 percent accuracy in Part A and 81.5 percent in Part B. The published comparison provides context because it uses different encoders and preprocessing.
 
